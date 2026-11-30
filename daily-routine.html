@@ -70,6 +70,30 @@ input.right{border-color:var(--ok)!important;background:#e9f8f1}input.wrong{bord
 .rec{background:var(--coral);color:#fff}.rec.on{background:#ff3b3b;color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
 .stars{font-size:1.3em;letter-spacing:2px}
+/* A5 video quiz */
+.vwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+.vwrap iframe,.vwrap>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vdots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.vdots span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.8em;font-weight:700;background:var(--deep);color:var(--muted)}
+.vdots span.now{background:var(--sun);color:#2B2340}.vdots span.r{background:var(--ok);color:#fff}.vdots span.w{background:var(--bad);color:#fff}
+.vcard{background:var(--card2);border:3px solid var(--sun);border-radius:18px;padding:16px;margin-top:12px;animation:pop .25s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.vcard .qn{color:var(--sunD);font-weight:700;font-size:.9em}
+.vcard .qq{font-size:1.2em;font-weight:700;margin:4px 0 12px}
+.vopts{display:flex;flex-direction:column;gap:8px}
+.vopts button{background:#fff;border:2px solid var(--line);color:var(--ink);text-align:left;border-radius:14px;font-weight:500}
+.vopts button.picked{border-color:var(--sky);background:#e8f3fb;font-weight:700}
+.vopts button.right{border-color:var(--ok);background:#e9f8f1}.vopts button.wrong{border-color:var(--bad);background:#fdeeee}
+.vcard input,.vcard textarea{width:100%;font:inherit;font-size:1.05em;padding:.5em .7em;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.vcard textarea{min-height:80px;resize:vertical}
+.vfb{margin-top:10px;font-weight:700}
+.vwait{color:var(--muted);margin-top:12px}
+.teach{margin-top:14px;background:#EEF4FB;border:2px dashed var(--sky);border-radius:16px;padding:14px}
+.teach table td{padding:6px 8px;vertical-align:middle}
+.teach .tm{font-weight:800;font-size:1.1em;color:var(--tom);white-space:nowrap}
+.teach .cue{color:var(--muted);font-size:.9em}
+.teach textarea{width:100%;font-family:monospace;font-size:.9em;margin-top:8px}
+.tlink{background:none;color:var(--muted);font-size:.8em;padding:.2em .4em;text-decoration:underline;font-weight:400}
 /* start + result */
 .hero{text-align:center;padding:30px 20px}
 .hero .em{font-size:72px}
@@ -92,7 +116,7 @@ td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
 <section id="start" class="panel hero">
   <div class="em">🌅🎒🌙</div>
   <h2>A day in the life of Mai and Tom</h2>
-  <p class="hint">Mai and Tom are friends. Listen to them talk about their days.<br>Write your name and class, then start the 4 activities.</p>
+  <p class="hint">Mai and Tom are friends. Listen to them talk about their days.<br>Write your name and class, then start the 5 activities.</p>
   <div class="form">
     <input type="text" id="sName" placeholder="Your name">
     <input type="text" id="sClass" placeholder="Your class (e.g. 6A)">
@@ -140,6 +164,18 @@ td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
   <div id="speechNote" class="hint hide" style="color:var(--sunD)"></div>
   <div id="list4"></div>
   <div class="feedback" id="fb4"></div>
+</section>
+
+<!-- EX5 -->
+<section class="panel ex hide" id="ex5">
+  <h2>Activity 5 · Watch and answer</h2>
+  <p class="hint">Watch Leo talk about his school day. The video <b>stops</b> when there is a question. Answer it, then the video goes on. Press 🔁 to watch the part again.</p>
+  <div class="vwrap"><div id="ytp"></div></div>
+  <div class="vdots" id="vdots"></div>
+  <div id="vbox"><p class="vwait">▶ Press play on the video to start.</p></div>
+  <div class="feedback" id="fb5"></div>
+  <div id="teach" class="teach hide"></div>
+  <div style="text-align:right;margin-top:10px"><button class="tlink" onclick="teacherMode()">🔧 Teacher setup</button></div>
 </section>
 
 <!-- RESULT -->
@@ -197,8 +233,8 @@ function toggleSlow(n){
 ["au1","au2"].forEach(id=>{const a=$(id);a.src=AUD.conv;a.addEventListener("play",()=>{player.pause();["au1","au2"].forEach(o=>{if(o!==id)$(o).pause()})})});
 
 /* ---------- STATE / NAV ---------- */
-const MS=[1,2,3,4],RPT=5;
-const NAMES={1:"Listen & answer",2:"Fill in the gaps",3:"Make questions",4:"Speaking"};
+const MS=[1,2,3,4,5],RPT=6;
+const NAMES={1:"Listen & answer",2:"Fill in the gaps",3:"Make questions",4:"Speaking",5:"Video quiz"};
 const S={name:"",cls:"",scores:{},max:{}};
 let cur=0;
 function begin(){
@@ -215,12 +251,13 @@ function renderTabs(){
 }
 function go(i){
   if(i<1||i>RPT) return;
-  pauseAll();logFlush();cur=i;if(i<RPT&&!LOG.t0[i])LOG.t0[i]=Date.now();
+  pauseAll();pause5();logFlush();cur=i;if(i<RPT&&!LOG.t0[i])LOG.t0[i]=Date.now();
   document.querySelectorAll(".ex").forEach(e=>e.classList.add("hide"));
   $(i===RPT?"result":"ex"+i).classList.remove("hide");
   if(i===RPT) showResult();
+  if(i===5) loadVideo();
   $("prevB").style.visibility=i===1?"hidden":"visible";
-  $("nextB").textContent=i===4?"See my report ›":"Next ›";$("nextB").style.visibility=i===RPT?"hidden":"visible";
+  $("nextB").textContent=i===5?"See my report ›":"Next ›";$("nextB").style.visibility=i===RPT?"hidden":"visible";
   renderTabs();window.scrollTo({top:0,behavior:"smooth"});
 }
 function setScore(n,s){S.scores[n]=s;LOG.dirty[n]=1;LOG.checks[n]=(LOG.checks[n]||0)+1;renderTabs();const fb=$("fb"+n),m=S.max[n];
@@ -397,6 +434,132 @@ async function record(i){
 }
 function playMe(i){if(clips[i]){pauseAll();new Audio(clips[i]).play()}}
 
+/* ---------- ACTIVITY 5: VIDEO WITH QUESTIONS (like Edpuzzle) ----------
+   TEACHER: PAUSE_AT = the seconds where the video stops for questions.
+   Use "🔧 Teacher setup" under the video to find the exact times, then
+   copy the new line over the PAUSE_AT line below (or send it to Claude). */
+const VIDEO_ID = "T2TECGF4YVs";   // "English Listening Podcast: My School Day" (Leo)
+const PAUSE_AT = [38, 51, 58, 78, 91, 116, 134];
+const CUES = [ // the sentence just before each pause (helps the teacher find the spot)
+  "I go to high school here in the city.",
+  "I take the bus to school.",
+  "I have five lessons every day.",
+  "It's just too difficult sometimes. (maths)",
+  "I sit with my friends in the cafeteria.",
+  "…or sometimes I play basketball with my classmates.",
+  "It's a busy day, but I enjoy it."
+];
+const VQ=[ // p = pause number (0 = first pause)
+  {p:0,type:"mc",q:"How old is Leo?",o:["14","16","18"],a:1},
+  {p:1,type:"time",q:"What time does Leo wake up?",t:"7:00",model:"At 7 o'clock."},
+  {p:1,type:"mc",q:"How does Leo go to school?",o:["by bike","by bus","on foot"],a:1},
+  {p:2,type:"tf",q:"Leo has six lessons every day.",a:false,model:"False – he has five lessons."},
+  {p:3,type:"mc",q:"What are Leo's favourite subjects?",o:["maths and science","science and art","art and English"],a:1},
+  {p:3,type:"short",q:"Which subject does Leo NOT like?",k:[["math"],["maths"]],model:"Maths. It's too difficult for him."},
+  {p:4,type:"short",q:"Where does Leo have lunch?",k:[["cafeteria"],["canteen"]],model:"In the cafeteria."},
+  {p:4,type:"mc",q:"What does Leo eat for lunch?",o:["rice and chicken","a sandwich and an apple","pizza and juice"],a:1},
+  {p:5,type:"time",q:"What time does Leo's school finish?",t:"4:30",model:"At half past four (4.30)."},
+  {p:5,type:"mc",q:"What does Leo do after school?",o:["He goes swimming.","He does his homework in the library or plays basketball.","He goes home and sleeps."],a:1},
+  {p:6,type:"tf",q:"Leo eats dinner with his family.",a:true,model:"True."},
+  {p:6,type:"write",q:"Your turn! Is your day the same as Leo's day? Write 1–2 sentences.",help:"e.g. Leo takes the bus to school, but I go by bike."}
+];
+S.max[5]=VQ.length;
+let PAUSES=PAUSE_AT.slice();
+try{const s=JSON.parse(localStorage.getItem("routineVideoTimes")||"null");if(Array.isArray(s)&&s.length===PAUSE_AT.length)PAUSES=s}catch(e){}
+const V={player:null,ready:false,maxT:0,next:0,q:-1,res:{},timer:null,teacher:false,noVideo:false,picked:null,loaded:false};
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+function loadVideo(){
+  if(V.loaded)return;V.loaded=true;renderDots();
+  window.onYouTubeIframeAPIReady=()=>{
+    V.player=new YT.Player("ytp",{videoId:VIDEO_ID,playerVars:{rel:0,playsinline:1,modestbranding:1,disablekb:1,cc_load_policy:0},
+      events:{onReady:()=>{V.ready=true},onStateChange:e=>{if(e.data===1){if(V.q>=0&&!V.teacher&&!V.noVideo){V.player.pauseVideo()}else startPoll()}if(e.data===0)videoEnded()}}});
+  };
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=noVideo;document.head.appendChild(s);
+  setTimeout(()=>{if(!V.ready)noVideo()},15000);
+}
+function noVideo(){
+  if(V.ready||V.noVideo)return;V.noVideo=true;
+  $("vbox").innerHTML=`<p class="bad">The video can't load here. Open it on YouTube: <a href="https://www.youtube.com/watch?v=${VIDEO_ID}" target="_blank" rel="noopener">watch Leo's video</a>, then answer the questions below.</p>`;
+  if(V.next<PAUSES.length)askPause();
+}
+function startPoll(){clearInterval(V.timer);V.timer=setInterval(tick,250)}
+function tick(){
+  if(!V.player||!V.player.getCurrentTime)return;
+  const t=V.player.getCurrentTime();
+  if(V.teacher){const n=$("tnow");if(n)n.textContent=fmt(t);return}
+  if(V.q>=0||V.player.getPlayerState()!==1)return;
+  if(t>V.maxT+2){V.player.seekTo(V.maxT,true);return}   // no skipping forward
+  V.maxT=Math.max(V.maxT,t);
+  if(V.next<PAUSES.length&&t>=PAUSES[V.next]){V.player.pauseVideo();V.maxT=Math.max(V.maxT,PAUSES[V.next]);askPause()}
+}
+function askPause(){const i=VQ.findIndex((d,k)=>d.p===V.next&&!V.res[k]);if(i<0){V.next++;resume();return}showQ(i)}
+function renderDots(){$("vdots").innerHTML=VQ.map((d,i)=>`<span class="${V.res[i]?(V.res[i].ok?"r":"w"):i===V.q?"now":""}">${i+1}</span>`).join("")}
+function showQ(i){
+  V.q=i;V.picked=null;const d=VQ[i];renderDots();
+  let body="";
+  if(d.type==="mc") body=`<div class="vopts">${d.o.map((o,j)=>`<button data-j="${j}">${"abc"[j]}) ${esc(o)}</button>`).join("")}</div>`;
+  if(d.type==="tf") body=`<div class="vopts"><button data-j="1">✔ True</button><button data-j="0">✘ False</button></div>`;
+  if(d.type==="time"||d.type==="short") body=`<input type="text" id="vin" autocomplete="off" spellcheck="false" placeholder="short answer">`;
+  if(d.type==="write") body=`<textarea id="vin" placeholder="${esc(d.help)}"></textarea>`;
+  $("vbox").innerHTML=`<div class="vcard"><div class="qn">⏸ Question ${i+1} of ${VQ.length}</div><div class="qq">${esc(d.q)}</div>${body}
+    <div class="row" style="margin-top:12px"><button class="btn-sun" id="vsub" onclick="submitQ()">Submit</button>${V.noVideo?"":`<button class="btn-ghost" onclick="rewatch()">🔁 Watch again</button>`}</div>
+    <div class="vfb" id="vfb"></div></div>`;
+  $("vbox").querySelectorAll(".vopts button").forEach(b=>b.onclick=()=>{if(V.res[i])return;$("vbox").querySelectorAll(".vopts button").forEach(x=>x.classList.remove("picked"));b.classList.add("picked");V.picked=+b.dataset.j});
+  const inp=$("vin");if(inp){inp.focus();if(d.type!=="write")inp.onkeydown=e=>{if(e.key==="Enter")submitQ()}}
+  $("vbox").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function submitQ(){
+  const i=V.q,d=VQ[i];if(i<0||V.res[i])return;let ok,val;
+  if(d.type==="mc"||d.type==="tf"){if(V.picked==null){$("vfb").innerHTML="<span class='bad'>Choose an answer.</span>";return}
+    val=d.type==="mc"?d.o[V.picked]:(V.picked?"True":"False");ok=d.type==="mc"?V.picked===d.a:(V.picked===1)===d.a;
+    const btns=$("vbox").querySelectorAll(".vopts button");btns.forEach(b=>{const j=+b.dataset.j;if(j===V.picked)b.classList.add(ok?"right":"wrong");
+      if(!ok&&(d.type==="mc"?j===d.a:(j===1)===d.a))b.classList.add("right")});}
+  else{val=$("vin").value.trim();if(!val){$("vfb").innerHTML="<span class='bad'>Write your answer.</span>";return}
+    ok=d.type==="write"?norm(val).split(" ").length>=5:ok1(d,val);$("vin").disabled=true}
+  V.res[i]={ok,val};
+  let msg;
+  if(d.type==="write") msg=ok?"<span class='ok'>🌟 Great! Thank you for sharing.</span>":"<span class='bad'>Try to write a full sentence next time (5+ words).</span>";
+  else msg=ok?`<span class='ok'>✔ Correct!</span>${d.model?" "+esc(d.model):""}`:`<span class='bad'>✘ Not quite.</span> The answer is: <b>${esc(d.model||(d.type==="mc"?d.o[d.a]:""))}</b>`;
+  const more=VQ.some((x,k)=>x.p===d.p&&!V.res[k]);
+  $("vfb").innerHTML=msg;$("vsub").outerHTML=`<button class="btn-sky" onclick="${more?"askPause()":"afterPause()"}">${more?"Next question ›":(V.noVideo?"Next ›":"Continue the video ▶")}</button>`;
+  setScore(5,Object.values(V.res).filter(r=>r.ok).length);renderDots();
+}
+function afterPause(){V.next++;V.q=-1;renderDots();if(V.noVideo){if(V.next<PAUSES.length)askPause();else finish5();return}resume()}
+function resume(){if(V.next>=PAUSES.length&&Object.keys(V.res).length===VQ.length&&V.player&&V.player.getPlayerState()===0){finish5();return}
+  $("vbox").innerHTML=`<p class="vwait">▶ Watching… The video will stop at the next question.</p>`;if(V.player)V.player.playVideo()}
+function rewatch(){const from=V.next?PAUSES[V.next-1]:0;$("vbox").innerHTML=`<p class="vwait">🔁 Watch again… The question will come back.</p>`;V.q=-1;V.player.seekTo(Math.max(0,from-1),true);V.player.playVideo()}
+function videoEnded(){if(V.teacher)return;if(V.next<PAUSES.length){askPause();return}finish5()}
+function finish5(){const s=Object.values(V.res).filter(r=>r.ok).length;$("vbox").innerHTML=`<div class="vcard"><div class="qq">🎉 You finished the video!</div>You got <b>${s}/${VQ.length}</b>. Press “See my report” to finish the lesson.</div>`}
+function pause5(){try{V.player&&V.player.pauseVideo()}catch(e){}}
+
+/* ---- teacher setup ---- */
+let TT=PAUSES.slice();
+function teacherMode(){
+  V.teacher=true;if(!V.loaded)loadVideo();$("teach").classList.remove("hide");startPoll();
+  $("vbox").innerHTML=`<p class="vwait">🔧 Teacher setup: the video does not stop now. Students' questions are hidden.</p>`;
+  drawTeach();$("teach").scrollIntoView({behavior:"smooth"});
+}
+function drawTeach(){
+  $("teach").innerHTML=`<h3 style="margin-top:0">🔧 Teacher setup – pause times</h3>
+   <p class="hint" style="margin:0 0 6px">Play the video. When Leo finishes the sentence, press <b>📍 Set here</b> for that pause. Now: <span class="tm" id="tnow">0:00</span></p>
+   <table>${TT.map((t,i)=>`<tr><td><b>Pause ${i+1}</b><div class="cue">after: “${esc(CUES[i])}” · Q${VQ.map((d,k)=>d.p===i?k+1:0).filter(Boolean).join(", Q")}</div></td>
+     <td class="tm">${fmt(t)}</td><td><button class="btn-sun" style="padding:.35em .8em" onclick="tSet(${i})">📍 Set here</button>
+     <button class="btn-ghost" style="padding:.35em .8em" onclick="tTry(${i})">▶ Check</button></td></tr>`).join("")}</table>
+   <div class="row" style="margin-top:10px"><button class="btn-mint" onclick="tSave()">💾 Save & copy</button><button class="btn-ghost" onclick="tReset()">↺ Original times</button><button class="btn-ghost" onclick="tClose()">✖ Close setup</button></div>
+   <div id="tout"></div>`;
+}
+function tSet(i){if(!V.player||!V.player.getCurrentTime)return;TT[i]=Math.round(V.player.getCurrentTime()*10)/10;drawTeach()}
+function tTry(i){if(!V.player)return;V.player.seekTo(Math.max(0,TT[i]-5),true);V.player.playVideo();setTimeout(()=>{if(V.teacher)V.player.pauseVideo()},5000)}
+function tReset(){TT=PAUSE_AT.slice();drawTeach()}
+function tSave(){
+  PAUSES=TT.slice();try{localStorage.setItem("routineVideoTimes",JSON.stringify(PAUSES))}catch(e){}
+  const line=`const PAUSE_AT = [${PAUSES.join(", ")}];`;
+  try{navigator.clipboard&&navigator.clipboard.writeText(line)}catch(e){}
+  $("tout").innerHTML=`<p class="ok" style="margin:10px 0 4px">✅ Saved on this computer and copied. To make it work for <b>all students</b>, send this line to Claude (or in GitHub, edit daily-routine.html and replace the PAUSE_AT line):</p><textarea rows="2" readonly onclick="this.select()">${line}</textarea>`;
+}
+function tClose(){V.teacher=false;$("teach").classList.add("hide");pause5();V.maxT=0;V.next=0;V.q=-1;V.res={};S.scores[5]=undefined;delete S.scores[5];renderDots();renderTabs();
+  try{V.player.seekTo(0,true);V.player.pauseVideo()}catch(e){}$("vbox").innerHTML=`<p class="vwait">▶ Press play on the video to start.</p>`}
+
 /* ---------- RESULT ---------- */
 function resultData(){
   const s=i=>S.scores[i]??0;const total=MS.reduce((a,i)=>a+s(i),0);const max=MS.reduce((a,i)=>a+S.max[i],0);
@@ -423,7 +586,7 @@ function downloadResult(){
 
 /* ---------- SEND ANSWERS TO THE TEACHER'S GOOGLE SHEET (same format as the other lessons) ---------- */
 const LOG={dirty:{},checks:{},t0:{},start:Date.now()};
-const ACTN={1:"1 Listen & answer (short answers)",2:"2 Listen & fill in the gaps (dictation)",3:"3 Make the questions",4:"4 Speaking"};
+const ACTN={1:"1 Listen & answer (short answers)",2:"2 Listen & fill in the gaps (dictation)",3:"3 Make the questions",4:"4 Speaking",5:"5 Video quiz (Leo)"};
 const getQ=()=>{try{return JSON.parse(localStorage.getItem("routineQ")||"[]")}catch(e){return[]}},setQ=a=>{try{localStorage.setItem("routineQ",JSON.stringify(a))}catch(e){}};
 const tx=p=>fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),keepalive:true}).catch(()=>setQ([...getQ(),p]));
 function logPost(p){if(!LOG_URL)return;tx(p);const q=getQ();if(q.length){setQ([]);q.forEach(tx)}}
@@ -432,13 +595,14 @@ function items(n){
   if(n===1) return [A1.map((d,i)=>`${i+1}. ${d.q}`),[...document.querySelectorAll("#list1 input")].map(i=>i.value.trim()?mark(ok1(A1[i.dataset.i],i.value),i.value.trim()):"")];
   if(n===2) return [GAPS.map((g,i)=>`${i+1}. ${g.w}`),[...document.querySelectorAll("#list2 .gap")].map(i=>i.value.trim()?mark(norm(i.value)===norm(GAPS[i.dataset.g].w),i.value.trim()):"")];
   if(n===3) return [A3.map((d,i)=>`${i+1}. ${d.a.replace(/<\/?u>/g,"")}`),[...document.querySelectorAll("#list3 input")].map(i=>i.value.trim()?mark(ok3(A3[i.dataset.i],i.value),i.value.trim()):"")];
+  if(n===5) return [VQ.map((d,i)=>`${i+1}. ${d.q}`),VQ.map((d,i)=>V.res[i]?(V.res[i].ok?"✔ ":"✘ ")+V.res[i].val:"")];
   if(n===4) return [SPK.map(d=>d.q),SPK.map((d,i)=>best4[i]==null?"":(best4[i]>=1?"✔":"✘")+(heard4[i]?` said: "${heard4[i]}"`:""))];
 }
 function logFlush(){
   if(!LOG_URL||!S.name)return;
   for(const n in LOG.dirty){if(!LOG.dirty[n])continue;LOG.dirty[n]=0;const [labels,words]=items(+n);
     logPost({lesson:LESSON,name:S.name,cls:S.cls,activity:ACTN[n],score:S.scores[n],total:S.max[n],status:"checked "+LOG.checks[n]+"x",
-      secs:Math.round((Date.now()-(LOG.t0[n]||LOG.start))/1000),labels,words,writing:""})}
+      secs:Math.round((Date.now()-(LOG.t0[n]||LOG.start))/1000),labels,words,writing:+n===5&&V.res[VQ.length-1]?V.res[VQ.length-1].val:""})}
 }
 addEventListener("pagehide",logFlush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")logFlush()});
 if(LOG_URL){const q=getQ();if(q.length){setQ([]);q.forEach(tx)}}
