@@ -57,10 +57,48 @@ input.right{border-color:var(--ok)!important;background:#e9f8f1}input.wrong{bord
 .line input.gap:focus{outline:none;border-style:solid;border-color:var(--sky)}
 .line input.gap.right{border:2px solid var(--ok);background:#e9f8f1}.line input.gap.wrong{border:2px solid var(--bad);background:#fdeeee}
 .fix{color:var(--ok);font-weight:700;font-size:.9em;margin-right:4px}
-/* A3 */
-.ansl{font-size:1.08em;margin-bottom:8px}
+/* A3 boss battle */
+.arena{position:relative;background:linear-gradient(180deg,#2B2340 0%,#4A3A6B 100%);border-radius:20px;padding:16px;color:#fff;overflow:hidden}
+.arena.hurt{animation:hurt .45s}
+@keyframes hurt{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.arena.hurt::after{content:"";position:absolute;inset:0;background:#ff3b3b66;pointer-events:none;animation:fadeo .7s forwards}
+@keyframes fadeo{to{opacity:0}}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lives{font-size:1.6em;letter-spacing:3px}
+.combo{font-size:1rem;background:#F4A62A;color:#2B2340;font-weight:800;border-radius:999px;padding:.2em .9em;transform:scale(0);transition:transform .2s}
+.combo.on{transform:scale(1)}.combo.big{animation:cpop .4s}
+@keyframes cpop{50%{transform:scale(1.35)}}
+.bossrow{display:flex;align-items:center;gap:18px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.boss{position:relative;font-size:110px;line-height:1;width:150px;height:150px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#7A5BB5 0%,#4A3A6B 70%);user-select:none}
+.boss .zz{position:absolute;top:-6px;right:0;font-size:34px;animation:zz 2s infinite}
+@keyframes zz{50%{transform:translate(6px,-8px);opacity:.5}}
+.boss.hit{animation:bhit .5s}
+@keyframes bhit{0%{filter:brightness(3)}30%{transform:translateX(14px) rotate(8deg)}60%{transform:translateX(-10px) rotate(-6deg)}100%{transform:none}}
+.boss.dead{animation:bdead 1.2s forwards}
+@keyframes bdead{to{transform:scale(.2) rotate(360deg);opacity:0}}
+.dmg{position:absolute;left:50%;top:10%;font-size:38px;font-weight:900;color:#FFD24D;text-shadow:0 3px 0 #b5402a;animation:dmg 1s forwards;pointer-events:none}
+@keyframes dmg{to{transform:translate(-50%,-70px);opacity:0}}
+.bside{flex:1;min-width:220px;max-width:420px}
+.bname{font-weight:800;font-size:1.15em}
+.hpbar{height:22px;background:#ffffff26;border-radius:999px;overflow:hidden;margin:6px 0;border:2px solid #ffffff55}
+.hpfill{height:100%;background:linear-gradient(90deg,#3FB68B,#9BE15D);border-radius:999px;transition:width .6s}
+.hpfill.mid{background:linear-gradient(90deg,#F4A62A,#FFD24D)}.hpfill.low{background:linear-gradient(90deg,#D94B4B,#EE7A5F)}
+.bubble{background:#fff;color:#2B2340;border-radius:14px;padding:.45em .8em;font-size:.95em;position:relative;margin-top:8px;font-style:italic}
+.qbox{background:#fff;color:var(--ink);border-radius:16px;padding:14px;margin-top:14px}
+.qbox .ansl{margin-bottom:10px}
 .ansl u{text-decoration:none;background:#FFD98A;border-radius:6px;padding:0 4px}
 .qw{color:var(--muted);font-size:.85em}
+.qbox input{width:100%;font:inherit;font-size:1.1em;padding:.55em .8em;border-radius:12px;border:2px solid var(--line)}
+.hintbox{margin-top:10px;background:#FFF1DC;border-left:5px solid var(--sun);border-radius:10px;padding:.5em .8em}
+.hintbox div{margin:.2em 0}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cards.line{min-height:52px;border:2px dashed var(--sunD);border-radius:12px;padding:8px;background:#fff}
+.card{background:var(--sky);color:#fff;font-weight:700;border-radius:10px;padding:.4em .8em;cursor:pointer;user-select:none}
+.cards.line .card{background:var(--sun);color:#2B2340}
+.bmsg{margin-top:10px;font-weight:700;min-height:1.3em}
+.endbox{text-align:center;padding:10px}
+.endbox .big{font-size:2em}
+.sfx{background:#ffffff26;color:#fff;padding:.25em .7em;font-size:.9em}
 /* A4 speaking */
 .speak .q{display:flex;flex-direction:column;gap:10px}
 .speak .qtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -155,10 +193,19 @@ td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
 
 <!-- EX3 -->
 <section class="panel ex hide" id="ex3">
-  <h2>Activity 3 · Make the questions</h2>
-  <p class="hint">Read the answer. Write the question for the <u style="text-decoration:none;background:#FFD98A;border-radius:6px;padding:0 4px">yellow</u> part. Remember: <b>do</b> with <i>I, you, we, they</i> · <b>does</b> with <i>he, she, it, Mai, Tom</i>. Stuck? Press 💡.</p>
-  <div id="list3"></div>
-  <div class="row" style="margin-top:14px"><button class="btn-sun" onclick="check3()">Check</button><button class="btn-ghost" onclick="build3()">Try again</button></div>
+  <h2>Activity 3 · Boss Battle: Make the questions</h2>
+  <p class="hint">Wake up the <b>Snooze Monster</b>! Write the question for the <u style="text-decoration:none;background:#FFD98A;border-radius:6px;padding:0 4px">yellow</u> part. Remember: <b>do</b> with <i>I, you, we, they</i> · <b>does</b> with <i>he, she, it, Mai, Tom</i>. Each right question hits the boss. Right answers in a row make a 🔥 combo (bigger hits!). You have 3 ❤️.</p>
+  <div class="arena" id="arena">
+    <div class="hud"><span class="lives" id="lives"></span><span class="combo" id="combo"></span><button class="sfx" id="sfxB" onclick="toggleSfx()">🔊 Sound</button></div>
+    <div class="bossrow">
+      <div class="boss" id="boss">👾<span class="zz">💤</span></div>
+      <div class="bside"><div class="bname">😴 The Snooze Monster</div>
+        <div class="hpbar"><div class="hpfill" id="hpfill" style="width:100%"></div></div>
+        <div style="font-size:.9em;opacity:.85" id="hptext">HP 100 / 100</div>
+        <div class="bubble" id="bubble">Zzz… Nobody can wake me up!</div></div>
+    </div>
+    <div class="qbox" id="qbox3"></div>
+  </div>
   <div class="feedback" id="fb3"></div>
 </section>
 
@@ -240,7 +287,7 @@ function toggleSlow(n){
 
 /* ---------- STATE / NAV ---------- */
 const MS=[1,2,3,4,5],RPT=6;
-const NAMES={1:"Listen & answer",2:"Fill in the gaps",3:"Make questions",4:"Speaking",5:"Video quiz"};
+const NAMES={1:"Listen & answer",2:"Fill in the gaps",3:"Boss Battle",4:"Speaking",5:"Video quiz"};
 const S={name:"",cls:"",scores:{},max:{}};
 let cur=0;
 function begin(){
@@ -337,45 +384,128 @@ function show2(){
   document.querySelectorAll("#list2 .gap.wrong").forEach(i=>{const p=i.previousElementSibling;if(!(p&&p.classList.contains("fix")))i.insertAdjacentHTML("beforebegin",`<span class="fix">${esc(GAPS[i.dataset.g].w)}</span>`)});
 }
 
-/* ---------- ACTIVITY 3: MAKE THE QUESTIONS ---------- */
+/* ---------- ACTIVITY 3: BOSS BATTLE – MAKE THE QUESTIONS ----------
+   a = the answer (the <u>yellow</u> part is what the question asks about)
+   c = the model question · alt = other right questions · who = help for do/does */
 const A3=[
-  {a:"I get up <u>at six o'clock</u>.",ok:["what time do you get up","what time do you get up in the morning"],h:"What time …?"},
-  {a:"I go to school <u>by bike</u>.",ok:["how do you go to school","how do you get to school","how do you travel to school"],h:"How …?"},
-  {a:"My school starts <u>at seven o'clock</u>.",ok:["what time does your school start"],h:"What time …?"},
-  {a:"Mai has lunch <u>in the school canteen</u>.",ok:["where does mai have lunch","where does mai have her lunch","where does mai eat lunch"],h:"Where …?"},
-  {a:"Tom's school finishes <u>at half past four</u>.",ok:["what time does tom's school finish","what time does toms school finish","what time does tom's school end"],h:"What time …?"},
-  {a:"I <u>play football</u> after school.",ok:["what do you do after school"],h:"What … do …?"},
-  {a:"Mai <u>does her homework</u> in the evening.",ok:["what does mai do in the evening"],h:"What … do …?"},
-  {a:"I go to bed <u>at half past nine</u>.",ok:["what time do you go to bed"],h:"What time …?"}
+  {a:"I get up <u>at six o'clock</u>.",c:"What time do you get up?",alt:["what time do you get up in the morning"],who:"I → you → <b>do</b>"},
+  {a:"I go to school <u>by bike</u>.",c:"How do you go to school?",alt:["how do you get to school","how do you travel to school"],who:"I → you → <b>do</b>"},
+  {a:"My school starts <u>at seven o'clock</u>.",c:"What time does your school start?",alt:["what time does your school begin"],who:"my school → it → <b>does</b>"},
+  {a:"Mai has lunch <u>in the school canteen</u>.",c:"Where does Mai have lunch?",alt:["where does mai have her lunch","where does mai eat lunch"],who:"Mai → she → <b>does</b>"},
+  {a:"Tom's school finishes <u>at half past four</u>.",c:"What time does Tom's school finish?",alt:["what time does toms school finish","what time does tom's school end"],who:"Tom's school → it → <b>does</b>"},
+  {a:"I <u>play football</u> after school.",c:"What do you do after school?",alt:[],who:"I → you → <b>do</b>"},
+  {a:"Mai <u>does her homework</u> in the evening.",c:"What does Mai do in the evening?",alt:[],who:"Mai → she → <b>does</b>"},
+  {a:"I go to bed <u>at half past nine</u>.",c:"What time do you go to bed?",alt:[],who:"I → you → <b>do</b>"},
+  {a:"Tom has lunch <u>at home</u>.",c:"Where does Tom have lunch?",alt:["where does tom have his lunch","where does tom eat lunch"],who:"Tom → he → <b>does</b>"},
+  {a:"Mai goes to school <u>by bike</u>.",c:"How does Mai go to school?",alt:["how does mai get to school","how does mai travel to school"],who:"Mai → she → <b>does</b>"},
+  {a:"Tom gets up <u>at six o'clock</u>.",c:"What time does Tom get up?",alt:[],who:"Tom → he → <b>does</b>"},
+  {a:"I have lunch <u>in the school canteen</u>.",c:"Where do you have lunch?",alt:["where do you have your lunch","where do you eat lunch"],who:"I → you → <b>do</b>"},
+  {a:"Tom <u>watches TV</u> in the evening.",c:"What does Tom do in the evening?",alt:[],who:"Tom → he → <b>does</b>"},
+  {a:"My friends <u>play football</u> after school.",c:"What do your friends do after school?",alt:[],who:"my friends → they → <b>do</b>"},
+  {a:"She goes to bed <u>at half past nine</u>.",c:"What time does she go to bed?",alt:[],who:"she → <b>does</b>"}
 ];
-S.max[3]=A3.length;
-const okList3=d=>d.ok.flatMap(q=>[q,q.replace(/^what time/,"when")]).map(q=>q.replace(/\busually /g,""));
+S.max[3]=10;   // score = how much of the boss's health the student took away (10 = boss defeated)
+const okList3=d=>[norm(d.c),...d.alt].flatMap(q=>[q,q.replace(/^what time/,"when")]);
 function ok3(d,v){const x=norm(v).replace(/\busually /g,"");return okList3(d).includes(x)}
+const qword=d=>d.c.split(/ (do|does) /)[0];
+const aux=d=>/ does /.test(d.c)?"does":"do";
 function tip3(d,v){
-  const x=norm(v);if(!x)return "Write your question.";
-  const target=d.ok[0],w=x.split(" ");
-  if(/^(i|you|he|she|mai|tom|my|it)\b/.test(x))return "Start with a question word: "+d.h;
-  if(/\bdoes\b/.test(target)&&/\bdo\b/.test(x)&&!/\bdoes\b/.test(x))return "Use <b>does</b>, not do.";
-  if(/\bdo you\b/.test(target)&&/\bdoes\b/.test(x))return "Use <b>do</b> with <i>you</i>.";
+  const x=norm(v),w=x.split(" ");
+  if(/^(i|you|he|she|mai|tom|my|it|they)\b/.test(x))return "Start with a question word.";
+  if(aux(d)==="does"&&/\bdo\b/.test(x)&&!/\bdoes\b/.test(x))return "Use <b>does</b>, not do.";
+  if(aux(d)==="do"&&/\bdoes\b/.test(x))return "Use <b>do</b>, not does.";
   const k=w.findIndex(y=>y==="do"||y==="does");
-  if(k>=0&&w.slice(k+1).some(y=>["gets","goes","starts","finishes","has","plays","does","ends"].includes(y)))return "After do/does, use the verb with no -s (e.g. <i>start</i>, <i>have</i>).";
+  if(k>=0&&w.slice(k+1).some(y=>["gets","goes","starts","finishes","has","plays","watches","ends"].includes(y)))return "After do/does, use the verb with no -s (e.g. <i>start</i>, <i>have</i>).";
   if(!/\b(do|does)\b/.test(x))return "Don't forget <b>do</b> or <b>does</b>.";
-  return "Check the word order: question word + do/does + who + verb …?";
+  return "Check the words and the word order.";
 }
+const TAUNT=["Zzz… Nobody can wake me up!","Ha! Is that a question? Zzz…","Five more minutes… zzz…","My alarm clock is broken! Ha ha!","You can't ask questions! Zzz…"];
+const OUCH=["Ouch! Who is asking questions?!","Aaah! Stop it!","No! I want to sleep!","Hey! That's a good question!","Grrr… I'm waking up!"];
+const B={};
+let SFX=true;
+function toggleSfx(){SFX=!SFX;$("sfxB").textContent=SFX?"🔊 Sound":"🔇 Sound"}
+let actx=null;
+function beep(type){if(!SFX)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const now=actx.currentTime;
+  const seq={hit:[[520,.07],[780,.09]],combo:[[520,.06],[660,.06],[880,.12]],hurt:[[220,.12],[150,.2]],win:[[523,.12],[659,.12],[784,.12],[1047,.3]],lose:[[300,.2],[220,.2],[150,.4]]}[type];
+  let t=now;seq.forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type==="hurt"||type==="lose"?"sawtooth":"square";o.frequency.value=f;
+    g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
 function build3(){
-  $("list3").innerHTML=A3.map((d,i)=>`<div class="q"><div class="ansl"><b>${i+1}.</b> <span class="qw">Answer:</span> ${d.a}</div>
-    <div class="qa"><input type="text" data-i="${i}" autocomplete="off" spellcheck="false" placeholder="Write the question …?">
-    <button class="btn-ghost" style="padding:.4em .8em" onclick="this.outerHTML='<span class=\\'qw\\'>💡 ${d.h}</span>'">💡</button></div>
-    <div class="model" id="m3_${i}"></div></div>`).join("");
-  document.querySelectorAll("#list3 input").forEach(i=>i.oninput=()=>{i.classList.remove("right","wrong");$("m3_"+i.dataset.i).innerHTML=""});
-  $("fb3").textContent="";
+  Object.assign(B,{hp:100,lives:3,combo:0,best:0,order:shuffle(A3.map((_,i)=>i)),pos:0,hint:0,lostLife:false,over:false,log:B.log||[]});
+  $("boss").className="boss";$("boss").innerHTML="👾<span class=\"zz\">💤</span>";
+  say(TAUNT[0]);drawHud();nextQ3(true);
 }
-function check3(){
-  let s=0;document.querySelectorAll("#list3 input").forEach(inp=>{const d=A3[inp.dataset.i],v=inp.value,ok=ok3(d,v);if(ok)s++;
-    inp.classList.toggle("right",ok);inp.classList.toggle("wrong",!ok);
-    $("m3_"+inp.dataset.i).innerHTML=ok?`<span class="ok">✔ Great question!</span>${/\?\s*$/.test(v)?"":" Remember the question mark (?)."}`:`✘ ${tip3(d,v)}`});
-  if(S.scores[3]!=null) document.querySelectorAll("#list3 input.wrong").forEach(inp=>{const t=A3[inp.dataset.i].ok[0];$("m3_"+inp.dataset.i).innerHTML+=` Answer: <b>${t[0].toUpperCase()+t.slice(1).replace("tom's","Tom's").replace("mai","Mai")}?</b>`});
-  setScore(3,s);
+function say(t){$("bubble").textContent=t}
+function drawHud(){
+  $("lives").textContent="❤️".repeat(B.lives)+"🤍".repeat(3-B.lives);
+  const c=$("combo");c.classList.toggle("on",B.combo>=2);c.textContent=`🔥 x${B.combo} COMBO`;
+  const f=$("hpfill");f.style.width=B.hp+"%";f.className="hpfill"+(B.hp<=30?" low":B.hp<=60?" mid":"");
+  $("hptext").textContent=`HP ${B.hp} / 100`;
+}
+function curQ(){return A3[B.order[B.pos%B.order.length]]}
+function nextQ3(first){
+  if(!first)B.pos++;if(B.pos&&B.pos%B.order.length===0)B.order=shuffle(B.order);
+  B.hint=0;B.lostLife=false;B.picked=[];B.cards=null;drawQ3();
+}
+function drawQ3(msg){
+  const d=curQ();
+  let hints="";
+  if(B.hint>=1)hints+=`<div>💡 1. Start with: <b>${qword(d)}</b> …?</div>`;
+  if(B.hint>=2)hints+=`<div>💡 2. ${d.who} → <b>${qword(d)} ${aux(d)}</b> …?</div>`;
+  if(B.hint>=3)hints+=`<div>💡 3. Put the word cards in order.</div>`;
+  let work;
+  if(B.hint>=3){
+    if(!B.cards){const w=d.c.replace("?","").split(" ");B.cards=shuffle([...w,aux(d)==="do"?"does":"do","?"]).map((t,k)=>({t,k}));B.picked=[]}
+    work=`<div class="cards line" id="cline">${B.picked.map(k=>`<span class="card" onclick="unpick(${k})">${esc(B.cards.find(c=>c.k===k).t)}</span>`).join("")||"<span style='color:var(--muted)'>Tap the cards…</span>"}</div>
+      <div class="cards">${B.cards.filter(c=>!B.picked.includes(c.k)).map(c=>`<span class="card" onclick="pick(${c.k})">${esc(c.t)}</span>`).join("")}</div>`;
+  }else work=`<input type="text" id="in3" autocomplete="off" spellcheck="false" placeholder="Write the question …?">`;
+  $("qbox3").innerHTML=`<div class="ansl"><span class="qw">Answer:</span> <b style="font-size:1.1em">${d.a}</b></div>${work}
+    <div class="row" style="margin-top:10px"><button class="btn-sun" onclick="attack()">⚔️ Attack!</button></div>
+    ${hints?`<div class="hintbox">${hints}</div>`:""}<div class="bmsg" id="bmsg">${msg||""}</div>`;
+  const i=$("in3");if(i){i.focus();i.onkeydown=e=>{if(e.key==="Enter")attack()}}
+}
+function pick(k){B.picked.push(k);drawQ3()}
+function unpick(k){B.picked=B.picked.filter(x=>x!==k);drawQ3()}
+function attack(){
+  if(B.over)return;const d=curQ();
+  let v;
+  if(B.hint>=3){v=B.picked.map(k=>B.cards.find(c=>c.k===k).t).join(" ").replace(" ?","?")}else v=$("in3").value.trim();
+  if(!v){$("bmsg").innerHTML="<span class='bad'>Write your question first.</span>";return}
+  if(ok3(d,v)){
+    const clean=B.hint===0;B.combo=clean?B.combo+1:0;B.best=Math.max(B.best,B.combo);
+    const dmg=clean?10+5*Math.min(B.combo-1,4):5;
+    B.hp=Math.max(0,B.hp-dmg);B.log.push({a:d.a.replace(/<\/?u>/g,""),v,ok:true,hints:B.hint});
+    const boss=$("boss");boss.classList.remove("hit");void boss.offsetWidth;boss.classList.add("hit");
+    boss.insertAdjacentHTML("beforeend",`<span class="dmg">-${dmg}</span>`);setTimeout(()=>{const x=boss.querySelector(".dmg");x&&x.remove()},1000);
+    if(B.combo>=2){$("combo").classList.remove("big");void $("combo").offsetWidth;$("combo").classList.add("big")}
+    beep(B.combo>=2?"combo":"hit");say(OUCH[Math.floor(Math.random()*OUCH.length)]);drawHud();score3();
+    if(B.hp<=0){win3();return}
+    B.cards=null;
+    const q=!/\?\s*$/.test(v)&&B.hint<3?" (Remember the question mark ?)":"";
+    $("qbox3").querySelector(".row").innerHTML=`<button class="btn-sky" onclick="nextQ3()">Next ›</button>`;
+    $("bmsg").innerHTML=`<span class="ok">💥 HIT! -${dmg} HP${B.combo>=2?` · 🔥 ${B.combo} in a row!`:""}</span> <span style="color:var(--muted)">${esc(d.c)}${q}</span>`;
+    const i=$("in3");if(i)i.disabled=true;
+  }else{
+    B.combo=0;
+    if(!B.lostLife){B.lostLife=true;B.lives--;const a=$("arena");a.classList.remove("hurt");void a.offsetWidth;a.classList.add("hurt");beep("hurt");say(TAUNT[1+Math.floor(Math.random()*4)])}
+    B.log.push({a:d.a.replace(/<\/?u>/g,""),v,ok:false,hints:B.hint});
+    drawHud();
+    if(B.lives<=0){lose3();return}
+    B.hint=Math.min(3,B.hint+1);
+    const keep=B.hint<3?v:"";drawQ3(`<span class="bad">✘ ${tip3(d,v)}</span> Try again with the hint!`);
+    const i=$("in3");if(i&&keep)i.value=keep;
+  }
+}
+function score3(){setScore(3,Math.round((100-B.hp)/10))}
+function win3(){
+  B.over=true;beep("win");const boss=$("boss");boss.innerHTML="😵";boss.classList.add("dead");say("OK, OK! I'm awake! You win!");
+  $("qbox3").innerHTML=`<div class="endbox"><div class="big">🏆 You beat the Snooze Monster!</div>
+    <p>❤️ Lives left: ${B.lives} · 🔥 Best combo: ${B.best}</p><button class="btn-sun" onclick="build3()">🔄 Play again</button></div>`;
+}
+function lose3(){
+  B.over=true;beep("lose");say("Zzz… Ha ha! I'm still sleeping!");
+  const d=curQ();
+  $("qbox3").innerHTML=`<div class="endbox"><div class="big">💤 Game over!</div>
+    <p>The answer was: <b>${esc(d.c)}</b></p><p>The monster has ${B.hp} HP left. You can do it!</p><button class="btn-sun" onclick="build3()">🔄 Try again</button></div>`;
 }
 
 /* ---------- ACTIVITY 4: SPEAKING ---------- */
@@ -593,7 +723,7 @@ function downloadResult(){
 
 /* ---------- SEND ANSWERS TO THE TEACHER'S GOOGLE SHEET (same format as the other lessons) ---------- */
 const LOG={dirty:{},checks:{},t0:{},start:Date.now()};
-const ACTN={1:"1 Listen & answer (short answers)",2:"2 Listen & fill in the gaps (dictation)",3:"3 Make the questions",4:"4 Speaking",5:"5 Video quiz (Daily Routines Listening)"};
+const ACTN={1:"1 Listen & answer (short answers)",2:"2 Listen & fill in the gaps (dictation)",3:"3 Boss Battle (make the questions)",4:"4 Speaking",5:"5 Video quiz (Daily Routines Listening)"};
 const getQ=()=>{try{return JSON.parse(localStorage.getItem("routineQ")||"[]")}catch(e){return[]}},setQ=a=>{try{localStorage.setItem("routineQ",JSON.stringify(a))}catch(e){}};
 const tx=p=>fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),keepalive:true}).catch(()=>setQ([...getQ(),p]));
 function logPost(p){if(!LOG_URL)return;tx(p);const q=getQ();if(q.length){setQ([]);q.forEach(tx)}}
@@ -601,7 +731,7 @@ const mark=(ok,ans)=>ok?"✔ "+ans:"✘ "+ans;
 function items(n){
   if(n===1) return [A1.map((d,i)=>`${i+1}. ${d.q}`),[...document.querySelectorAll("#list1 input")].map(i=>i.value.trim()?mark(ok1(A1[i.dataset.i],i.value),i.value.trim()):"")];
   if(n===2) return [GAPS.map((g,i)=>`${i+1}. ${g.w}`),[...document.querySelectorAll("#list2 .gap")].map(i=>i.value.trim()?mark(norm(i.value)===norm(GAPS[i.dataset.g].w),i.value.trim()):"")];
-  if(n===3) return [A3.map((d,i)=>`${i+1}. ${d.a.replace(/<\/?u>/g,"")}`),[...document.querySelectorAll("#list3 input")].map(i=>i.value.trim()?mark(ok3(A3[i.dataset.i],i.value),i.value.trim()):"")];
+  if(n===3) return [B.log.map(l=>l.a),B.log.map(l=>(l.ok?"✔ ":"✘ ")+l.v+(l.hints?` (hint ${l.hints})`:""))];
   if(n===5) return [VQ.map((d,i)=>`${i+1}. ${d.q}`),VQ.map((d,i)=>V.res[i]?(V.res[i].ok===true?"✔ ":V.res[i].ok===false?"✘ ":"")+V.res[i].val:"")];
   if(n===4) return [SPK.map(d=>d.q),SPK.map((d,i)=>best4[i]==null?"":(best4[i]>=1?"✔":"✘")+(heard4[i]?` said: "${heard4[i]}"`:""))];
 }
