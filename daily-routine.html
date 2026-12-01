@@ -108,6 +108,24 @@ input.right{border-color:var(--ok)!important;background:#e9f8f1}input.wrong{bord
 .rec{background:var(--coral);color:#fff}.rec.on{background:#ff3b3b;color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
 .stars{font-size:1.3em;letter-spacing:2px}
+/* A4 dice */
+.diceZone{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--card2);border-radius:20px;padding:22px}
+.scene{width:120px;height:120px;perspective:600px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.2,.8,.25,1);transform:rotateX(-20deg) rotateY(25deg)}
+.face{position:absolute;inset:0;background:#fff;border:3px solid var(--sun);border-radius:20px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14px;box-shadow:inset 0 0 18px #F4A62A44}
+.face i{width:20px;height:20px;border-radius:50%;background:#2B2340;place-self:center}
+.face i.e{background:none}
+.f1{transform:translateZ(60px)}.f2{transform:rotateY(90deg) translateZ(60px)}.f3{transform:rotateY(180deg) translateZ(60px)}
+.f4{transform:rotateY(-90deg) translateZ(60px)}.f5{transform:rotateX(90deg) translateZ(60px)}.f6{transform:rotateX(-90deg) translateZ(60px)}
+.f1 i:not(.e){background:var(--coral)}
+.diceSide{display:flex;flex-direction:column;gap:12px;align-items:center}
+.rollB{font-size:1.3em;padding:.6em 1.6em}
+.board{display:grid;grid-template-columns:repeat(6,40px);gap:6px}
+.board span{height:40px;border-radius:10px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--muted)}
+.board span.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.board span.now{border-color:var(--sun);color:var(--ink)}
+.rolled{font-size:1.25em;font-weight:800;color:var(--sunD)}
+.hiddenq{color:var(--muted);font-style:italic}
 /* A5 video quiz */
 .vwrap{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
 .vwrap iframe,.vwrap>div{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -211,9 +229,18 @@ td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
 
 <!-- EX4 -->
 <section class="panel ex hide speak" id="ex4">
-  <h2>Activity 4 · Speaking: Talk about your day</h2>
-  <p class="hint">1) Press 🔊 to hear the question. 2) Press 🎤 and answer about <b>your</b> day in a full sentence. 3) Press ▶ to hear yourself. Stuck? Press 💡.</p>
+  <h2>Activity 4 · Speaking: Roll the dice!</h2>
+  <p class="hint">1) Press <b>🎲 Roll</b>. 2) <b>Listen</b> to the question. 3) Press 🎤 and answer about <b>your</b> day in a full sentence. Answer all 6 numbers to finish! Stuck? Press 👀 or 💡.</p>
   <div id="speechNote" class="hint hide" style="color:var(--sunD)"></div>
+  <div class="diceZone">
+    <div class="scene"><div class="cube" id="cube">
+      <div class="face f1"></div><div class="face f2"></div><div class="face f3"></div><div class="face f4"></div><div class="face f5"></div><div class="face f6"></div>
+    </div></div>
+    <div class="diceSide">
+      <button class="btn-sun rollB" id="rollB" onclick="roll()">🎲 Roll</button>
+      <div class="board" id="board"></div>
+    </div>
+  </div>
   <div id="list4"></div>
   <div class="feedback" id="fb4"></div>
 </section>
@@ -287,7 +314,7 @@ function toggleSlow(n){
 
 /* ---------- STATE / NAV ---------- */
 const MS=[1,2,3,4,5],RPT=6;
-const NAMES={1:"Listen & answer",2:"Fill in the gaps",3:"Boss Battle",4:"Speaking",5:"Video quiz"};
+const NAMES={1:"Listen & answer",2:"Fill in the gaps",3:"Boss Battle",4:"Dice speaking",5:"Video quiz"};
 const S={name:"",cls:"",scores:{},max:{}};
 let cur=0;
 function begin(){
@@ -508,7 +535,8 @@ function lose3(){
     <p>The answer was: <b>${esc(d.c)}</b></p><p>The monster has ${B.hp} HP left. You can do it!</p><button class="btn-sun" onclick="build3()">🔄 Try again</button></div>`;
 }
 
-/* ---------- ACTIVITY 4: SPEAKING ---------- */
+/* ---------- ACTIVITY 4: SPEAKING – ROLL THE DICE ----------
+   DICE = which question (from SPK below) is on each dice number 1–6 */
 // need: the answer must contain one of these words ("TIME" = any time word). A full answer has 3+ words.
 const TIMEW=["o'clock","oclock","clock","half","past","quarter","am","pm","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirty","fifteen","forty","fifty","twenty"];
 const VERBS=["play","go","do","watch","read","help","study","ride","swim","have","listen","draw","cook","learn","practise","practice","visit","walk","eat","sleep","take","clean","use","chat","talk","sing","dance","run","wash","feed","brush","relax","stay","make","plays","goes","does"];
@@ -522,9 +550,13 @@ const SPK=[
   {q:"What do you do in the evening?",help:"In the evening, I do my homework and watch TV.",need:VERBS},
   {q:"What time do you go to bed?",help:"I go to bed at ___.",need:"TIME"}
 ];
-S.max[4]=SPK.length;
+const DICE=[0,1,3,5,6,7];   // 1 get up · 2 go to school · 3 lunch · 4 after school · 5 evening · 6 go to bed
+S.max[4]=DICE.length;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const best4={},clips={},heard4={};
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const SHOW={1:[0,0],2:[0,-90],3:[0,180],4:[0,90],5:[-90,0],6:[90,0]};
+let spins=0,rolling=false,face=0;
 function judge(d,text){
   const w=norm(text).split(" ").filter(Boolean);if(!w.length)return 0;
   const has=d.need==="TIME"?(w.some(x=>TIMEW.includes(x))||/\d/.test(text)):d.need.some(n=>w.includes(n));
@@ -532,15 +564,35 @@ function judge(d,text){
 }
 function build4(){
   if(!SR){$("speechNote").classList.remove("hide");$("speechNote").textContent="Tip: open this page in Chrome or Edge so the computer can check your answers. You can still record and listen to yourself, then tick ✔ when you answer well.";}
-  $("list4").innerHTML=SPK.map((d,i)=>`<div class="q"><div class="qtop">
-     <div class="target">${i+1}. ${d.q}<div class="helpline"><a href="#" onclick="event.preventDefault();this.parentNode.textContent='💡 '+SPK[${i}].help">💡 Need help?</a></div></div>
-     <button class="say" onclick="play('q${i}')">🔊 Question</button></div>
-   <div class="row"><button class="rec" id="rec${i}" onclick="record(${i})">🎤 Answer</button>
-   <button class="btn-mint" id="play${i}" onclick="playMe(${i})" disabled style="opacity:.5">▶ Hear myself</button>
-   ${SR?"":`<button class="btn-ghost" onclick="selfTick(${i})">✔ I answered</button>`}
-   <span class="stars" id="st${i}"></span></div><div class="heard" id="hd${i}"></div></div>`).join("");
+  for(let n=1;n<=6;n++)document.querySelector("#cube .f"+n).innerHTML=[1,2,3,4,5,6,7,8,9].map(k=>`<i class="${PIPS[n].includes(k)?"":"e"}"></i>`).join("");
+  drawBoard();$("list4").innerHTML="";
 }
-function score4(){setScore(4,Object.values(best4).filter(v=>v>=1).length)}
+function drawBoard(){$("board").innerHTML=DICE.map((qi,f)=>`<span class="${best4[qi]>=1?"done":f+1===face?"now":""}">${best4[qi]>=1?"✔":f+1}</span>`).join("")}
+function roll(){
+  if(rolling)return;rolling=true;pauseAll();$("rollB").disabled=true;
+  const left=DICE.map((qi,f)=>f+1).filter(f=>!(best4[DICE[f-1]]>=1));
+  const pool=left.length?left:[1,2,3,4,5,6];
+  let n=pool[Math.floor(Math.random()*pool.length)];
+  if(pool.length>1&&n===face)n=pool.find(x=>x!==face);
+  face=n;spins+=2;const [rx,ry]=SHOW[n];
+  $("cube").style.transform=`rotateX(${spins*360+rx}deg) rotateY(${spins*360+ry}deg)`;
+  $("list4").innerHTML=`<p class="vwait" style="text-align:center">🎲 Rolling…</p>`;
+  setTimeout(()=>{rolling=false;$("rollB").disabled=false;$("rollB").textContent="🎲 Roll again";drawBoard();showDie(n)},1350);
+}
+function showDie(n){
+  const i=DICE[n-1],d=SPK[i];
+  $("list4").innerHTML=`<div class="q" style="margin-top:14px"><div class="qtop">
+     <div class="target"><span class="rolled">🎲 You rolled ${n}!</span><div id="qt${i}" class="hiddenq">Listen to the question…</div>
+       <div class="helpline"><a href="#" onclick="event.preventDefault();$('qt${i}').textContent=SPK[${i}].q;$('qt${i}').className='';this.remove()" style="margin-right:14px">👀 Show the question</a><a href="#" onclick="event.preventDefault();this.parentNode.insertAdjacentHTML('beforeend','<div>💡 '+esc(SPK[${i}].help)+'</div>');this.remove()">💡 Need help?</a></div></div>
+     <button class="say" onclick="play('q${i}')">🔊 Listen again</button></div>
+   <div class="row"><button class="rec" id="rec${i}" onclick="record(${i})">🎤 Answer</button>
+   <button class="btn-mint" id="play${i}" onclick="playMe(${i})" ${clips[i]?"":"disabled style=\"opacity:.5\""}>▶ Hear myself</button>
+   ${SR?"":`<button class="btn-ghost" onclick="selfTick(${i})">✔ I answered</button>`}
+   <span class="stars" id="st${i}">${best4[i]>=1?"⭐⭐⭐":""}</span></div><div class="heard" id="hd${i}"></div></div>`;
+  play("q"+i);
+}
+function score4(){setScore(4,DICE.filter(qi=>best4[qi]>=1).length);drawBoard();
+  if(DICE.every(qi=>best4[qi]>=1))$("fb4").innerHTML="🏆 Amazing! You answered all 6 numbers. Roll again to practise more, or press Next.";}
 function selfTick(i){best4[i]=1;heard4[i]="(ticked by student)";$("st"+i).textContent="⭐⭐⭐";score4()}
 async function record(i){
   const btn=$("rec"+i);if(btn.classList.contains("on")) return;
@@ -733,7 +785,7 @@ function items(n){
   if(n===2) return [GAPS.map((g,i)=>`${i+1}. ${g.w}`),[...document.querySelectorAll("#list2 .gap")].map(i=>i.value.trim()?mark(norm(i.value)===norm(GAPS[i.dataset.g].w),i.value.trim()):"")];
   if(n===3) return [B.log.map(l=>l.a),B.log.map(l=>(l.ok?"✔ ":"✘ ")+l.v+(l.hints?` (hint ${l.hints})`:""))];
   if(n===5) return [VQ.map((d,i)=>`${i+1}. ${d.q}`),VQ.map((d,i)=>V.res[i]?(V.res[i].ok===true?"✔ ":V.res[i].ok===false?"✘ ":"")+V.res[i].val:"")];
-  if(n===4) return [SPK.map(d=>d.q),SPK.map((d,i)=>best4[i]==null?"":(best4[i]>=1?"✔":"✘")+(heard4[i]?` said: "${heard4[i]}"`:""))];
+  if(n===4) return [DICE.map((qi,f)=>`🎲${f+1}. ${SPK[qi].q}`),DICE.map(qi=>best4[qi]==null?"":(best4[qi]>=1?"✔":"✘")+(heard4[qi]?` said: "${heard4[qi]}"`:""))];
 }
 function logFlush(){
   if(!LOG_URL||!S.name)return;
