@@ -322,10 +322,40 @@ function begin(){
   S.name=$("sName").value.trim();S.cls=$("sClass").value.trim();
   if(!S.name){$("startMsg").textContent="Please write your name.";return}
   if(!S.cls){$("startMsg").textContent="Please write your class.";return}
-  $("who").textContent=`🧒 ${S.name} · ${S.cls}`;
-  $("start").classList.add("hide");$("tabs").classList.remove("hide");$("navbar").classList.remove("hide");
-  go(1);
+  enter();go(1);
 }
+function enter(){
+  $("who").innerHTML=`🧒 ${esc(S.name)} · ${esc(S.cls)} · <a href="#" onclick="event.preventDefault();newStudent()">Not you? Start again</a>`;
+  $("start").classList.add("hide");$("tabs").classList.remove("hide");$("navbar").classList.remove("hide");
+}
+/* ---- remember the student and their work when the page is refreshed ---- */
+const SAVE_KEY="routineSave";let QUIET=false,saveT=null;
+function saveState(){
+  if(!S.name||QUIET)return;
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({name:S.name,cls:S.cls,tab:cur,scores:S.scores,
+    a1:[...document.querySelectorAll("#list1 input")].map(i=>i.value),a1c:S.scores[1]!=null,
+    a2:[...document.querySelectorAll("#list2 .gap")].map(i=>i.value),a2c:S.scores[2]!=null,
+    best4,heard4,v:{res:V.res,cur:V.cur},log3:B.log}))}catch(e){}
+}
+const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(saveState,400)};
+function newStudent(){logFlush();QUIET=true;S.name="";try{localStorage.removeItem(SAVE_KEY)}catch(e){}location.reload()}
+function restore(){
+  let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE_KEY)||"null")}catch(e){}
+  if(!sv||!sv.name)return;
+  QUIET=true;
+  try{
+    S.name=sv.name;S.cls=sv.cls;$("sName").value=sv.name;$("sClass").value=sv.cls;enter();
+    (sv.a1||[]).forEach((v,k)=>{const i=document.querySelectorAll("#list1 input")[k];if(i)i.value=v});if(sv.a1c)check1();
+    (sv.a2||[]).forEach((v,k)=>{const i=document.querySelectorAll("#list2 .gap")[k];if(i)i.value=v});if(sv.a2c)check2();
+    Object.assign(best4,sv.best4||{});Object.assign(heard4,sv.heard4||{});drawBoard();
+    if(sv.v){V.res=sv.v.res||{};V.cur=sv.v.cur||0;V.maxT=V.cur?PAUSES[Math.min(V.cur,PAUSES.length)-1]:0}
+    if(sv.log3)B.log=sv.log3;
+    Object.assign(S.scores,sv.scores||{});
+    for(const n in S.scores){const fb=$("fb"+n),m=S.max[n],sc=S.scores[n];if(fb&&sc!=null){fb.className="feedback "+(sc===m?"ok":"bad");fb.textContent=(sc===m?"🌟 Excellent! ":sc>=m/2?"👍 Good job! ":"💪 Keep trying! ")+`Score: ${sc}/${m}`}}
+  }catch(e){}
+  QUIET=false;go(sv.tab||1);
+}
+document.addEventListener("input",saveSoon);
 function renderTabs(){
   $("tabs").innerHTML=MS.map(i=>`<button class="tab ${cur===i?"on":""}" onclick="go(${i})">${i}. ${NAMES[i]}${S.scores[i]!=null?`<span class="sc">${S.scores[i]}/${S.max[i]}</span>`:""}</button>`).join("")
    +`<button class="tab ${cur===RPT?"on":""}" onclick="go(RPT)">🏆 Report</button>`;
@@ -339,9 +369,9 @@ function go(i){
   if(i===5) loadVideo();
   $("prevB").style.visibility=i===1?"hidden":"visible";
   $("nextB").textContent=i===5?"See my report ›":"Next ›";$("nextB").style.visibility=i===RPT?"hidden":"visible";
-  renderTabs();window.scrollTo({top:0,behavior:"smooth"});
+  renderTabs();window.scrollTo({top:0,behavior:"smooth"});saveState();
 }
-function setScore(n,s){S.scores[n]=s;LOG.dirty[n]=1;LOG.checks[n]=(LOG.checks[n]||0)+1;renderTabs();const fb=$("fb"+n),m=S.max[n];
+function setScore(n,s){S.scores[n]=s;if(!QUIET){LOG.dirty[n]=1;LOG.checks[n]=(LOG.checks[n]||0)+1;saveSoon()}renderTabs();const fb=$("fb"+n),m=S.max[n];
   fb.className="feedback "+(s===m?"ok":"bad");fb.textContent=(s===m?"🌟 Excellent! ":s>=m/2?"👍 Good job! ":"💪 Keep trying! ")+`Score: ${s}/${m}`;}
 
 /* ---------- ACTIVITY 1: LISTEN AND ANSWER (short answers) ----------
@@ -702,7 +732,8 @@ function showQ(){
   }
   $("vbox").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function watch(){if(V.noVideo||!V.player)return;clearInterval(CD);V.phase="watch";showQ();V.player.playVideo()}
+function watch(){if(V.noVideo||!V.player)return;clearInterval(CD);V.phase="watch";showQ();
+  if(V.cur&&V.player.getCurrentTime()<V.maxT-3)V.player.seekTo(Math.max(0,V.maxT-2),true);V.player.playVideo()}
 function rewatch(){const from=V.cur?PAUSES[V.cur-1]:0;V.phase="watch";showQ();V.player.seekTo(Math.max(0,from-2),true);V.player.playVideo()}
 function submitQ(){
   const i=V.cur,d=VQ[i];if(V.res[i])return;
@@ -717,7 +748,7 @@ function submitQ(){
   score5();renderDots();
 }
 function score5(){setScore(5,Object.values(V.res).filter(r=>r.ok!==false).length)}
-function nextQ(){V.cur++;V.phase=V.noVideo?"answer":"pre";showQ()}
+function nextQ(){V.cur++;V.phase=V.noVideo?"answer":"pre";showQ();saveSoon()}
 function finish5(){V.phase="done";const n=Object.values(V.res).filter(r=>r.ok!==false).length;
   $("vbox").innerHTML=`<div class="vcard"><div class="qq">🎉 You finished the video!</div>You answered <b>${n}/${VQ.length}</b>. You can watch the rest of the video, then press “See my report”.</div>`;
   V.phase="free";$("vcap").classList.add("hide")}
@@ -798,7 +829,8 @@ function logFlush(){
 addEventListener("pagehide",logFlush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")logFlush()});
 if(LOG_URL){const q=getQ();if(q.length){setQ([]);q.forEach(tx)}}
 
-build1();build2();build3();build4();
+build1();build2();build3();build4();restore();
+addEventListener("pagehide",saveState);
 </script>
 </body>
 </html>
