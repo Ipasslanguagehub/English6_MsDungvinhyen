@@ -576,7 +576,7 @@ build1();build2();build3();
 
 /* ---- Activity 1: Word Quest game (meaning → choose 1 of 4 words) ---- */
 const GM={q:[],i:0,pts:0,first:0,streak:0,best:0,res:[],t0:0,timer:null,lock:false};
-const GT=12000; // seconds for the speed bonus
+const GT=20000; // time for the speed bonus (20 seconds)
 let actx=null;
 function beep(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);
   const n=actx.currentTime;o.type=ok?"triangle":"sawtooth";o.frequency.setValueAtTime(ok?660:200,n);if(ok)o.frequency.setValueAtTime(880,n+.09);
