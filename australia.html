@@ -134,6 +134,36 @@ section.panel{scroll-margin-top:64px}
 .wq .ch button{background:#fff;color:#0E4D64;border:3px solid transparent;padding:.25em .9em;font-weight:700}
 .wq .ch button.on{border-color:var(--gold);background:#FFE9CF}
 .wq .ch button.right{border-color:#3cb878;background:#e9f8f1}.wq .ch button.wrong{border-color:#e05a5a;background:#fdeeee}
+
+/* GAME: meaning → 4 words */
+.gwrap{background:linear-gradient(160deg,#0A3A4C,#145f78);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.ghud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.ghud .pts{font-size:1.25em;color:var(--gold)}
+.ghud .streak{background:#E07B39;color:#fff;border-radius:999px;padding:.15em .8em;font-size:.9em;opacity:0;transition:.3s}
+.ghud .streak.on{opacity:1}
+.gbar{height:10px;border-radius:999px;background:#ffffff22;margin:10px 0 4px;overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.gtime{height:6px;border-radius:999px;background:#ffffff18;overflow:hidden;margin-bottom:12px}
+.gtime i{display:block;height:100%;background:#6FD3A8;width:100%}
+.gcard{background:#fff;color:#0E4D64;border-radius:18px;padding:18px 20px;text-align:center;box-shadow:0 8px 24px #0005;animation:pop .3s}
+.gcard .lab{font-size:.85em;font-weight:800;color:#B85042;letter-spacing:.05em}
+.gcard .m{font-size:1.4em;font-weight:700;line-height:1.35;margin-top:6px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gopts button{font-size:1.25em;font-weight:800;padding:.75em .5em;border-radius:16px;background:#E6F2F6;color:#0E4D64;border:4px solid transparent;transition:transform .1s}
+.gopts button:hover:not(:disabled){transform:translateY(-2px);background:#fff}
+.gopts button.right{background:#d9f7e6;border-color:#3cb878;animation:bump .4s}
+.gopts button.wrong{background:#fde2e2;border-color:#e05a5a;animation:shake .4s}
+@keyframes bump{50%{transform:scale(1.08)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.gmsg{text-align:center;font-weight:800;min-height:1.6em;margin-top:10px;font-size:1.1em}
+.gfloat{position:absolute;font-weight:900;color:var(--gold);font-size:1.6em;pointer-events:none;animation:up 1s forwards}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.gend{text-align:center;padding:10px}
+.gend .stars{font-size:2.6em;letter-spacing:6px}
+.gend .big{font-size:2.2em;font-weight:900;color:var(--gold)}
+.gstart{text-align:center;padding:18px 10px}
+.gstart .em{font-size:56px}
+@media(max-width:600px){.gopts{grid-template-columns:1fr}.gcard .m{font-size:1.2em}}
 </style>
 <script src="hub-homework.js?v=1796483207"></script>
 </head>
@@ -142,7 +172,7 @@ section.panel{scroll-margin-top:64px}
 <header><div class="em">🦘</div><div><h1>Lesson 6 · Australia</h1><div class="hint" style="margin:0">Learn the new words</div></div></header>
 
 <nav class="anav" id="anav">
-  <a href="#slides">📖 Slides</a><a href="#a1">1 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">2 Listen<span class="sc" id="sc2"></span></a><a href="#a3">3 Spell<span class="sc" id="sc3"></span></a><a href="#video">4 Video<span class="sc" id="sc4"></span></a>
+  <a href="#slides">📖 Slides</a><a href="#game">1 Game<span class="sc" id="scG"></span></a><a href="#a1">2 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">3 Listen<span class="sc" id="sc2"></span></a><a href="#a3">4 Spell<span class="sc" id="sc3"></span></a><a href="#video">5 Video<span class="sc" id="sc4"></span></a>
 </nav>
 <section class="panel" id="slides">
   <div class="slideBar">
@@ -161,8 +191,15 @@ section.panel{scroll-margin-top:64px}
     <button class="btn-sky" onclick="slideNext()">Next ›</button>
   </div>
 </section>
+<section class="panel" id="game">
+  <h2>🎮 Activity 1 · Word Quest – read and choose</h2>
+  <p class="hint">Read the meaning. Choose the right word from 4. Answer fast for bonus points – and get a 🔥 streak!</p>
+  <div class="gwrap" id="gbox"></div>
+  <div class="feedback" id="fbG"></div>
+</section>
+
 <section class="panel" id="a1">
-  <h2>🧩 Activity 1 · Meaning – complete the sentences</h2>
+  <h2>🧩 Activity 2 · Meaning – complete the sentences</h2>
   <p class="hint">Drag a word into each gap. (Or tap a word, then tap a gap.) Tap a word in a gap to take it out. Then press <b>Check</b>.</p>
   <div class="bank" id="bank1"></div>
   <div id="list1"></div>
@@ -172,7 +209,7 @@ section.panel{scroll-margin-top:64px}
 </section>
 
 <section class="panel" id="a2">
-  <h2>👂 Activity 2 · Listen and choose</h2>
+  <h2>👂 Activity 3 · Listen and choose</h2>
   <p class="hint">Press 🔊 and listen. Which word do you hear? Choose it. (You can listen again and again. 🐢 = slower.)</p>
   <div class="lq" id="list2"></div>
   <div class="row" style="margin-top:12px"><button class="btn-ghost" onclick="build2()">↺ Try again</button></div>
@@ -180,7 +217,7 @@ section.panel{scroll-margin-top:64px}
 </section>
 
 <section class="panel" id="a3">
-  <h2>✍️ Activity 3 · Spell the word</h2>
+  <h2>✍️ Activity 4 · Spell the word</h2>
   <p class="hint">Read the meaning. The first letter is given – type the rest of the word. Then press <b>Check</b>.</p>
   <div id="list3"></div>
   <div class="row" style="margin-top:12px"><button class="btn-gold" onclick="check3()">✔ Check</button><button class="btn-ghost" onclick="build3()">↺ Try again</button></div>
@@ -188,7 +225,7 @@ section.panel{scroll-margin-top:64px}
 </section>
 
 <section class="panel" id="video">
-  <h2>🎬 Activity 4 · Watch, then choose</h2>
+  <h2>🎬 Activity 5 · Watch, then choose</h2>
   <div class="vstep"><b>Step 1 · Watch the video.</b> Watch the whole video on YouTube. Listen for facts about Australia: the coast, the biggest desert, the highest mountain, animals and Sydney.
     <a class="ytopen" id="ytBtn" href="https://www.youtube.com/watch?v=JXW6FYR-c_w" target="_blank" rel="noopener">▶ Watch the video on YouTube</a></div>
   <div class="vstep" id="step2"><b>Step 2 · Choose the correct word.</b> Come back here after the video. Tap the correct word in each sentence, then press <b>Check</b>.
@@ -537,13 +574,71 @@ function check3(){
 }
 build1();build2();build3();
 
+/* ---- Activity 1: Word Quest game (meaning → choose 1 of 4 words) ---- */
+const GM={q:[],i:0,pts:0,first:0,streak:0,best:0,res:[],t0:0,timer:null,lock:false};
+const GT=12000; // seconds for the speed bonus
+let actx=null;
+function beep(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);
+  const n=actx.currentTime;o.type=ok?"triangle":"sawtooth";o.frequency.setValueAtTime(ok?660:200,n);if(ok)o.frequency.setValueAtTime(880,n+.09);
+  g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+(ok?.28:.35));o.start(n);o.stop(n+.4)}catch(e){}}
+function gStartScreen(){$("gbox").innerHTML=`<div class="gstart"><div class="em">🦘🎮</div><h3 style="margin:.3em 0">Word Quest</h3>
+  <p style="margin:.2em 0 1em;color:var(--muted)">${WORDS.length} questions · 10 points for each right answer · up to +5 for speed · 🔥 streak bonus</p>
+  <button class="btn-gold" style="font-size:1.2em;padding:.7em 2em" onclick="gStart()">▶ Play</button></div>`}
+function gStart(){
+  GM.q=shuffle(WORDS.map((_,i)=>i));GM.i=0;GM.pts=0;GM.first=0;GM.streak=0;GM.best=0;GM.res=[];$("fbG").textContent="";gRound();
+}
+function gRound(){
+  clearInterval(GM.timer);GM.lock=false;
+  const i=GM.q[GM.i],w=WORDS[i];
+  const others=shuffle(WORDS.filter(x=>x!==w)).slice(0,3);
+  const opts=shuffle([w,...others]);GM.tries=0;
+  $("gbox").innerHTML=`<div class="ghud"><span>Question ${GM.i+1} / ${WORDS.length}</span><span class="streak${GM.streak>=2?" on":""}" id="gst">🔥 ${GM.streak} in a row</span><span class="pts" id="gpts">⭐ ${GM.pts}</span></div>
+    <div class="gbar"><i style="width:${GM.i/WORDS.length*100}%"></i></div><div class="gtime"><i id="gtm"></i></div>
+    <div class="gcard"><div class="lab">WHICH WORD MEANS…?</div><div class="m">${escH(SPM[w])}</div>
+    <div class="gopts">${opts.map(o=>`<button data-w="${o}" onclick="gPick(this)">${o}</button>`).join("")}</div></div>
+    <div class="gmsg" id="gmsg"></div>`;
+  GM.t0=Date.now();
+  GM.timer=setInterval(()=>{const left=Math.max(0,1-(Date.now()-GM.t0)/GT);const b=$("gtm");if(b){b.style.width=left*100+"%";b.style.background=left>.5?"#6FD3A8":left>.2?"#F2A65A":"#e05a5a"}if(!left)clearInterval(GM.timer)},100);
+}
+function gPick(b){
+  if(GM.lock)return;const i=GM.q[GM.i],w=WORDS[i],ok=b.dataset.w===w;GM.tries++;
+  sayW(b.dataset.w);
+  if(ok){
+    GM.lock=true;clearInterval(GM.timer);b.classList.add("right");beep(true);
+    const firstTry=GM.tries===1;
+    let p=0;if(firstTry){GM.first++;GM.streak++;GM.best=Math.max(GM.best,GM.streak);const speed=Math.max(0,Math.round(5*(1-(Date.now()-GM.t0)/GT)));p=10+speed+(GM.streak>=3?5:0)}
+    else{GM.streak=0;p=3}
+    GM.pts+=p;GM.res.push({w,ok:firstTry,pick:firstTry?w:GM.wrong});
+    const r=b.getBoundingClientRect(),box=$("gbox").getBoundingClientRect(),f=document.createElement("div");f.className="gfloat";f.textContent="+"+p;f.style.left=(r.left-box.left+r.width/2-20)+"px";f.style.top=(r.top-box.top-10)+"px";$("gbox").appendChild(f);
+    $("gpts").textContent="⭐ "+GM.pts;const st=$("gst");st.textContent=`🔥 ${GM.streak} in a row`;st.classList.toggle("on",GM.streak>=2);
+    $("gmsg").innerHTML=firstTry?(GM.streak>=3?"🔥 On fire! Streak bonus +5":["🎉 Great!","✅ Correct!","🌟 Super!","👏 Well done!"][GM.i%4]):"✅ Yes – now you know it!";
+    $("gmsg").style.color="#6FD3A8";
+    document.querySelectorAll(".gopts button").forEach(x=>x.disabled=true);
+    setTimeout(()=>{GM.i++;GM.i<WORDS.length?gRound():gEnd()},1300);
+  } else {
+    if(GM.tries===1)GM.wrong=b.dataset.w;
+    b.classList.add("wrong");b.disabled=true;beep(false);GM.streak=0;const st=$("gst");st.classList.remove("on");
+    $("gmsg").innerHTML="❌ Not this one – try again!";$("gmsg").style.color="#FF9A9A";
+  }
+}
+function gEnd(){
+  clearInterval(GM.timer);const n=GM.first,m=WORDS.length,stars=n===m?3:n>=m*.7?2:n>=m*.4?1:0;
+  $("gbox").innerHTML=`<div class="gend"><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div><div class="big">${GM.pts} points</div>
+    <p style="margin:.4em 0">Right the first time: <b>${n}/${m}</b> · Best streak: <b>🔥 ${GM.best}</b></p>
+    ${n<m?`<p style="color:var(--muted);margin:.2em 0">Words to practise: ${GM.res.filter(r=>!r.ok).map(r=>`<b>${r.w}</b>`).join(", ")}</p>`:""}
+    <button class="btn-gold" style="font-size:1.1em;margin-top:10px" onclick="gStart()">↺ Play again</button></div>`;
+  showFb("fbG",n,m);const sc=$("scG");if(sc)sc.textContent=n+"/"+m;
+  sendHW("game",n,m,GM.res.map((r,k)=>({q:k+1,s:SPM[r.w],a:r.pick||"",ok:r.ok,c:r.w})));
+}
+gStartScreen();
+
 /* ---- slides first (only the first time this lesson is opened) ---- */
 const gateBox=document.createElement("div");gateBox.setAttribute("style","margin:0 0 12px;padding:10px 14px;border-radius:12px;font-weight:700;background:#fff3cd;color:#5c4400");
 $("slides").prepend(gateBox);
 const GATE=HubHW.slidesGate({key:"australia",total:WORDS.length,state:()=>[sIdx,sStep,STEPS],onChange:(n,t,done)=>drawGate(n,t,done)});
 function drawGate(n,t,done){
   const ok=done||GATE.done();
-  ["a1","a2","a3","video"].forEach(id=>{const sec=$(id);sec.classList.toggle("locked",!ok);let m=sec.querySelector(".lockmsg");
+  ["game","a1","a2","a3","video"].forEach(id=>{const sec=$(id);sec.classList.toggle("locked",!ok);let m=sec.querySelector(".lockmsg");
     if(!ok&&!m){m=document.createElement("div");m.className="lockmsg";sec.prepend(m)}if(m)m.innerHTML=ok?"":`🔒 Watch all the slides first (${n}/${t}).${n?'<br>Still to see: slide '+GATE.missing().join(', ')+'.':''}<br><a href="#slides">📖 Go to the slides</a>`;if(ok&&m)m.remove()});
   if(ok){gateBox.style.background="#d9f2e1";gateBox.style.color="#1f5c3a";gateBox.textContent="✅ Slides done – the activities are open!";return}
   gateBox.textContent=`🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done${n?' – still to see: slide '+GATE.missing().join(', '):''}). Then the activities open.`;
