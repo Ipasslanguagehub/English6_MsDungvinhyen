@@ -34,7 +34,7 @@
     {key: 'routine',  file: 'daily-routine.html', title: 'Unit 5B · Daily routine',
      acts: {game:'🎮 Word Quest game', 1:'1 Listen & answer', 2:'2 Fill in the gaps', 3:'3 Boss Battle', 4:'4 Dice speaking', 5:'5 Video quiz'}},
     {key: 'australia', file: 'australia.html',    title: 'Lesson 6 · Australia',
-     acts: {slides:'📖 Slides (learn the words)', game:'1 Word Quest game (meaning → word)', a1:'2 Meaning (drag & drop)', a2:'3 Listen and choose', a3:'4 Spell the word', video:'5 Watch, then choose (video)'}}
+     acts: {slides:'📖 Slides (learn the words)', game:'1 Word Quest game (meaning → word)', a1:'2 Meaning (drag & drop)', a2:'3 Listen and choose', a3:'4 Spell the word', video:'5 Watch, then choose (video)', foot:'6 Penalty shootout (reading quiz)'}}
   ];
   function catalogue(){
     const list = [];

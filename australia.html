@@ -164,6 +164,34 @@ section.panel{scroll-margin-top:64px}
 .gstart{text-align:center;padding:18px 10px}
 .gstart .em{font-size:56px}
 @media(max-width:600px){.gopts{grid-template-columns:1fr}.gcard .m{font-size:1.2em}}
+
+/* ACTIVITY 6: penalty shootout quiz */
+.fwrap{background:#0f3d2e;border-radius:18px;padding:14px;color:#fff}
+.fhud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800}
+.fhud .goals{background:#fff;color:#0f3d2e;border-radius:10px;padding:.15em .7em}
+.fdots{display:flex;gap:5px}.fdots span{width:22px;height:22px;border-radius:50%;background:#ffffff22;display:grid;place-items:center;font-size:.8em}
+.fdots span.g{background:#3cb878}.fdots span.s{background:#F2A65A}.fdots span.x{background:#e05a5a}.fdots span.now{outline:2px solid #fff}
+.pitch{position:relative;height:270px;margin:12px 0;border-radius:14px;overflow:hidden;
+  background:repeating-linear-gradient(180deg,#2f9e55 0 34px,#2a8f4d 34px 68px)}
+.pitch:before{content:"";position:absolute;left:50%;bottom:-60px;width:180px;height:120px;border:3px solid #ffffffaa;border-radius:50%;transform:translateX(-50%)}
+.box18{position:absolute;left:12%;right:12%;top:0;height:150px;border:3px solid #ffffffaa;border-top:0}
+.goal{position:absolute;left:22%;right:22%;top:12px;height:92px;border:6px solid #fff;border-bottom:0;border-radius:6px 6px 0 0;
+  background:repeating-linear-gradient(90deg,#ffffff33 0 2px,transparent 2px 14px),repeating-linear-gradient(0deg,#ffffff33 0 2px,transparent 2px 14px),#1d6b3c}
+.zone{position:absolute;top:0;bottom:0;width:33.33%;cursor:pointer;display:grid;place-items:center;font-weight:900;font-size:1.6em;color:#fff0;transition:.2s}
+.zone:nth-child(1){left:0}.zone:nth-child(2){left:33.33%}.zone:nth-child(3){left:66.66%}
+.shooting .zone{color:#ffffffcc;background:#ffffff10}.shooting .zone:hover{background:#F2B33D55;color:#fff}
+.keeper{position:absolute;left:50%;top:30px;width:56px;height:62px;margin-left:-28px;transition:transform .45s cubic-bezier(.3,1.4,.6,1);font-size:44px;text-align:center;line-height:62px;filter:drop-shadow(0 3px 2px #0006);pointer-events:none}
+.ball{position:absolute;left:50%;top:205px;width:40px;height:40px;margin-left:-20px;font-size:36px;line-height:40px;text-align:center;transition:transform .55s ease-out;filter:drop-shadow(0 3px 2px #0006);pointer-events:none}
+.fbanner{position:absolute;left:50%;top:115px;transform:translateX(-50%) scale(.5);opacity:0;font-size:2.4em;font-weight:900;color:#fff;text-shadow:0 3px 8px #000;transition:.3s;white-space:nowrap;pointer-events:none}
+.fbanner.on{opacity:1;transform:translateX(-50%) scale(1)}
+.fq{background:#fff;color:#0f3d2e;border-radius:16px;padding:14px 16px}
+.fq .qq{font-size:1.2em;font-weight:800;margin-bottom:10px}
+.fq .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fq .opts button{background:#E6F2F6;color:#0f3d2e;border:3px solid transparent;font-weight:700;border-radius:14px;padding:.7em .4em;font-size:1.02em}
+.fq .opts button.right{background:#d9f7e6;border-color:#3cb878}.fq .opts button.wrong{background:#fde2e2;border-color:#e05a5a}
+.fq .why{margin-top:10px;font-size:.98em;color:#335}
+.fq .why b{color:#B85042}
+@media(max-width:600px){.fq .opts{grid-template-columns:1fr}.pitch{height:240px}.ball{top:180px}}
 </style>
 <script src="hub-homework.js?v=1796483207"></script>
 </head>
@@ -172,7 +200,7 @@ section.panel{scroll-margin-top:64px}
 <header><div class="em">🦘</div><div><h1>Lesson 6 · Australia</h1><div class="hint" style="margin:0">Learn the new words</div></div></header>
 
 <nav class="anav" id="anav">
-  <a href="#slides">📖 Slides</a><a href="#game">1 Game<span class="sc" id="scG"></span></a><a href="#a1">2 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">3 Listen<span class="sc" id="sc2"></span></a><a href="#a3">4 Spell<span class="sc" id="sc3"></span></a><a href="#video">5 Video<span class="sc" id="sc4"></span></a>
+  <a href="#slides">📖 Slides</a><a href="#game">1 Game<span class="sc" id="scG"></span></a><a href="#a1">2 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">3 Listen<span class="sc" id="sc2"></span></a><a href="#a3">4 Spell<span class="sc" id="sc3"></span></a><a href="#video">5 Video<span class="sc" id="sc4"></span></a><a href="#foot">6 Football<span class="sc" id="scF"></span></a>
 </nav>
 <section class="panel" id="slides">
   <div class="slideBar">
@@ -235,6 +263,12 @@ section.panel{scroll-margin-top:64px}
     <div class="feedback" id="fbW"></div>
   </div>
   <div class="vstep" id="step2lock">🔒 Step 2 opens after you press <b>▶ Watch the video on YouTube</b>.</div>
+</section>
+<section class="panel" id="foot">
+  <h2>⚽ Activity 6 · Penalty shootout – Australia quiz</h2>
+  <p class="hint">8 questions about the reading text "Australia". Answer correctly, then choose where to shoot: <b>left, middle or right</b>. Can you beat the goalkeeper? 🧤</p>
+  <div class="fwrap" id="fbox"></div>
+  <div class="feedback" id="fbF"></div>
 </section>
 </div>
 
@@ -632,13 +666,76 @@ function gEnd(){
 }
 gStartScreen();
 
+/* ---- Activity 6: penalty shootout quiz (reading text "Australia") ---- */
+const FQ=[
+ {q:"Where do a lot of people in Australia live?",o:["by the coast","in the desert","in the mountains"],why:"A lot of people in Australia live <b>by the coast</b>. They like surfing and going to the beach."},
+ {q:"What do Australians sometimes call their country?",o:["Oz","Roo","Aussie Land"],why:"Australians sometimes call their country <b>'Oz'</b>."},
+ {q:"What is the biggest city in Australia?",o:["Sydney","Canberra","Melbourne"],why:"The biggest city in Australia is <b>Sydney</b>."},
+ {q:"What can you do on Sydney Harbour Bridge?",o:["You can climb it.","You can ski on it.","You can swim under it."],why:"<b>You can climb</b> Sydney Harbour Bridge and see the city from the top!"},
+ {q:"What can you do on Mount Kosciuszko in winter?",o:["ski","surf","climb a bridge"],why:"Mount Kosciuszko is the highest mountain. You can <b>ski</b> there in winter."},
+ {q:"The Great Barrier Reef is very big. Where can you see it from?",o:["space","Sydney","the desert"],why:"The Great Barrier Reef is very big. You can see it from <b>space</b>!"},
+ {q:"What do Australians call the desert?",o:["the outback","the outside","the coast"],why:"Australians call the desert <b>'the outback'</b>. The Great Victoria Desert is the biggest."},
+ {q:"How far can kangaroos jump?",o:["three metres","ten metres","one metre"],why:"Kangaroos can jump <b>three metres</b>!"}
+];
+const FB={i:0,right:0,goals:0,res:[],dots:[],phase:"q",opts:[]};
+function fStart(){
+  $("fbox").innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px">⚽🥅</div><h3 style="margin:.3em 0">Penalty shootout</h3>
+    <p style="margin:.2em 0 1em;opacity:.85">${FQ.length} questions · answer correctly to take a penalty · beat the goalkeeper!</p>
+    <button class="btn-gold" style="font-size:1.2em;padding:.7em 2em" onclick="fPlay()">▶ Kick off</button></div>`;
+}
+function fPlay(){FB.i=0;FB.right=0;FB.goals=0;FB.res=[];FB.dots=FQ.map(()=>"");$("fbF").textContent="";fRound()}
+function fDots(){return FB.dots.map((d,k)=>`<span class="${d}${k===FB.i&&!d?" now":""}">${d==="g"?"⚽":d==="s"?"🧤":d==="x"?"✘":k+1}</span>`).join("")}
+function fRound(){
+  const d=FQ[FB.i];FB.phase="q";FB.opts=shuffle(d.o);
+  $("fbox").innerHTML=`<div class="fhud"><span>Question ${FB.i+1} / ${FQ.length}</span><span class="fdots">${fDots()}</span><span class="goals">⚽ Goals: ${FB.goals}</span></div>
+    <div class="pitch" id="pitch"><div class="box18"></div><div class="goal" id="goal"><div class="zone" data-z="0">⬅</div><div class="zone" data-z="1">⬆</div><div class="zone" data-z="2">➡</div></div>
+      <div class="keeper" id="keeper">🧍</div><div class="ball" id="ball">⚽</div><div class="fbanner" id="fban"></div></div>
+    <div class="fq"><div class="qq">${escH(d.q)}</div><div class="opts">${FB.opts.map((o,k)=>`<button onclick="fAns(${k})">${escH(o)}</button>`).join("")}</div><div class="why" id="fwhy"></div></div>`;
+  document.querySelectorAll("#goal .zone").forEach(z=>z.onclick=()=>fShoot(+z.dataset.z));
+}
+function fAns(k){
+  if(FB.phase!=="q")return;const d=FQ[FB.i],pick=FB.opts[k],ok=pick===d.o[0];
+  document.querySelectorAll(".fq .opts button").forEach((b,j)=>{b.disabled=true;if(FB.opts[j]===d.o[0])b.classList.add("right");else if(j===k)b.classList.add("wrong")});
+  FB.res.push({q:d.q,a:pick,ok,c:d.o[0]});
+  if(ok){FB.right++;FB.phase="shoot";beep(true);$("pitch").classList.add("shooting");
+    $("fwhy").innerHTML=`✅ Correct! ${d.why}<br><b style="color:#0f3d2e">Now shoot! Tap the goal: left, middle or right.</b>`;}
+  else{FB.phase="done";beep(false);FB.dots[FB.i]="x";
+    $("fwhy").innerHTML=`❌ Not this time – no penalty. ${d.why}<div class="row" style="margin-top:10px"><button class="btn-sky" onclick="fNext()">${FB.i<FQ.length-1?"Next question ›":"See the result ›"}</button></div>`;
+    $("keeper").textContent="🙌"}
+}
+function fShoot(z){
+  if(FB.phase!=="shoot")return;FB.phase="done";$("pitch").classList.remove("shooting");
+  const keeperZ=Math.random()<.3?z:[0,1,2].filter(x=>x!==z)[Math.floor(Math.random()*2)];   // the keeper guesses right 30% of the time
+  const goal=keeperZ!==z,dx=[-110,0,110],kx=[-90,0,90];
+  const pw=$("pitch").clientWidth,sc=Math.min(1,pw/560);
+  $("keeper").style.transform=`translateX(${kx[keeperZ]*sc}px) rotate(${[-25,0,25][keeperZ]}deg)`;
+  $("ball").style.transform=goal?`translate(${dx[z]*sc}px,-160px) scale(.65)`:`translate(${kx[keeperZ]*sc}px,-140px) scale(.7)`;
+  setTimeout(()=>{const b=$("fban");
+    if(goal){FB.goals++;FB.dots[FB.i]="g";b.textContent="⚽ GOAL!";beep(true);setTimeout(()=>beep(true),150)}
+    else{FB.dots[FB.i]="s";b.textContent="🧤 Saved!";$("keeper").textContent="🙌"}
+    b.classList.add("on");$("fwhy").innerHTML=`✅ ${FQ[FB.i].why}<div class="row" style="margin-top:10px"><button class="btn-sky" onclick="fNext()">${FB.i<FQ.length-1?"Next question ›":"See the result ›"}</button></div>`;
+    document.querySelector(".fhud .goals").textContent="⚽ Goals: "+FB.goals;document.querySelector(".fhud .fdots").innerHTML=fDots()},600);
+}
+function fNext(){FB.i++;FB.i<FQ.length?fRound():fEnd()}
+function fEnd(){
+  const n=FB.right,m=FQ.length,cup=n===m?"🏆":n>=6?"🥇":n>=4?"🥈":"🥉";
+  $("fbox").innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:60px">${cup}</div>
+    <div style="font-size:2em;font-weight:900;color:var(--gold)">${FB.goals} goal${FB.goals===1?"":"s"}!</div>
+    <p style="margin:.4em 0">Correct answers: <b>${n}/${m}</b></p>
+    ${n<m?`<p style="opacity:.85;margin:.2em 0">Read the text again about: ${FB.res.filter(r=>!r.ok).map(r=>`<b>${escH(r.c)}</b>`).join(", ")}</p>`:""}
+    <button class="btn-gold" style="font-size:1.1em;margin-top:10px" onclick="fPlay()">↺ Play again</button></div>`;
+  showFb("fbF",n,m);const sc=$("scF");if(sc)sc.textContent=n+"/"+m;
+  sendHW("foot",n,m,FB.res.map((r,k)=>({q:k+1,s:r.q,a:r.a,ok:r.ok,c:r.c})));
+}
+fStart();
+
 /* ---- slides first (only the first time this lesson is opened) ---- */
 const gateBox=document.createElement("div");gateBox.setAttribute("style","margin:0 0 12px;padding:10px 14px;border-radius:12px;font-weight:700;background:#fff3cd;color:#5c4400");
 $("slides").prepend(gateBox);
 const GATE=HubHW.slidesGate({key:"australia",total:WORDS.length,state:()=>[sIdx,sStep,STEPS],onChange:(n,t,done)=>drawGate(n,t,done)});
 function drawGate(n,t,done){
   const ok=done||GATE.done();
-  ["game","a1","a2","a3","video"].forEach(id=>{const sec=$(id);sec.classList.toggle("locked",!ok);let m=sec.querySelector(".lockmsg");
+  ["game","a1","a2","a3","video","foot"].forEach(id=>{const sec=$(id);sec.classList.toggle("locked",!ok);let m=sec.querySelector(".lockmsg");
     if(!ok&&!m){m=document.createElement("div");m.className="lockmsg";sec.prepend(m)}if(m)m.innerHTML=ok?"":`🔒 Watch all the slides first (${n}/${t}).${n?'<br>Still to see: slide '+GATE.missing().join(', ')+'.':''}<br><a href="#slides">📖 Go to the slides</a>`;if(ok&&m)m.remove()});
   if(ok){gateBox.style.background="#d9f2e1";gateBox.style.color="#1f5c3a";gateBox.textContent="✅ Slides done – the activities are open!";return}
   gateBox.textContent=`🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done${n?' – still to see: slide '+GATE.missing().join(', '):''}). Then the activities open.`;
