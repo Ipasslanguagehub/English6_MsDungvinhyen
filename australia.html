@@ -15,6 +15,7 @@ header{display:flex;align-items:center;gap:10px}
 header .em{font-size:40px;line-height:1}
 .btn-sky{background:var(--sky);color:#0E4D64}.btn-ghost{background:var(--card2);color:#fff}.btn-mint{background:var(--mint);color:#0E4D64}
 .panel{background:var(--card);border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 8px 30px #0006}
+.hide{display:none!important}
 .hint{color:var(--muted);margin:.3em 0 1em}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .navbar{display:flex;justify-content:space-between;margin-top:18px}
@@ -52,6 +53,32 @@ header .em{font-size:40px;line-height:1}
 .dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .dots button{width:30px;height:30px;padding:0;border-radius:50%;background:var(--card2);color:var(--muted);font-size:.8em}
 .dots button.on{background:var(--gold);color:#0E4D64}
+/* VIDEO ACTIVITY */
+.vwrap{position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+.vwrap iframe,.vwrap>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{position:absolute;left:0;right:0;top:0;background:#0A3A4Ce6;color:#fff;font-weight:700;padding:.5em .9em;font-size:1.05em;pointer-events:none;inset:0 0 auto 0!important;height:auto!important}
+mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
+.q{background:var(--card2);border-radius:16px;padding:14px;margin-bottom:12px}
+.vdots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.vdots span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.85em;font-weight:700;background:var(--deep);color:var(--muted)}
+.vdots span.now{background:var(--gold);color:#0E4D64}.vdots span.r{background:#3cb878;color:#fff}.vdots span.w{background:#e05a5a;color:#fff}
+.vcard{background:#fff;color:#0E4D64;border:3px solid var(--gold);border-radius:18px;padding:16px;margin:12px 0;animation:pop .25s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.vcard .qn{color:#B85042;font-weight:700;font-size:.9em}
+.vcard .qq{font-size:1.35em;font-weight:700;margin:6px 0 10px;line-height:1.5}
+.lf{display:inline-block;background:#E6F2F6;border-radius:999px;padding:.2em .9em;font-weight:600;margin-bottom:12px}
+.gap{display:inline-block;border-bottom:3px dashed #E07B39;min-width:5em;text-align:center;color:#E07B39}
+.vopts{display:flex;gap:10px;flex-wrap:wrap}
+.vopts button{background:#fff;border:3px solid #9AD9F0;color:#0E4D64;font-size:1.15em;min-width:150px}
+.vopts button:hover:not(:disabled){background:#E6F2F6}
+.vopts button.right{border-color:#3cb878;background:#e9f8f1}.vopts button.wrong{border-color:#e05a5a;background:#fdeeee}
+.vfb{margin-top:10px;font-weight:700;min-height:1.3em}.ok{color:#2e9a62}.bad{color:#d04848}
+.btn-gold{background:var(--gold);color:#0E4D64}
+.tlink{background:none;color:var(--muted);text-decoration:underline;padding:.2em .4em;font-weight:400;font-size:.9em}
+.teach{background:var(--deep);border-radius:16px;padding:14px;margin-top:12px}
+.teach table{width:100%;border-collapse:collapse}.teach td{padding:6px;border-bottom:1px solid var(--card2)}
+.teach textarea{width:100%;font:inherit;border-radius:10px;padding:.4em}
+.tm{font-family:Consolas,monospace;font-weight:700;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -75,7 +102,17 @@ header .em{font-size:40px;line-height:1}
     <button class="btn-sky" onclick="slideNext()">Next ›</button>
   </div>
 </section>
-<p class="soon">🦘 Activities for this lesson are coming soon.</p>
+<section class="panel" id="video">
+  <h2>🎬 Activity 1 · Watch and choose</h2>
+  <p class="hint">First <b>read the sentence</b> and the two choices. Then press <b>▶ Watch now</b>. The video stops when you can answer. Press 🔁 to watch the part again.</p>
+  <div class="q"><b>👀 Before you watch – read the 6 sentences:</b><ol id="vlist" style="margin:.4em 0 0;padding-left:1.4em;line-height:1.8"></ol></div>
+  <div class="vdots" id="vdots"></div>
+  <div id="vbox"></div>
+  <div class="vwrap"><div id="ytp"></div><div class="vcap hide" id="vcap"></div></div>
+  <div class="vfb" id="fbv"></div>
+  <div id="teach" class="teach hide"></div>
+  <div style="text-align:right;margin-top:10px"><button class="tlink" onclick="teacherMode()">🔧 Teacher setup</button></div>
+</section>
 </div>
 
 <script>
@@ -147,11 +184,131 @@ function slidePrev(){
 function slideShowAll(){if(sIdx>0){sStep=STEPS;renderSlide()}}
 function slideFull(){const st=$("stage");document.fullscreenElement?document.exitFullscreen():(st.requestFullscreen&&st.requestFullscreen())}
 document.addEventListener("keydown",e=>{
-  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)||V.teacher)return;
   if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();slideNext()}
   else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();slidePrev()}
 });
 renderSlide();
+
+/* ---------- ACTIVITY 1: VIDEO – READ, WATCH, CHOOSE (like Edpuzzle) ----------
+   TEACHER: PAUSE_AT = the second where the video stops for each sentence (just AFTER the answer is said).
+   Use "🔧 Teacher setup" under the video to set them, then send the copied line to Claude. */
+const VIDEO_ID = "JXW6FYR-c_w";
+let PAUSE_AT = [];   // not set yet – use Teacher setup
+const READY_SECONDS = 6;
+let VQ = [
+  {a:"A lot of people in Australia live by the", b:".", o:["coast","desert"], k:0, lf:"🏖️ where people live"},
+  {a:"Australia is the biggest", b:"in the world.", o:["island","country"], k:0, lf:"🌏 biggest … in the world"},
+  {a:"The highest", b:"in Australia is Mount Kosciuszko.", o:["waterfall","mountain"], k:1, lf:"⛰️ Mount Kosciuszko"},
+  {a:"The biggest", b:"in Australia is the Great Victoria.", o:["lake","desert"], k:1, lf:"🏜️ the Great Victoria"},
+  {a:"Koalas and", b:"are Australian animals.", o:["tigers","kangaroos"], k:1, lf:"🐨 Australian animals"},
+  {a:"Sydney is Australia's", b:"city.", o:["biggest","smallest"], k:0, lf:"🏙️ Sydney"}
+];
+const full=(d,w)=>`${d.a} ${w}${d.b==="."?"":" "}${d.b}`;
+const gapHTML=d=>`${d.a} <span class="gap">${d.o[0]} / ${d.o[1]}</span>${d.b==="."?"":" "}${d.b}`;
+let PAUSES=PAUSE_AT.slice();
+try{const s=JSON.parse(localStorage.getItem("ausVideoTimes")||"null");if(Array.isArray(s)&&s.length===VQ.length&&s.every(x=>x>0))PAUSES=s}catch(e){}
+const V={player:null,ready:false,maxT:0,cur:0,phase:"pre",res:{},timer:null,teacher:false,noVideo:false};
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const timesSet=()=>PAUSES.length===VQ.length;
+function loadVideo(){
+  $("vlist").innerHTML=VQ.map(gapHTML).map(s=>`<li>${s}</li>`).join("");renderDots();showQ();
+  window.onYouTubeIframeAPIReady=()=>{
+    V.player=new YT.Player("ytp",{videoId:VIDEO_ID,playerVars:{rel:0,playsinline:1,modestbranding:1,disablekb:1},
+      events:{onReady:()=>{V.ready=true;startPoll()},onStateChange:onState}});
+  };
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=noVideo;document.head.appendChild(s);
+  setTimeout(()=>{if(!V.ready)noVideo()},15000);
+}
+function onState(e){
+  if(V.teacher||!timesSet())return;
+  if(e.data===1){
+    if(V.phase==="pre"){clearInterval(CD);V.phase="watch";showQ()}
+    else if(V.phase==="answer")V.player.pauseVideo();
+  }
+}
+function noVideo(){
+  if(V.ready||V.noVideo)return;V.noVideo=true;
+  $("fbv").innerHTML=`<span class="bad">The video can't load here. Open it on YouTube: <a style="color:#9AD9F0" href="https://www.youtube.com/watch?v=${VIDEO_ID}" target="_blank" rel="noopener">watch the video</a>, then answer here.</span>`;
+  if(V.cur<VQ.length){V.phase="answer";showQ()}
+}
+function startPoll(){clearInterval(V.timer);V.timer=setInterval(tick,250)}
+function tick(){
+  if(!V.player||!V.player.getCurrentTime)return;
+  const t=V.player.getCurrentTime();
+  if(V.teacher){const n=$("tnow");if(n)n.textContent=fmt(t);return}
+  if(!timesSet()||V.player.getPlayerState()!==1||V.phase!=="watch")return;
+  if(t>V.maxT+2){V.player.seekTo(V.maxT,true);return}   // no skipping forward
+  V.maxT=Math.max(V.maxT,t);
+  if(V.cur<VQ.length&&t>=PAUSES[V.cur]){V.player.pauseVideo();V.maxT=Math.max(V.maxT,PAUSES[V.cur]);V.phase="answer";showQ()}
+}
+function renderDots(){$("vdots").innerHTML=VQ.map((d,i)=>{const r=V.res[i];return `<span class="${r?(r.ok?"r":"w"):i===V.cur?"now":""}">${i+1}</span>`}).join("")}
+let CD=null;
+function showQ(){
+  renderDots();clearInterval(CD);const i=V.cur,d=VQ[i];
+  if(i>=VQ.length){finishV();return}
+  if(!timesSet()&&!V.noVideo){
+    $("vbox").innerHTML=`<div class="vcard"><div class="qq">🔧 This activity is not ready yet.</div>Teacher: press <b>🔧 Teacher setup</b> below the video and set where it stops.</div>`;return}
+  $("vcap").innerHTML=`❓ ${gapHTML(d)}`;$("vcap").classList.toggle("hide",V.phase!=="watch");
+  const head=V.phase==="pre"?"👀 Get ready! Read the sentence":V.phase==="watch"?"👂 Listen for the answer":"⏸ Now choose";
+  let body="";
+  if(V.phase==="pre") body=`<button class="btn-gold" id="vgo" onclick="watch()" disabled style="opacity:.6">Get ready… ${READY_SECONDS}</button>`;
+  else if(V.phase==="watch") body=`<p style="margin:0">▶ Watching… The video will stop when you can answer.</p>`;
+  else body=`<div class="vopts">${d.o.map((w,j)=>`<button id="vo${j}" onclick="choose(${j})">${w}</button>`).join("")}</div>
+    <div class="vfb" id="vfb"></div><div class="row" id="vnav" style="margin-top:10px">${V.noVideo?"":`<button class="btn-ghost" onclick="rewatch()">🔁 Watch again</button>`}</div>`;
+  $("vbox").innerHTML=`<div class="vcard"><div class="qn">${head} · Sentence ${i+1} of ${VQ.length}</div>
+    <div class="qq">${gapHTML(d)} <button class="aud" style="background:#E07B39;color:#fff;padding:.2em .6em;font-size:.7em;vertical-align:middle" onclick="say('${full(d,d.o[0]+" or "+d.o[1]).replace(/'/g,"\\'")}')">🔊</button></div>
+    <div class="lf">Listen for: ${d.lf}</div><div>${body}</div></div>`;
+  if(V.phase==="pre"){
+    let n=READY_SECONDS;
+    CD=setInterval(()=>{n--;const b=$("vgo");if(!b){clearInterval(CD);return}
+      if(n>0)b.textContent=`Get ready… ${n}`;else{clearInterval(CD);b.disabled=false;b.style.opacity=1;b.textContent="▶ Watch now"}},1000);
+  }
+}
+function watch(){if(V.noVideo||!V.player)return;clearInterval(CD);V.phase="watch";showQ();V.player.playVideo()}
+function rewatch(){const from=V.cur?PAUSES[V.cur-1]:0;V.phase="watch";showQ();V.player.seekTo(Math.max(0,from-1),true);V.player.playVideo()}
+function choose(j){
+  const i=V.cur,d=VQ[i];if(V.res[i])return;
+  const ok=j===d.k;V.res[i]={ok};
+  d.o.forEach((_,x)=>{const b=$("vo"+x);b.disabled=true;if(x===d.k)b.classList.add("right");else if(x===j)b.classList.add("wrong")});
+  $("vfb").innerHTML=ok?`<span class="ok">✔ Correct!</span> ${full(d,"<b>"+d.o[d.k]+"</b>")}`:`<span class="bad">✘ Not quite.</span> ${full(d,"<b>"+d.o[d.k]+"</b>")}`;
+  say(full(d,d.o[d.k]));
+  $("vnav").innerHTML=`<button class="btn-sky" onclick="nextQ()">${i===VQ.length-1?"Finish ›":"Next sentence ›"}</button>`;
+  renderDots();
+}
+function nextQ(){V.cur++;V.phase=V.noVideo?"answer":"pre";showQ()}
+function finishV(){const n=Object.values(V.res).filter(r=>r.ok).length;$("vcap").classList.add("hide");
+  $("vbox").innerHTML=`<div class="vcard"><div class="qq">🎉 You finished! Score: ${n}/${VQ.length}</div>You can watch the rest of the video now.</div>`;V.phase="free"}
+
+/* ---- teacher setup ---- */
+let TT=VQ.map((_,i)=>PAUSES[i]||0);
+function teacherMode(){V.teacher=true;$("teach").classList.remove("hide");drawTeach();$("teach").scrollIntoView({behavior:"smooth"})}
+function drawTeach(){
+  $("teach").innerHTML=`<h3 style="margin-top:0">🔧 Teacher setup – where the video stops</h3>
+   <p class="hint" style="margin:0 0 6px">Play the video. Just <b>after</b> the answer to a sentence is said, press <b>📍 Set here</b> on that sentence. Now: <span class="tm" id="tnow">0:00</span></p>
+   <table>${TT.map((t,i)=>`<tr><td><b>${i+1}</b> ${full(VQ[i],"<b>"+VQ[i].o[VQ[i].k]+"</b>")}</td><td class="tm">${t?fmt(t):"–"}</td>
+     <td style="white-space:nowrap"><button class="btn-gold" style="padding:.35em .8em" onclick="tSet(${i})">📍 Set here</button>
+     <button class="btn-ghost" style="padding:.35em .8em" onclick="tTry(${i})" ${t?"":"disabled"}>▶ Check</button></td></tr>`).join("")}</table>
+   <p class="hint" style="margin:8px 0 0">If the video talks about them in a different order, that's fine – the sentences will be put in the video's order.</p>
+   <div class="row" style="margin-top:10px"><button class="btn-mint" onclick="tSave()">💾 Save & copy</button><button class="btn-ghost" onclick="tClose()">✖ Close setup</button></div>
+   <div id="tout"></div>`;
+}
+function tSet(i){if(!V.player||!V.player.getCurrentTime)return;TT[i]=Math.round(V.player.getCurrentTime()*10)/10;drawTeach()}
+function tTry(i){if(!V.player)return;V.player.seekTo(Math.max(0,TT[i]-8),true);V.player.playVideo();setTimeout(()=>{if(V.teacher)V.player.pauseVideo()},8000)}
+function tSave(){
+  if(TT.some(t=>!t)){$("tout").innerHTML=`<p class="bad">Please set all ${VQ.length} sentences first.</p>`;return}
+  const order=TT.map((t,i)=>i).sort((a,b)=>TT[a]-TT[b]);
+  VQ=order.map(i=>VQ[i]);TT=order.map(i=>TT[i]);PAUSES=TT.slice();
+  try{localStorage.setItem("ausVideoTimes",JSON.stringify(PAUSES));localStorage.setItem("ausVideoOrder",JSON.stringify(VQ.map(d=>d.o[d.k])))}catch(e){}
+  const line=`PAUSE_AT = [${PAUSES.join(", ")}]; ORDER = [${VQ.map(d=>'"'+d.o[d.k]+'"').join(", ")}]`;
+  try{navigator.clipboard&&navigator.clipboard.writeText(line)}catch(e){}
+  $("vlist").innerHTML=VQ.map(gapHTML).map(s=>`<li>${s}</li>`).join("");drawTeach();
+  $("tout").innerHTML=`<p class="ok" style="margin:10px 0 4px;color:#6FD3A8">✅ Saved on this computer and copied. To make it work for <b>all students</b>, send this line to Claude:</p><textarea rows="2" readonly onclick="this.select()">${line}</textarea>`;
+}
+function tClose(){V.teacher=false;$("teach").classList.add("hide");try{V.player.seekTo(0,true);V.player.pauseVideo()}catch(e){}
+  V.maxT=0;V.cur=0;V.phase="pre";V.res={};showQ()}
+try{const o=JSON.parse(localStorage.getItem("ausVideoOrder")||"null");if(Array.isArray(o)&&o.length===VQ.length&&timesSet()){const m=o.map(w=>VQ.find(d=>d.o[d.k]===w));if(m.every(Boolean))VQ=m}}catch(e){}
+loadVideo();
 </script>
 
 <!-- back to lesson list -->
