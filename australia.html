@@ -79,6 +79,7 @@ mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
 .teach table{width:100%;border-collapse:collapse}.teach td{padding:6px;border-bottom:1px solid var(--card2)}
 .teach textarea{width:100%;font:inherit;border-radius:10px;padding:.4em}
 .tm{font-family:Consolas,monospace;font-weight:700;color:var(--gold)}
+.ytopen{display:block;max-width:420px;margin:10px auto;text-align:center;background:#e62117;color:#fff;font-weight:800;font-size:1.2em;padding:.8em 1.2em;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px #0006}
 </style>
 <script src="hub-homework.js"></script>
 </head>
@@ -105,7 +106,7 @@ mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
 </section>
 <section class="panel" id="video">
   <h2>🎬 Activity 1 · Watch and choose</h2>
-  <p class="hint">First <b>read the sentence</b> and the two choices. Then press <b>▶ Watch now</b>. The video stops when you can answer. Press 🔁 to watch the part again.</p>
+  <p class="hint" id="vhint">First <b>read the sentence</b> and the two choices. Then press <b>▶ Watch now</b>. The video stops when you can answer. Press 🔁 to watch the part again.</p>
   <div class="q"><b>👀 Before you watch – read the 6 sentences:</b><ol id="vlist" style="margin:.4em 0 0;padding-left:1.4em;line-height:1.8"></ol></div>
   <div class="vdots" id="vdots"></div>
   <div id="vbox"></div>
@@ -216,7 +217,7 @@ function loadVideo(){
   $("vlist").innerHTML=VQ.map(gapHTML).map(s=>`<li>${s}</li>`).join("");renderDots();showQ();
   window.onYouTubeIframeAPIReady=()=>{
     V.player=new YT.Player("ytp",{videoId:VIDEO_ID,playerVars:{rel:0,playsinline:1,modestbranding:1,disablekb:1},
-      events:{onReady:()=>{V.ready=true;startPoll()},onStateChange:onState}});
+      events:{onReady:()=>{V.ready=true;startPoll()},onStateChange:onState,onError:e=>{if([100,101,150,153].includes(e.data))noVideo(true)}}});
   };
   const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=noVideo;document.head.appendChild(s);
   setTimeout(()=>{if(!V.ready)noVideo()},15000);
@@ -228,9 +229,11 @@ function onState(e){
     else if(V.phase==="answer")V.player.pauseVideo();
   }
 }
-function noVideo(){
-  if(V.ready||V.noVideo)return;V.noVideo=true;
-  $("fbv").innerHTML=`<span class="bad">The video can't load here. Open it on YouTube: <a style="color:#9AD9F0" href="https://www.youtube.com/watch?v=${VIDEO_ID}" target="_blank" rel="noopener">watch the video</a>, then answer here.</span>`;
+function noVideo(force){
+  if((V.ready&&!force)||V.noVideo)return;V.noVideo=true;clearInterval(CD);
+  document.querySelector(".vwrap").outerHTML=`<a class="ytopen" href="https://www.youtube.com/watch?v=${VIDEO_ID}" target="_blank" rel="noopener">▶ Open the video on YouTube</a><div id="vcap" class="hide"></div><div id="ytp" class="hide"></div>`;
+  $("fbv").innerHTML=`<span style="color:#CFE8F0">📺 This video only plays on YouTube. <b>Read the 6 sentences first</b>, then press the red button – the video opens in a new tab. Watch it, come back here and choose the answers.</span>`;
+  $("vhint").innerHTML="Read the sentences, watch the video on YouTube, then choose the right word for each sentence.";
   if(V.cur<VQ.length){V.phase="answer";showQ()}
 }
 function startPoll(){clearInterval(V.timer);V.timer=setInterval(tick,250)}
@@ -248,7 +251,7 @@ let CD=null;
 function showQ(){
   renderDots();clearInterval(CD);const i=V.cur,d=VQ[i];
   if(i>=VQ.length){finishV();return}
-  if(!timesSet()&&!V.noVideo){
+  if(!timesSet()&&!V.noVideo&&!V.teacher){
     $("vbox").innerHTML=`<div class="vcard"><div class="qq">🔧 This activity is not ready yet.</div>Teacher: press <b>🔧 Teacher setup</b> below the video and set where it stops.</div>`;return}
   $("vcap").innerHTML=`❓ ${gapHTML(d)}`;$("vcap").classList.toggle("hide",V.phase!=="watch");
   const head=V.phase==="pre"?"👀 Get ready! Read the sentence":V.phase==="watch"?"👂 Listen for the answer":"⏸ Now choose";
