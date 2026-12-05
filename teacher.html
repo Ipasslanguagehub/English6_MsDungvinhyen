@@ -94,7 +94,7 @@ dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
   <!-- login -->
   <div class="card" id="loginBox">
     <h2 style="margin-top:0">🔒 Teacher log-in</h2>
-    <p class="note">Use the same teacher password as on your IELTS 082026 teacher page.</p>
+    <p class="note">Type the teacher password you wrote in the script of your Google Sheet (the line <code>TEACHER_PASSWORD</code>).</p>
     <form class="row" id="loginForm"><input type="password" id="tpass" placeholder="Teacher password" autocomplete="current-password" required><button class="btn" type="submit">Log in</button></form>
     <div class="err" id="loginErr"></div>
   </div>
@@ -161,8 +161,9 @@ window.ROLL_SPEAK_CONFIG = {aiUrl: "https://ielts082026.dothithanhdung.workers.d
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tpass = sessionStorage.getItem('t_pass') || '', list = [], editing = null, report = null;
+const NOTSET = 'The website is not connected to your Google Sheet yet. Put hub-sheet-script.gs into the sheet, deploy it as a Web app and send the link to Claude.';
 const OLD = 'The Google Sheet that the Worker uses still has an OLD script (it does not know about assignments). Put the new sheet-script.gs (version 7) into THAT sheet and deploy a New version – or update SHEET_URL in Cloudflare to the link of the sheet that has version 7.';
-const api = body => Assign.call({...body, tpass}).catch(e => { if(e.message === 'OLD_SCRIPT') throw new Error(OLD); throw e; });
+const api = body => Assign.call({...body, tpass}).catch(e => { if(e.message === 'OLD_SCRIPT') throw new Error(OLD); if(e.message === 'NOT_SET') throw new Error(NOTSET); throw e; });
 const fmt = d => d ? new Date(d).toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '–';
 const local = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0,16); };
 
@@ -171,7 +172,7 @@ async function tryLogin(p){
   tpass = p; $('loginErr').textContent = 'Checking…';
   try{ const j = await api({type:'asg_all'}); list = j.assignments || []; sessionStorage.setItem('t_pass', p);
     $('loginBox').hidden = true; $('app').hidden = false; $('logout').hidden = false; $('loginErr').textContent = ''; drawList(); }
-  catch(e){ $('loginErr').innerHTML = esc(/password|OLD script/i.test(e.message) ? '❌ ' + e.message : '❌ Could not connect: ' + e.message) + secretHelp(e); sessionStorage.removeItem('t_pass'); }
+  catch(e){ $('loginErr').innerHTML = esc(/password|OLD script|not connected/i.test(e.message) ? '❌ ' + e.message : '❌ Could not connect: ' + e.message) + secretHelp(e); sessionStorage.removeItem('t_pass'); }
 }
 $('loginForm').onsubmit = e => { e.preventDefault(); tryLogin($('tpass').value); };
 $('logout').onclick = () => { sessionStorage.removeItem('t_pass'); location.reload(); };

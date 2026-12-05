@@ -2,9 +2,11 @@
 // Works like the IELTS 082026 site: the teacher makes homework on teacher.html, students see it under
 // "📌 My homework" on the home page, and when they finish an assigned activity the score and their
 // answers go to the teacher's report. Data is kept in the same Google Sheet (tabs "Assignments" and
-// "Results") through the same Cloudflare Worker (/class) as the IELTS site.
+// "Results") of the teacher's Google Sheet, through the script in hub-sheet-script.gs.
 (function(){
-  const URL_ = 'https://ielts082026.dothithanhdung.workers.dev/class';
+  // TEACHER: the Web app link of the script in your Google Sheet (Deploy → Web app). It ends with /exec
+  const SHEET_URL = '';
+  const URL_ = SHEET_URL;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const SKEY = 'hub_student', CACHE = 'hub_asg_cache_v1';
   const get = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
@@ -40,7 +42,9 @@
   function info(id){ return catalogue().find(x => x.id === id) || {label: id, link: 'index.html'}; }
 
   async function call(body){
-    const r = await fetch(URL_, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    if(!URL_) throw new Error('NOT_SET');
+    // text/plain keeps it a "simple" request, which Google Apps Script accepts from a web page
+    const r = await fetch(URL_, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body), redirect:'follow'});
     const j = await r.json().catch(() => ({}));
     if(!j.ok){
       const err = new Error(j.error || ('HTTP ' + r.status));
@@ -114,7 +118,8 @@
     let body;
     if(!list.length){
       body = `<div class="hw hw-empty">${
-        offline && !everLoaded ? `⚠ Couldn't load your homework right now. Check the internet and reload the page.<span class="hw-err">${esc(lastError)}</span>`
+        lastError === 'NOT_SET' ? 'Homework is not switched on yet.'
+        : offline && !everLoaded ? `⚠ Couldn't load your homework right now. Check the internet and reload the page.<span class="hw-err">${esc(lastError)}</span>`
         : everLoaded ? '🎉 No homework right now. When your teacher gives you homework, it will appear here.' : 'Loading your homework…'}</div>`;
     } else {
       const sorted = list.slice().sort((a,b) => new Date(a.due||8e15) - new Date(b.due||8e15));
