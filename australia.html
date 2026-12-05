@@ -417,6 +417,7 @@ function placeChip(chip,drop){
 document.addEventListener("pointerdown",e=>{
   const chip=e.target.closest("#a1 .chip");if(!chip)return;
   e.preventDefault();
+  sayW(chip.dataset.w);
   drag={chip,x:e.clientX,y:e.clientY,moved:false,ghost:null};
 });
 document.addEventListener("pointermove",e=>{
@@ -502,6 +503,8 @@ function build3(){
     <label class="wbox"><b>${w[0]}</b><input autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${w.length+3}" placeholder="${"_ ".repeat(w.length-1).trim()}"></label>
     <div class="fix"></div></div>`}).join("");
   $("list3").querySelectorAll("input").forEach((inp,k,all)=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();(all[k+1]||inp).focus()}}));
+  $("list3").querySelectorAll(".sp").forEach(r=>{const w=WORDS[+r.dataset.i],inp=r.querySelector("input");let said=false;
+    inp.addEventListener("input",()=>{const ok=(w[0]+inp.value.trim()).toLowerCase()===w.toLowerCase();if(ok&&!said){said=true;sayW(w)}if(!ok)said=false})});
   $("fb3").textContent="";const sc=$("sc3");if(sc)sc.textContent="";
 }
 function check3(){

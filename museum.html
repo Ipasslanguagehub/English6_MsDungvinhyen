@@ -654,6 +654,8 @@ build1();build2();build3();build4();build5();build6();
 <script>
 (function(){
   HubHW.lessonBar();
+  // hear the word every time a word card is pressed (drag & drop activities)
+  document.addEventListener("pointerdown", e => { const c = e.target.closest(".chip"); if(c && c.dataset.w && AUD["word_" + c.dataset.w]) play("word_" + c.dataset.w); }, true);
   const KEY = "museum";
   const st = HubHW.student();
   if(st){ const n=document.getElementById("sName"), c=document.getElementById("sClass"); if(n&&!n.value)n.value=st.name; if(c&&!c.value)c.value="English 6"; }
