@@ -82,10 +82,13 @@ mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
 .ytopen{display:block;max-width:420px;margin:10px auto;text-align:center;background:#e62117;color:#fff;font-weight:800;font-size:1.2em;padding:.8em 1.2em;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px #0006}
 
 /* VOCAB ACTIVITIES */
-.anav{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;background:#0b3d50ee;padding:10px 0;margin-top:12px}
+.anav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;margin-top:12px}
+.anav a.on{background:var(--gold);color:#0E4D64}
+.anav a.home{background:#2f6fdf}
+.panel.off{display:none}
 .anav a{background:var(--card2);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.4em .95em;font-size:.95em}
 .anav a .sc{margin-left:6px;background:#0006;border-radius:8px;padding:0 6px;font-size:.85em}
-.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:var(--deep);min-height:60px;position:sticky;top:52px;z-index:5}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:var(--deep);min-height:60px;position:sticky;top:0;z-index:5}
 .chip{background:var(--gold);color:#0E4D64;font-weight:800;padding:.45em .95em;border-radius:999px;touch-action:none;user-select:none;cursor:grab;white-space:nowrap}
 .chip.sel{outline:3px solid #fff;transform:scale(1.06)}
 .chip.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.92;transform:rotate(-3deg) scale(1.08);box-shadow:0 8px 20px #0008}
@@ -200,7 +203,7 @@ section.panel{scroll-margin-top:64px}
 <header><div class="em">🦘</div><div><h1>Lesson 6 · Australia</h1><div class="hint" style="margin:0">Learn the new words</div></div></header>
 
 <nav class="anav" id="anav">
-  <a href="#slides">📖 Slides</a><a href="#game">1 Game<span class="sc" id="scG"></span></a><a href="#a1">2 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">3 Listen<span class="sc" id="sc2"></span></a><a href="#a3">4 Spell<span class="sc" id="sc3"></span></a><a href="#video">5 Video<span class="sc" id="sc4"></span></a><a href="#foot">6 Football<span class="sc" id="scF"></span></a>
+  <a href="index.html" class="home">🏠 Home</a><a href="#slides">📖 Slides</a><a href="#game">1 Game<span class="sc" id="scG"></span></a><a href="#a1">2 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">3 Listen<span class="sc" id="sc2"></span></a><a href="#a3">4 Spell<span class="sc" id="sc3"></span></a><a href="#video">5 Video<span class="sc" id="sc4"></span></a><a href="#foot">6 Football<span class="sc" id="scF"></span></a>
 </nav>
 <section class="panel" id="slides">
   <div class="slideBar">
@@ -763,10 +766,17 @@ function checkW(){
 }
 buildW();drawSteps();
 
+/* ---- tabs: show one part at a time ---- */
+const SECS=["slides","game","a1","a2","a3","video","foot"];
+function showSec(id){if(!SECS.includes(id))return;SECS.forEach(s=>$(s).classList.toggle("off",s!==id));
+  document.querySelectorAll("#anav a[href^='#']").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
+  try{stopAudio()}catch(e){}window.scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const id=a.getAttribute("href").slice(1);if(SECS.includes(id)){e.preventDefault();showSec(id)}});
+showSec(GATE.done()?"game":"slides");
+
 HubHW.lessonBar();
 </script>
 
-<!-- back to lesson list -->
-<a href="index.html" id="hubHome" title="Home" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2f6fdf;color:#fff;font:700 15px/1 'Segoe UI',Arial,sans-serif;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px #0005">🏠 Home</a>
+
 </body>
 </html>

@@ -877,6 +877,16 @@ addEventListener("pagehide",saveState);
     if(i === 1 && !wqSkip && !WordQuest.played(KEY) && !(typeof G !== "undefined" && !G.done())){ wqSkip = true; openGame(); return; }
     return oGo2.apply(this, arguments);
   };
+  // 🏠 Home as the first button in the activity row (the floating button shows only before the activities start)
+  const oTabsH = renderTabs;
+  renderTabs = function(){
+    oTabsH.apply(this, arguments);
+    const t = document.getElementById("tabs"), h = document.createElement("a");
+    h.className = "tab"; h.href = "index.html"; h.textContent = "🏠 Home"; h.style.cssText = "text-decoration:none;background:#2f6fdf;color:#fff;display:inline-block";
+    t.prepend(h);
+  };
+  setInterval(() => { const t = document.getElementById("tabs"), f = document.getElementById("hubHome");
+    if(f) f.style.display = t && !t.classList.contains("hide") && t.offsetParent ? "none" : ""; }, 400);
   const orig = setScore;
   setScore = function(n, s){
     orig.apply(this, arguments);
