@@ -126,6 +126,14 @@ section.panel{scroll-margin-top:64px}
 #list1 .drop{min-height:38px}
 #list1 .chip{padding:.3em .85em}
 .scrollhint{font-size:.85em;color:var(--muted);margin:6px 0 0}
+.vstep{background:var(--card2);border-radius:16px;padding:14px 16px;margin:12px 0;line-height:1.5}
+.vstep .ytopen{margin:12px auto 2px}
+.wq{background:var(--deep);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:1.05em}
+.wq .n{color:var(--gold);font-weight:800}
+.wq .ch{display:inline-flex;gap:6px}
+.wq .ch button{background:#fff;color:#0E4D64;border:3px solid transparent;padding:.25em .9em;font-weight:700}
+.wq .ch button.on{border-color:var(--gold);background:#FFE9CF}
+.wq .ch button.right{border-color:#3cb878;background:#e9f8f1}.wq .ch button.wrong{border-color:#e05a5a;background:#fdeeee}
 </style>
 <script src="hub-homework.js?v=1796483207"></script>
 </head>
@@ -180,15 +188,16 @@ section.panel{scroll-margin-top:64px}
 </section>
 
 <section class="panel" id="video">
-  <h2>🎬 Activity 4 · Watch and choose</h2>
-  <p class="hint" id="vhint">First <b>read the sentence</b> and the two choices. Then press <b>▶ Watch now</b>. The video stops when you can answer. Press 🔁 to watch the part again.</p>
-  <div class="q"><b>👀 Before you watch – read the 6 sentences:</b><ol id="vlist" style="margin:.4em 0 0;padding-left:1.4em;line-height:1.8"></ol></div>
-  <div class="vdots" id="vdots"></div>
-  <div id="vbox"></div>
-  <div class="vwrap"><div id="ytp"></div><div class="vcap hide" id="vcap"></div></div>
-  <div class="vfb" id="fbv"></div>
-  <div id="teach" class="teach hide"></div>
-  <div style="text-align:right;margin-top:10px"><button class="tlink" onclick="teacherMode()">🔧 Teacher setup</button></div>
+  <h2>🎬 Activity 4 · Watch, then choose</h2>
+  <div class="vstep"><b>Step 1 · Watch the video.</b> Watch the whole video on YouTube. Listen for facts about Australia: the coast, the biggest desert, the highest mountain, animals and Sydney.
+    <a class="ytopen" id="ytBtn" href="https://www.youtube.com/watch?v=JXW6FYR-c_w" target="_blank" rel="noopener">▶ Watch the video on YouTube</a></div>
+  <div class="vstep" id="step2"><b>Step 2 · Choose the correct word.</b> Come back here after the video. Tap the correct word in each sentence, then press <b>Check</b>.
+    <div id="wlist" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:12px"><button class="btn-gold" onclick="checkW()">✔ Check</button><button class="btn-ghost" onclick="buildW()">↺ Try again</button>
+      <a class="btn-ghost" style="text-decoration:none;padding:.6em 1.2em;border-radius:999px;font-weight:600" href="https://www.youtube.com/watch?v=JXW6FYR-c_w" target="_blank" rel="noopener">🔁 Watch again</a></div>
+    <div class="feedback" id="fbW"></div>
+  </div>
+  <div class="vstep" id="step2lock">🔒 Step 2 opens after you press <b>▶ Watch the video on YouTube</b>.</div>
 </section>
 </div>
 
@@ -541,7 +550,27 @@ function drawGate(n,t,done){
 }
 drawGate(GATE.seen(),GATE.total,GATE.done());
 
-loadVideo();
+/* ---- Activity 4: watch the whole video first, then choose ---- */
+const WK="aus_video_watched";
+function watchedOK(){try{return localStorage.getItem(WK)==="1"}catch(e){return false}}
+function drawSteps(){const ok=watchedOK();$("step2").classList.toggle("hide",!ok);$("step2lock").classList.toggle("hide",ok)}
+$("ytBtn").addEventListener("click",()=>{try{localStorage.setItem(WK,"1")}catch(e){}setTimeout(drawSteps,1500)});
+let PICK={};
+function buildW(){PICK={};$("wlist").innerHTML=VQ.map((d,i)=>`<div class="wq" data-i="${i}"><span class="n">${i+1}.</span><span>${d.a}</span>
+  <span class="ch">${d.o.map((w,j)=>`<button onclick="pickW(${i},${j})">${w}</button>`).join("")}</span><span>${d.b}</span></div>`).join("");
+  $("fbW").textContent="";const sc=$("sc4");if(sc)sc.textContent=""}
+function pickW(i,j){if($("wlist").dataset.checked==="1")return;PICK[i]=j;
+  document.querySelectorAll(`#wlist .wq[data-i="${i}"] .ch button`).forEach((b,k)=>b.classList.toggle("on",k===j));sayW(VQ[i].o[j])}
+function checkW(){
+  if(Object.keys(PICK).length<VQ.length){const f=$("fbW");f.className="feedback bad";f.textContent=`Choose a word in every sentence first (${Object.keys(PICK).length}/${VQ.length}).`;return}
+  let s=0;const ans=VQ.map((d,i)=>{const ok=PICK[i]===d.k;if(ok)s++;
+    document.querySelectorAll(`#wlist .wq[data-i="${i}"] .ch button`).forEach((b,k)=>{b.classList.remove("on","right","wrong");if(k===d.k)b.classList.add("right");else if(k===PICK[i])b.classList.add("wrong")});
+    return {q:i+1,s:gapHTML(d).replace(/<[^>]+>/g,""),a:d.o[PICK[i]],ok,c:d.o[d.k]}});
+  showFb("fbW",s,VQ.length);const sc=$("sc4");if(sc)sc.textContent=s+"/"+VQ.length;
+  try{HubHW.report("australia:video",s,VQ.length,ans)}catch(e){}
+}
+buildW();drawSteps();
+
 HubHW.lessonBar();
 </script>
 
