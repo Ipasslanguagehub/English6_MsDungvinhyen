@@ -118,7 +118,7 @@ dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
       <form id="aform">
         <div class="grid2">
           <label class="f">Title<input id="fTitle" required placeholder="e.g. Week 14 – Australia"></label>
-          <label class="f">Class (exactly as students type it, e.g. 6A)<input id="fCls" required placeholder="6A"></label>
+          <input id="fCls" type="hidden" value="English 6">
           <label class="f">Start (students see it from)<input id="fStart" type="datetime-local" required></label>
           <label class="f">Deadline<input id="fDue" type="datetime-local" required></label>
         </div>
@@ -138,7 +138,7 @@ dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
       <div class="sumrow" id="repSum"></div>
       <div class="tbl-wrap"><table class="rep" id="repTable"></table></div>
       <p class="note" id="repOld" hidden>ℹ To see each student's answers, put the new <b>sheet-script.gs (version 7)</b> into your Google Sheet and deploy a <b>New version</b>. Results done before that show the score only.</p>
-      <p class="note">👆 <b>Click a score</b> to see the student's answers (✓ right / ✗ wrong) for every try. Each cell = the student's best score · number of tries · <span class="late">⏰</span> = first done after the deadline. Students appear when they have done an activity with this class.</p>
+      <p class="note">👆 <b>Click a score</b> to see the student's answers (✓ right / ✗ wrong) for every try. Each cell = the student's best score · number of tries · <span class="late">⏰</span> = first done after the deadline. All students on your list in the Google Sheet script appear here.</p>
       <div class="qa" id="repQs"></div>
     </div>
     <dialog class="det" id="detDlg"><div class="row" style="justify-content:space-between"><h2 style="margin:0" id="detTitle"></h2><button class="btn ghost sm" type="button" id="detClose">✕ Close</button></div><div id="detBody"></div></dialog>
@@ -161,7 +161,7 @@ window.ROLL_SPEAK_CONFIG = {aiUrl: "https://ielts082026.dothithanhdung.workers.d
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tpass = sessionStorage.getItem('t_pass') || '', list = [], editing = null, report = null;
-const NOTSET = 'The website is not connected to your Google Sheet yet. Put hub-sheet-script.gs into the sheet, deploy it as a Web app and send the link to Claude.';
+const NOTSET = 'The website is not connected to your Google Sheet yet. Put the homework script into the sheet, deploy it as a Web app and send the link to Claude.';
 const OLD = 'The Google Sheet that the Worker uses still has an OLD script (it does not know about assignments). Put the new sheet-script.gs (version 7) into THAT sheet and deploy a New version – or update SHEET_URL in Cloudflare to the link of the sheet that has version 7.';
 const api = body => Assign.call({...body, tpass}).catch(e => { if(e.message === 'OLD_SCRIPT') throw new Error(OLD); if(e.message === 'NOT_SET') throw new Error(NOTSET); throw e; });
 const fmt = d => d ? new Date(d).toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '–';
@@ -241,14 +241,14 @@ function openEdit(a){
   editing = a && a.id ? a.id : null;
   $('editTitle').textContent = editing ? '✏️ Edit homework' : '➕ New homework';
   const now = new Date(), due = new Date(now.getTime() + 7*86400000); due.setHours(21, 0, 0, 0);
-  $('fTitle').value = a ? a.title : ''; $('fCls').value = a ? a.cls : '';
+  $('fTitle').value = a ? a.title : ''; $('fCls').value = 'English 6';
   $('fStart').value = local(a && a.start ? a.start : now); $('fDue').value = local(a && a.due ? a.due : due);
   $('fNote').value = a ? a.note : ''; msg(''); dirty = false;
   drawPicker(new Set(a ? a.items : [])); view('edit');
   document.querySelectorAll('.tab')[1].setAttribute('aria-selected', 'true'); document.querySelectorAll('.tab')[0].setAttribute('aria-selected', 'false');
 }
 $('cancelEdit').onclick = () => { if(leaveEdit()){ dirty = false; view('list'); } };
-$('aform').addEventListener('invalid', () => msg('❌ Fill in the title, class code, start and deadline.', 'bad'), true);
+$('aform').addEventListener('invalid', () => msg('❌ Fill in the title, start and deadline.', 'bad'), true);
 $('aform').onsubmit = async e => {
   e.preventDefault();
   const items = [...$('picker').querySelectorAll('input:checked')].map(i => i.value);

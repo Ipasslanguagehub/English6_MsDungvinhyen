@@ -2,7 +2,7 @@
 // Works like the IELTS 082026 site: the teacher makes homework on teacher.html, students see it under
 // "📌 My homework" on the home page, and when they finish an assigned activity the score and their
 // answers go to the teacher's report. Data is kept in the same Google Sheet (tabs "Assignments" and
-// "Results") of the teacher's Google Sheet, through the script in hub-sheet-script.gs.
+// "Results") of the teacher's Google Sheet, through the Apps Script in that sheet (kept private – not in this repository).
 (function(){
   // TEACHER: the Web app link of the script in your Google Sheet (Deploy → Web app). It ends with /exec
   const SHEET_URL = '';
@@ -11,14 +11,17 @@
   const SKEY = 'hub_student', CACHE = 'hub_asg_cache_v1';
   const get = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
   const set = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
-  function student(){ try{ const s = JSON.parse(get(SKEY) || 'null'); return s && s.name && s.cls ? s : null; }catch(e){ return null; } }
-  function setStudent(name, cls){
-    name = String(name || '').trim().replace(/\s+/g, ' '); cls = String(cls || '').trim();
-    if(!name || !cls) return;
+  // student = {name, pass} – checked by the Google Sheet script (list of students + password there)
+  function student(){ try{ const s = JSON.parse(get(SKEY) || 'null'); return s && s.name && s.pass ? s : null; }catch(e){ return null; } }
+  async function login(name, pass){
+    name = String(name || '').trim().replace(/\s+/g, ' '); pass = String(pass || '').trim();
+    const j = await call({type:'stu_login', name, pass});   // throws "wrong name or password"
     const old = student();
-    set(SKEY, JSON.stringify({name, cls}));
-    if(!old || old.name !== name || old.cls !== cls){ state = {assignments: [], results: []}; loaded = null; }
+    set(SKEY, JSON.stringify({name: j.name, pass}));
+    if(!old || old.name !== j.name){ state = {assignments: [], results: []}; loaded = null; }
+    load(); return j.name;
   }
+  function logout(){ try{ localStorage.removeItem(SKEY); localStorage.removeItem(CACHE); }catch(e){} state = {assignments: [], results: []}; loaded = null; everLoaded = false; render(); }
 
   // ---------- everything the teacher can give as homework ----------
   const LESSONS = [
@@ -61,28 +64,26 @@
   let loaded = null, lastError = '', everLoaded = false;
   function load(){
     const st = student(); if(!st) return Promise.resolve(state);
-    if(state.who && state.who !== st.name + '|' + st.cls){ state = {assignments: [], results: []}; render(); }
-    loaded = call({type:'asg_list', name: st.name, cls: st.cls}).then(j => {
-      state = {assignments: j.assignments || [], results: j.results || [], who: st.name + '|' + st.cls}; everLoaded = true; lastError = '';
+    if(state.who && state.who !== st.name){ state = {assignments: [], results: []}; render(); }
+    loaded = call({type:'asg_list', name: st.name, pass: st.pass}).then(j => {
+      state = {assignments: j.assignments || [], results: j.results || [], who: st.name}; everLoaded = true; lastError = '';
       set(CACHE, JSON.stringify(state)); render(); return state;
-    }).catch(e => { lastError = e.message; render(true); return state; });
+    }).catch(e => { lastError = e.message; if(/wrong name or password/.test(e.message)) logout(); else render(true); return state; });
     return loaded;
   }
   const assignedIds = () => new Set(state.assignments.flatMap(a => a.items));
   function best(item){ const r = state.results.filter(x => x.item === item); return r.length ? r.reduce((b,x) => (x.score/x.total) > (b.score/b.total) ? x : b) : null; }
 
   // ---------- send a result (only for activities that are homework) ----------
-  // who = {name, cls} typed in the lesson (it also becomes the student on the home page)
-  // answers = [{q, s: question, a: student's answer, ok, c: correct answer}]
-  async function report(item, score, total, answers, who){
-    if(who && who.name && who.cls) setStudent(who.name, who.cls);
+  // only for the student who is logged in (name + password) · answers = [{q, s: question, a: student's answer, ok, c: correct answer}]
+  async function report(item, score, total, answers){
     const st = student(); if(!st || !total) return;
     if(!loaded) load(); try{ await loaded; }catch(e){}
     if(!assignedIds().has(item)) return;
     state.results.push({t: new Date().toISOString(), item, score, total}); set(CACHE, JSON.stringify(state)); render();
     const clip = v => String(v == null ? '' : v).slice(0, 400);
     const ans = answers ? answers.slice(0, 60).map(x => ({q: clip(x.q), s: clip(x.s), a: clip(x.a), ok: !!x.ok, c: clip(x.c)})) : undefined;
-    try{ await call({type:'res_add', name: st.name, cls: st.cls, item, label: info(item).label, score, total, answers: ans}); }catch(e){}
+    try{ await call({type:'res_add', name: st.name, pass: st.pass, item, label: info(item).label, score, total, answers: ans}); }catch(e){}
   }
   // turns a lesson's [labels, marks] list ("✔" / "✘ answer") into answers for the teacher
   function fromMarks(labels, marks){
@@ -106,14 +107,11 @@
     const st = student();
     if(!st){
       if(document.getElementById('hwLogin')) return;   // don't wipe what the student is typing
-      box.innerHTML = `<h2 class="hw-h">📌 My homework</h2><form class="hw-login" id="hwLogin">
-        <span>Write your name and class to see your homework:</span>
-        <input id="hwName" placeholder="Your name" maxlength="40" required><input id="hwCls" placeholder="Class (e.g. 6A)" maxlength="20" required>
-        <button type="submit">Show my homework</button></form>`;
-      document.getElementById('hwLogin').onsubmit = e => { e.preventDefault(); setStudent(document.getElementById('hwName').value, document.getElementById('hwCls').value); render(); load(); };
+      box.innerHTML = `<h2 class="hw-h">📌 My homework</h2>` + loginForm('hwLogin');
+      bindLogin('hwLogin', () => render());
       return;
     }
-    const me = `<span class="hw-me">👤 ${esc(st.name)} · ${esc(st.cls)} <button type="button" id="hwOut">Not you?</button></span>`;
+    const me = `<span class="hw-me">👤 ${esc(st.name)} <button type="button" id="hwOut">Not you?</button></span>`;
     const list = state.assignments;
     let body;
     if(!list.length){
@@ -133,10 +131,45 @@
           <p class="hw-prog">${done} / ${a.items.length} done${offline ? ' · ⚠ offline' : ''}</p></div>`; }).join('')}</div>`;
     }
     box.innerHTML = `<div class="hw-head"><h2 class="hw-h">📌 My homework</h2>${me}</div>${body}`;
-    document.getElementById('hwOut').onclick = () => { try{ localStorage.removeItem(SKEY); localStorage.removeItem(CACHE); }catch(e){} state = {assignments: [], results: []}; everLoaded = false; render(); };
+    document.getElementById('hwOut').onclick = logout;
   }
 
-  window.HubHW = {load, report, fromMarks, catalogue, info, call, student, setStudent, get state(){ return state; }};
+  // log-in form (home page and lessons): your name + password
+  function loginForm(id){
+    return `<form class="hw-login" id="${id}"><span>🔒 Log in with <b>your name</b> and <b>password</b> to see your homework:</span>
+      <input name="n" placeholder="Your full name" maxlength="40" required autocomplete="username">
+      <input name="p" type="password" placeholder="Password" maxlength="40" required autocomplete="current-password">
+      <button type="submit">Log in</button><span class="hw-msg" style="width:100%;font-weight:700"></span></form>`;
+  }
+  function bindLogin(id, done){
+    const f = document.getElementById(id); if(!f) return;
+    f.onsubmit = async e => {
+      e.preventDefault(); const m = f.querySelector('.hw-msg'); m.style.color = ''; m.textContent = 'Checking…';
+      try{ await login(f.n.value, f.p.value); done && done(); }
+      catch(err){ m.style.color = '#d04848'; m.textContent = /wrong name or password/.test(err.message) ? '❌ Wrong name or password. Check how you write your name and try again.' : err.message === 'NOT_SET' ? 'Homework is not switched on yet.' : '❌ Could not connect. Check the internet and try again.'; }
+    };
+  }
+
+  // lesson pages: a small bar at the top – log in so homework counts
+  function lessonBar(){
+    const old = document.getElementById('hwBar'); if(old) old.remove();
+    const bar = document.createElement('div'); bar.id = 'hwBar';
+    bar.style.cssText = 'position:relative;z-index:9998;background:#fff8e1;color:#1d2640;border-bottom:3px solid #F2B33D;padding:8px 14px;font:15px/1.4 "Segoe UI",Arial,sans-serif';
+    const st = student();
+    if(st){
+      bar.innerHTML = `📌 <b>${esc(st.name)}</b> – your homework scores are saved for your teacher. <button type="button" style="font:inherit;border:0;background:none;color:#2f6fdf;text-decoration:underline;cursor:pointer">Not you?</button>`;
+      bar.querySelector('button').onclick = () => { logout(); lessonBar(); };
+      [['sName', st.name], ['wn', st.name], ['sClass', 'English 6'], ['wc', 'English 6']].forEach(([id, v]) => { const el = document.getElementById(id); if(el && !el.value) el.value = v; });
+    } else {
+      bar.innerHTML = loginForm('hwBarLogin').replace('class="hw-login"', 'class="hw-login" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"');
+      bar.querySelectorAll('input').forEach(i => i.style.cssText = 'font:inherit;padding:.35em .6em;border-radius:8px;border:1px solid #c9b46a');
+      bar.querySelector('button').style.cssText = 'font:inherit;font-weight:700;border:0;border-radius:999px;padding:.35em 1em;background:#2f6fdf;color:#fff;cursor:pointer';
+    }
+    document.body.prepend(bar);
+    if(!st) bindLogin('hwBarLogin', () => lessonBar());
+  }
+
+  window.HubHW = {lessonBar, load, report, fromMarks, catalogue, info, call, student, login, logout, loginForm, bindLogin, get state(){ return state; }};
   window.Assign = window.HubHW;   // the teacher page uses this name
   document.addEventListener('DOMContentLoaded', () => { render(); load(); });
   let lastLoad = Date.now();

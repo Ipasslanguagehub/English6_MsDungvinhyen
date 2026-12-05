@@ -615,17 +615,17 @@ document.addEventListener("keydown",e=>{
 <script src="hub-homework.js"></script>
 <script>
 (function(){
+  HubHW.lessonBar();
   const KEY = "space";
   const st = HubHW.student();
-  if(st){ const n=document.getElementById("sName"), c=document.getElementById("sClass"); if(n&&!n.value)n.value=st.name; if(c&&!c.value)c.value=st.cls; }
+  if(st){ const n=document.getElementById("sName"), c=document.getElementById("sClass"); if(n&&!n.value)n.value=st.name; if(c&&!c.value)c.value="English 6"; }
   const orig = setScore;
   setScore = function(n, s){
     orig.apply(this, arguments);
     try{
       if(typeof QUIET!=="undefined" && QUIET) return;   // restoring old progress, not a new check
-      if(!S.name) return;
       const it = items(+n) || [[],[]];
-      HubHW.report(KEY + ":" + n, s, S.max[n], HubHW.fromMarks(it[0], it[1]), {name: S.name, cls: S.cls});
+      HubHW.report(KEY + ":" + n, s, S.max[n], HubHW.fromMarks(it[0], it[1]));
     }catch(e){}
   };
 })();

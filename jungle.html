@@ -311,15 +311,16 @@ slideR();
 <script src="hub-homework.js"></script>
 <script>
 (function(){
+  HubHW.lessonBar();
   const hs = HubHW.student();
-  if(hs){ const n=document.getElementById("wn"), c=document.getElementById("wc"); if(n&&!n.value)n.value=who.n||hs.name; if(c&&!c.value)c.value=who.c||hs.cls; }
+  if(hs){ const n=document.getElementById("wn"), c=document.getElementById("wc"); if(n&&!n.value)n.value=who.n||hs.name; if(c&&!c.value)c.value=who.c||"English 6"; }
   const orig = send;
   send = function(k, status){
     orig.apply(this, arguments);
     try{
-      if(status!=="done" || !who.n) return;
+      if(status!=="done") return;
       const answers = W.map((x,i)=>{const w=st[k]&&st[k].w[i];return {q:i+1,s:x.w,a:w?(w.ok?"✔ right":"✘ wrong")+(w.t>1?` (${w.t} tries)`:""):"",ok:!!(w&&w.ok),c:""}});
-      HubHW.report("jungle:" + k, score[k], N, answers, {name: who.n, cls: who.c});
+      HubHW.report("jungle:" + k, score[k], N, answers);
     }catch(e){}
   };
 })();
