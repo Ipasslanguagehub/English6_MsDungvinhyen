@@ -308,6 +308,7 @@ slideR();
 <!-- back to lesson list -->
 <a href="index.html" id="hubHome" title="Home" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2f6fdf;color:#fff;font:700 15px/1 'Segoe UI',Arial,sans-serif;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px #0005">🏠 Home</a>
 <!-- My homework: send scores + answers of assigned activities to the teacher page -->
+<script src="word-quest.js?v=1796485039"></script>
 <script src="hub-homework.js?v=1796483207"></script>
 <script>
 (function(){
@@ -316,7 +317,7 @@ slideR();
   if(hs){ const n=document.getElementById("wn"), c=document.getElementById("wc"); if(n&&!n.value)n.value=who.n||hs.name; if(c&&!c.value)c.value=who.c||"English 6"; }
   // slides first (only the first time this lesson is opened)
   const gateBox = document.createElement("div"); gateBox.setAttribute("style", "margin:0 0 12px;padding:10px 14px;border-radius:12px;font-weight:700;background:#fff3cd;color:#5c4400");
-  document.getElementById("sl").prepend(gateBox);
+  document.querySelector("section#sl").prepend(gateBox);
   const G = HubHW.slidesGate({key: "jungle", total: JS.length, state: () => [si, ss, SST], onChange: (n, t, done) => drawGate(n, t, done)});
   function drawGate(n, t, done){
     if(done || G.done()){ gateBox.style.background = "#d9f2e1"; gateBox.style.color = "#1f5c3a"; gateBox.textContent = "✅ Slides done – the activities are open!"; return; }
@@ -327,6 +328,18 @@ slideR();
     const b = e.target.closest("button[data-t]"); if(!b || b.dataset.t === "sl" || G.done()) return;
     e.stopImmediatePropagation(); e.preventDefault(); gateBox.animate([{transform:"scale(1.04)"},{transform:"none"}],{duration:300});
   }, true);
+  // ---- Word Quest game (read the meaning, choose 1 of 4 words) – the first activity after the slides ----
+  const nav = document.querySelector('nav[role="tablist"]'), slBtn = nav.querySelector('button[data-t="sl"]');
+  const wqBtn = document.createElement("button"); wqBtn.setAttribute("role", "tab"); wqBtn.setAttribute("aria-selected", "false"); wqBtn.dataset.t = "wq"; wqBtn.textContent = "🎮 Word Quest";
+  slBtn.after(wqBtn);
+  const wqSec = document.createElement("section"); wqSec.id = "wq"; wqSec.className = "panel";
+  wqSec.innerHTML = '<h2 style="margin-top:0">🎮 Word Quest – read and choose</h2><p class="tip">Read the meaning. Choose the right word from 4. Answer fast for bonus points – and get a 🔥 streak!</p><div id="wqBox"></div>';
+  document.querySelector("section#sl").after(wqSec);
+  wqBtn.onclick = () => { nav.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === wqBtn)); document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "wq")); };
+  WordQuest.mount(document.getElementById("wqBox"), {key: "jungle", words: JS.map(d => ({w: d.w, mean: d.en})), speak: w => { const i = JS.findIndex(d => d.w === w); if(i >= 0) say(i); },
+    next: {label: "Next: 1. Match ›", go: () => nav.querySelector('button[data-t="m"]').click()}});
+  // "Start the activities" after the slides opens the game first (until it has been played once)
+  const sgo = document.getElementById("sgo"); if(sgo) sgo.onclick = () => (WordQuest.played("jungle") ? nav.querySelector('button[data-t="m"]') : wqBtn).click();
   const orig = send;
   send = function(k, status){
     orig.apply(this, arguments);

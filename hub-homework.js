@@ -26,13 +26,13 @@
   // ---------- everything the teacher can give as homework ----------
   const LESSONS = [
     {key: 'jungle',   file: 'jungle.html',        title: 'Jungle Words',
-     acts: {slides:'📖 Slides (learn the words)', m:'1 Match', l:'2 Missing letters', g:'3 Fill the gap', s:'4 Say the word', q:'5 Listen and choose', f:'6 Finish the sentence'}},
+     acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game', m:'1 Match', l:'2 Missing letters', g:'3 Fill the gap', s:'4 Say the word', q:'5 Listen and choose', f:'6 Finish the sentence'}},
     {key: 'space',    file: 'space.html',         title: 'Space Vocabulary',
-     acts: {slides:'📖 Slides (learn the words)', 1:'1 Vocabulary', 2:'2 Spelling', 3:'3 Listening', 4:'4 Speaking', 5:'5 Reading', 6:'6 Writing'}},
+     acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game', 1:'1 Vocabulary', 2:'2 Spelling', 3:'3 Listening', 4:'4 Speaking', 5:'5 Reading', 6:'6 Writing'}},
     {key: 'museum',   file: 'museum.html',        title: 'At the Museum',
-     acts: {slides:'📖 Slides (learn the words)', 1:'1 Word & meaning', 2:'2 Sentences', 3:'3 Listen & write', 4:'4 Listen & choose', 5:'5 Reading', 6:'6 Speaking', 7:'7 Maze game'}},
+     acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game', 1:'1 Word & meaning', 2:'2 Sentences', 3:'3 Listen & write', 4:'4 Listen & choose', 5:'5 Reading', 6:'6 Speaking', 7:'7 Maze game'}},
     {key: 'routine',  file: 'daily-routine.html', title: 'Unit 5B · Daily routine',
-     acts: {1:'1 Listen & answer', 2:'2 Fill in the gaps', 3:'3 Boss Battle', 4:'4 Dice speaking', 5:'5 Video quiz'}},
+     acts: {game:'🎮 Word Quest game', 1:'1 Listen & answer', 2:'2 Fill in the gaps', 3:'3 Boss Battle', 4:'4 Dice speaking', 5:'5 Video quiz'}},
     {key: 'australia', file: 'australia.html',    title: 'Lesson 6 · Australia',
      acts: {slides:'📖 Slides (learn the words)', game:'1 Word Quest game (meaning → word)', a1:'2 Meaning (drag & drop)', a2:'3 Listen and choose', a3:'4 Spell the word', video:'5 Watch, then choose (video)'}}
   ];

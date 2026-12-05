@@ -650,6 +650,7 @@ build1();build2();build3();build4();build5();build6();
 <!-- back to lesson list -->
 <a href="index.html" id="hubHome" title="Home" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2f6fdf;color:#fff;font:700 15px/1 'Segoe UI',Arial,sans-serif;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px #0005">🏠 Home</a>
 <!-- My homework: send scores + answers of assigned activities to the teacher page -->
+<script src="word-quest.js?v=1796485039"></script>
 <script src="hub-homework.js?v=1796483207"></script>
 <script>
 (function(){
@@ -671,6 +672,33 @@ build1();build2();build3();build4();build5();build6();
   const oGo = go, oClose = closeSlides;
   go = function(i){ if(!G.done()){ openSlides(); gateBox.animate([{transform:"scale(1.04)"},{transform:"none"}],{duration:300}); return; } return oGo.apply(this, arguments); };
   closeSlides = function(){ if(!G.done() && S.name){ gateBox.animate([{transform:"scale(1.04)"},{transform:"none"}],{duration:300}); return; } return oClose.apply(this, arguments); };
+  // ---- Word Quest game (read the meaning, choose 1 of 4 words) – the first activity ----
+  const WQ_WORDS = WORDS.map(w => ({w, mean: SLIDES[w].mean}));
+  const wqSec = document.createElement("section"); wqSec.className = "panel ex hide"; wqSec.id = "exG";
+  wqSec.innerHTML = '<h2>🎮 Word Quest – read and choose</h2><p class="hint">Read the meaning. Choose the right word from 4. Answer fast for bonus points – and get a 🔥 streak!</p><div id="wqBox"></div>';
+  document.getElementById("ex1").before(wqSec);
+  let wqSkip = false;
+  function openGame(){
+    if(typeof G !== "undefined" && !G.done()){ openSlides(); return; }
+    try{ stopAudio(); }catch(e){}
+    document.querySelectorAll(".ex").forEach(e => e.classList.add("hide")); document.getElementById("slides") && document.getElementById("slides").classList.add("hide");
+    const nb = document.getElementById("navbar"); if(nb) nb.classList.add("hide");
+    wqSec.classList.remove("hide"); cur = "G"; renderTabs(); window.scrollTo({top: 0, behavior: "smooth"});
+  }
+  window.openGame = openGame;
+  WordQuest.mount(document.getElementById("wqBox"), {key: KEY, words: WQ_WORDS, speak: w => { if(AUD["word_" + w]) play("word_" + w); }, next: {label: "Next: activity 1 ›", go: () => { wqSkip = true; go(1); }}});
+  const oTabs = renderTabs;
+  renderTabs = function(){
+    oTabs.apply(this, arguments);
+    const t = document.getElementById("tabs"), b = document.createElement("button");
+    b.className = "tab" + (cur === "G" ? " on" : ""); b.textContent = "🎮 Word Quest"; b.onclick = openGame;
+    const sl = [...t.children].find(x => /Slides/.test(x.textContent)); sl ? sl.after(b) : t.prepend(b);
+  };
+  const oGo2 = go;
+  go = function(i){
+    if(i === 1 && !wqSkip && !WordQuest.played(KEY) && !(typeof G !== "undefined" && !G.done())){ wqSkip = true; openGame(); return; }
+    return oGo2.apply(this, arguments);
+  };
   const orig = setScore;
   setScore = function(n, s){
     orig.apply(this, arguments);
