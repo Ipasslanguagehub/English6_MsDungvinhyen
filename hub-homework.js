@@ -26,15 +26,15 @@
   // ---------- everything the teacher can give as homework ----------
   const LESSONS = [
     {key: 'jungle',   file: 'jungle.html',        title: 'Jungle Words',
-     acts: {m:'1 Match', l:'2 Missing letters', g:'3 Fill the gap', s:'4 Say the word', q:'5 Listen and choose', f:'6 Finish the sentence'}},
+     acts: {slides:'📖 Slides (learn the words)', m:'1 Match', l:'2 Missing letters', g:'3 Fill the gap', s:'4 Say the word', q:'5 Listen and choose', f:'6 Finish the sentence'}},
     {key: 'space',    file: 'space.html',         title: 'Space Vocabulary',
-     acts: {1:'1 Vocabulary', 2:'2 Spelling', 3:'3 Listening', 4:'4 Speaking', 5:'5 Reading', 6:'6 Writing'}},
+     acts: {slides:'📖 Slides (learn the words)', 1:'1 Vocabulary', 2:'2 Spelling', 3:'3 Listening', 4:'4 Speaking', 5:'5 Reading', 6:'6 Writing'}},
     {key: 'museum',   file: 'museum.html',        title: 'At the Museum',
-     acts: {1:'1 Word & meaning', 2:'2 Sentences', 3:'3 Listen & write', 4:'4 Listen & choose', 5:'5 Reading', 6:'6 Speaking', 7:'7 Maze game'}},
+     acts: {slides:'📖 Slides (learn the words)', 1:'1 Word & meaning', 2:'2 Sentences', 3:'3 Listen & write', 4:'4 Listen & choose', 5:'5 Reading', 6:'6 Speaking', 7:'7 Maze game'}},
     {key: 'routine',  file: 'daily-routine.html', title: 'Unit 5B · Daily routine',
      acts: {1:'1 Listen & answer', 2:'2 Fill in the gaps', 3:'3 Boss Battle', 4:'4 Dice speaking', 5:'5 Video quiz'}},
     {key: 'australia', file: 'australia.html',    title: 'Lesson 6 · Australia',
-     acts: {video:'1 Watch and choose (video)'}}
+     acts: {slides:'📖 Slides (learn the words)', a1:'1 Meaning (drag & drop)', a2:'2 Listen and choose', a3:'3 Spell the word', video:'4 Watch and choose (video)'}}
   ];
   function catalogue(){
     const list = [];
@@ -169,7 +169,37 @@
     if(!st) bindLogin('hwBarLogin', () => lessonBar());
   }
 
-  window.HubHW = {lessonBar, load, report, fromMarks, catalogue, info, call, student, login, logout, loginForm, bindLogin, get state(){ return state; }};
+  // ---------- slides first: the first time a lesson is opened, students must go through every slide ----------
+  // cfg = {key, total, state: () => [slide index (0 = title), steps shown, steps per slide], onChange(seen, total, done)}
+  function slidesGate(cfg){
+    const DK = 'hub_slides_done_' + cfg.key, SK = 'hub_slides_seen_' + cfg.key, item = cfg.key + ':slides';
+    let seen = new Set((() => { try{ return JSON.parse(get(SK) || '[]'); }catch(e){ return []; } })());
+    const g = {
+      done(){ return get(DK) === '1' || !!best(item); },
+      seen: () => seen.size, total: cfg.total
+    };
+    function finish(){
+      if(get(DK) === '1') return;
+      set(DK, '1');
+      report(item, cfg.total, cfg.total, Array.from({length: cfg.total}, (_, i) => ({q: i + 1, s: 'Slide ' + (i + 1), a: '✔ seen', ok: true, c: ''})));
+      cfg.onChange && cfg.onChange(seen.size, cfg.total, true);
+    }
+    setInterval(() => {
+      if(get(DK) === '1') return;
+      let st; try{ st = cfg.state(); }catch(e){ return; }
+      const [i, step, steps] = st;
+      if(i > 0 && step >= steps && !seen.has(i)){
+        seen.add(i); set(SK, JSON.stringify([...seen]));
+        cfg.onChange && cfg.onChange(seen.size, cfg.total, false);
+        if(seen.size >= cfg.total) finish();
+      }
+    }, 300);
+    // homework results from the sheet may say it was done on another device
+    (loaded || load()).then(() => { if(g.done()) cfg.onChange && cfg.onChange(cfg.total, cfg.total, true); });
+    return g;
+  }
+
+  window.HubHW = {slidesGate, lessonBar, load, report, fromMarks, catalogue, info, call, student, login, logout, loginForm, bindLogin, get state(){ return state; }};
   window.Assign = window.HubHW;   // the teacher page uses this name
   document.addEventListener('DOMContentLoaded', () => { render(); load(); });
   let lastLoad = Date.now();

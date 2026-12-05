@@ -80,6 +80,45 @@ mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
 .teach textarea{width:100%;font:inherit;border-radius:10px;padding:.4em}
 .tm{font-family:Consolas,monospace;font-weight:700;color:var(--gold)}
 .ytopen{display:block;max-width:420px;margin:10px auto;text-align:center;background:#e62117;color:#fff;font-weight:800;font-size:1.2em;padding:.8em 1.2em;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px #0006}
+
+/* VOCAB ACTIVITIES */
+.anav{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;background:#0b3d50ee;padding:10px 0;margin-top:12px}
+.anav a{background:var(--card2);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.4em .95em;font-size:.95em}
+.anav a .sc{margin-left:6px;background:#0006;border-radius:8px;padding:0 6px;font-size:.85em}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:var(--deep);min-height:60px;position:sticky;top:52px;z-index:5}
+.chip{background:var(--gold);color:#0E4D64;font-weight:800;padding:.45em .95em;border-radius:999px;touch-action:none;user-select:none;cursor:grab;white-space:nowrap}
+.chip.sel{outline:3px solid #fff;transform:scale(1.06)}
+.chip.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.92;transform:rotate(-3deg) scale(1.08);box-shadow:0 8px 20px #0008}
+.sent{background:var(--card2);border-radius:14px;padding:10px 14px;margin:10px 0;line-height:2.5;font-size:1.08em}
+.sent .n{display:inline-block;width:1.8em;color:var(--gold);font-weight:800}
+.drop{display:inline-flex;vertical-align:middle;min-width:130px;min-height:42px;border:2px dashed var(--muted);border-radius:12px;align-items:center;justify-content:center;padding:2px;margin:0 4px;transition:.15s;cursor:pointer}
+.drop.over{border-color:var(--gold);background:#F2A65A22}
+.drop.right{border:2px solid #6FD3A8;background:#6FD3A822}.drop.wrong{border:2px solid #FF7A7A;background:#FF7A7A22}
+.lq{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.lq .q{margin:0;display:flex;flex-direction:column;gap:10px}
+.lq .top{display:flex;align-items:center;gap:10px}
+.lq .num{font-weight:800;color:var(--gold)}
+.play{background:var(--sky);color:#0E4D64;font-size:1.1em;padding:.45em 1em}
+.lopts{display:flex;gap:8px;flex-wrap:wrap}
+.lopts button{background:#fff;color:#0E4D64;border:3px solid transparent;font-weight:700;min-width:84px}
+.lopts button.right{border-color:#3cb878;background:#e9f8f1}.lopts button.wrong{border-color:#e05a5a;background:#fdeeee;opacity:.8}
+.lopts button:disabled{cursor:default}
+.sp{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;background:var(--card2);border-radius:14px;padding:12px 14px;margin:10px 0}
+.sp .mean{font-size:1.05em}.sp .mean .n{color:var(--gold);font-weight:800;margin-right:6px}
+.sp .vn{display:block;color:var(--muted);font-size:.85em;margin-top:2px}
+.wbox{display:flex;align-items:center;background:#fff;border-radius:12px;padding:2px 4px 2px 10px;border:3px solid transparent}
+.wbox b{color:#0E4D64;font-size:1.25em;letter-spacing:.05em}
+.wbox input{border:0;outline:0;font:inherit;font-size:1.25em;font-weight:700;color:#0E4D64;width:9.5em;background:transparent;letter-spacing:.05em;padding:.25em .2em}
+.wbox.right{border-color:#3cb878}.wbox.wrong{border-color:#e05a5a}
+.sp .fix{grid-column:1/-1;font-size:.95em}
+.feedback{margin-top:14px;font-weight:700;min-height:1.4em}
+@media(max-width:600px){.sp{grid-template-columns:1fr}.drop{min-width:100px}}
+.anav a .sc:empty{display:none}
+.wbox input{padding-left:0!important}
+.locked{position:relative}
+.locked>*:not(.lockmsg){filter:blur(1.5px);opacity:.35;pointer-events:none;user-select:none}
+.lockmsg{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:20;background:#fff3cd;color:#5c4400;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px #0007;text-align:center;max-width:90%}
+.lockmsg a{color:#0E4D64}
 </style>
 <script src="hub-homework.js"></script>
 </head>
@@ -87,6 +126,9 @@ mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
 <div class="wrap">
 <header><div class="em">🦘</div><div><h1>Lesson 6 · Australia</h1><div class="hint" style="margin:0">Learn the new words</div></div></header>
 
+<nav class="anav" id="anav">
+  <a href="#slides">📖 Slides</a><a href="#a1">1 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">2 Listen<span class="sc" id="sc2"></span></a><a href="#a3">3 Spell<span class="sc" id="sc3"></span></a><a href="#video">4 Video<span class="sc" id="sc4"></span></a>
+</nav>
 <section class="panel" id="slides">
   <div class="slideBar">
     <h2>📖 Lesson slides</h2>
@@ -104,8 +146,33 @@ mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
     <button class="btn-sky" onclick="slideNext()">Next ›</button>
   </div>
 </section>
+<section class="panel" id="a1">
+  <h2>🧩 Activity 1 · Meaning – complete the sentences</h2>
+  <p class="hint">Drag a word into each gap. (Or tap a word, then tap a gap.) Tap a word in a gap to take it out. Then press <b>Check</b>.</p>
+  <div class="bank" id="bank1"></div>
+  <div id="list1"></div>
+  <div class="row" style="margin-top:12px"><button class="btn-gold" onclick="check1()">✔ Check</button><button class="btn-ghost" onclick="build1()">↺ Try again</button></div>
+  <div class="feedback" id="fb1"></div>
+</section>
+
+<section class="panel" id="a2">
+  <h2>👂 Activity 2 · Listen and choose</h2>
+  <p class="hint">Press 🔊 and listen. Which word do you hear? Choose it. (You can listen again and again. 🐢 = slower.)</p>
+  <div class="lq" id="list2"></div>
+  <div class="row" style="margin-top:12px"><button class="btn-ghost" onclick="build2()">↺ Try again</button></div>
+  <div class="feedback" id="fb2"></div>
+</section>
+
+<section class="panel" id="a3">
+  <h2>✍️ Activity 3 · Spell the word</h2>
+  <p class="hint">Read the meaning. The first letter is given – type the rest of the word. Then press <b>Check</b>.</p>
+  <div id="list3"></div>
+  <div class="row" style="margin-top:12px"><button class="btn-gold" onclick="check3()">✔ Check</button><button class="btn-ghost" onclick="build3()">↺ Try again</button></div>
+  <div class="feedback" id="fb3"></div>
+</section>
+
 <section class="panel" id="video">
-  <h2>🎬 Activity 1 · Watch and choose</h2>
+  <h2>🎬 Activity 4 · Watch and choose</h2>
   <p class="hint" id="vhint">First <b>read the sentence</b> and the two choices. Then press <b>▶ Watch now</b>. The video stops when you can answer. Press 🔁 to watch the part again.</p>
   <div class="q"><b>👀 Before you watch – read the 6 sentences:</b><ol id="vlist" style="margin:.4em 0 0;padding-left:1.4em;line-height:1.8"></ol></div>
   <div class="vdots" id="vdots"></div>
@@ -281,7 +348,7 @@ function choose(j){
   renderDots();
 }
 function nextQ(){V.cur++;V.phase=V.noVideo?"answer":"pre";showQ()}
-function finishV(){const n=Object.values(V.res).filter(r=>r.ok).length;
+function finishV(){const n=Object.values(V.res).filter(r=>r.ok).length;const sc4=$("sc4");if(sc4)sc4.textContent=n+"/"+VQ.length;
   try{HubHW.report("australia:video",n,VQ.length,VQ.map((d,i)=>({q:i+1,s:gapHTML(d).replace(/<[^>]+>/g,""),a:V.res[i]?V.res[i].pick:"",ok:!!(V.res[i]&&V.res[i].ok),c:d.o[d.k]})))}catch(e){}$("vcap").classList.add("hide");
   $("vbox").innerHTML=`<div class="vcard"><div class="qq">🎉 You finished! Score: ${n}/${VQ.length}</div>You can watch the rest of the video now.</div>`;V.phase="free"}
 
@@ -313,6 +380,155 @@ function tSave(){
 function tClose(){V.teacher=false;$("teach").classList.add("hide");try{V.player.seekTo(0,true);V.player.pauseVideo()}catch(e){}
   V.maxT=0;V.cur=0;V.phase="pre";V.res={};showQ()}
 try{const o=JSON.parse(localStorage.getItem("ausVideoOrder")||"null");if(Array.isArray(o)&&o.length===VQ.length&&timesSet()){const m=o.map(w=>VQ.find(d=>d.o[d.k]===w));if(m.every(Boolean))VQ=m}}catch(e){}
+/* =================== VOCABULARY ACTIVITIES =================== */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function showFb(id,s,m){const f=$(id);f.className="feedback "+(s===m?"ok":"bad");f.textContent=(s===m?"🌟 Excellent! ":s>=m/2?"👍 Good job! ":"💪 Keep trying! ")+`Score: ${s}/${m}`;const sc=$("sc"+id.slice(2));if(sc)sc.textContent=s+"/"+m}
+function sendHW(id,s,m,answers){try{HubHW.report("australia:"+id,s,m,answers)}catch(e){}}
+
+/* ---- Activity 1: drag & drop into sentences (meaning) ---- */
+const DD=[
+ ["Australia","<G> is a very big country. Its capital city is Canberra."],
+ ["Australian","Kylie was born in Sydney, so she is <G>."],
+ ["world","Mount Everest is the highest mountain in the <G>."],
+ ["island","Tasmania is an <G>. There is sea all around it."],
+ ["coast","We love swimming, so we live on the <G>, near the beach."],
+ ["city","Melbourne is a big <G> with lots of shops and tall buildings."],
+ ["bridge","Walk over the <G> to get to the other side of the river."],
+ ["desert","There is very little rain in the <G>, so it is hot and dry."],
+ ["kangaroo","A <G> can jump very far with its strong back legs."],
+ ["koala","The <G> sleeps in a tree for about 20 hours a day."],
+ ["emu","An <G> is a very big bird, but it can't fly."]
+];
+let ORDER1=[];
+function chipEl(w){const c=document.createElement("span");c.className="chip";c.textContent=w;c.dataset.w=w;return c}
+function build1(){
+  ORDER1=shuffle(DD.map((_,i)=>i));
+  $("bank1").innerHTML="";shuffle(DD.map(d=>d[0])).forEach(w=>$("bank1").appendChild(chipEl(w)));
+  $("list1").innerHTML=ORDER1.map((i,n)=>`<div class="sent"><span class="n">${n+1}.</span>${DD[i][1].replace("<G>",`<span class="drop" data-i="${i}"></span>`)}</div>`).join("");
+  $("fb1").textContent="";const sc=$("sc1");if(sc)sc.textContent="";
+}
+let sel1=null,drag=null;
+function placeChip(chip,drop){
+  if(drop){const old=drop.querySelector(".chip");if(old)$("bank1").appendChild(old);drop.appendChild(chip);drop.classList.remove("right","wrong")}
+  else $("bank1").appendChild(chip);
+  if(sel1){sel1.classList.remove("sel");sel1=null}
+}
+document.addEventListener("pointerdown",e=>{
+  const chip=e.target.closest("#a1 .chip");if(!chip)return;
+  e.preventDefault();
+  drag={chip,x:e.clientX,y:e.clientY,moved:false,ghost:null};
+});
+document.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+  if(!drag.moved){drag.moved=true;drag.ghost=drag.chip.cloneNode(true);drag.ghost.classList.add("ghost");document.body.appendChild(drag.ghost);drag.chip.style.opacity=.35}
+  drag.ghost.style.left=(e.clientX-30)+"px";drag.ghost.style.top=(e.clientY-20)+"px";
+  document.querySelectorAll("#a1 .drop.over").forEach(d=>d.classList.remove("over"));
+  const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest("#a1 .drop");if(d)d.classList.add("over");
+});
+document.addEventListener("pointerup",e=>{
+  if(!drag)return;const {chip,moved,ghost}=drag;drag=null;
+  document.querySelectorAll("#a1 .drop.over").forEach(d=>d.classList.remove("over"));
+  if(moved){ghost.remove();chip.style.opacity="";
+    const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest("#a1 .drop"),b=el&&el.closest("#bank1");
+    if(d)placeChip(chip,d);else if(b)placeChip(chip,null);return}
+  // tap
+  if(chip.parentElement.classList.contains("drop")){placeChip(chip,null);return}
+  if(sel1===chip){chip.classList.remove("sel");sel1=null;return}
+  if(sel1)sel1.classList.remove("sel");sel1=chip;chip.classList.add("sel");
+});
+document.addEventListener("click",e=>{
+  const d=e.target.closest("#a1 .drop");if(!d||!sel1||e.target.closest(".chip"))return;placeChip(sel1,d);
+});
+function check1(){
+  let s=0;const ans=[];
+  document.querySelectorAll("#list1 .drop").forEach(d=>{const i=+d.dataset.i,c=d.querySelector(".chip"),ok=!!c&&c.dataset.w===DD[i][0];
+    d.classList.toggle("right",ok);d.classList.toggle("wrong",!ok);if(ok)s++;
+    ans.push({q:ans.length+1,s:DD[i][1].replace("<G>","____"),a:c?c.dataset.w:"",ok,c:DD[i][0]})});
+  showFb("fb1",s,DD.length);sendHW("a1",s,DD.length,ans);
+}
+
+/* ---- Activity 2: listen and choose ---- */
+const LIS=[
+ ["Australia",["Australia","Australian","Austria"]],
+ ["Australian",["Australian","Australia","Austrian"]],
+ ["world",["world","word","work"]],
+ ["island",["island","Iceland","highland"]],
+ ["coast",["coast","cost","cast"]],
+ ["city",["city","kitty","sixty"]],
+ ["bridge",["bridge","fridge","bread"]],
+ ["desert",["desert","dessert","dancer"]],
+ ["kangaroo",["kangaroo","cockatoo","canoe"]],
+ ["koala",["koala","cola","cobra"]],
+ ["emu",["emu","menu","email"]]
+];
+let R2={};
+function sayW(w,slow){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="en-GB";u.rate=slow?.6:.9;speechSynthesis.speak(u)}
+function build2(){
+  R2={};const ord=shuffle(LIS.map((_,i)=>i));
+  $("list2").innerHTML=ord.map((i,n)=>`<div class="q" data-i="${i}"><div class="top"><span class="num">${n+1}.</span>
+    <button class="play" onclick="sayW('${LIS[i][0]}')">🔊 Listen</button><button class="btn-ghost" style="padding:.4em .8em" onclick="sayW('${LIS[i][0]}',1)">🐢</button></div>
+    <div class="lopts">${shuffle(LIS[i][1]).map(w=>`<button data-w="${w}" onclick="pick2(${i},this)">${w}</button>`).join("")}</div></div>`).join("");
+  $("fb2").textContent="";const sc=$("sc2");if(sc)sc.textContent="";
+}
+function pick2(i,b){
+  if(R2[i])return;const ok=b.dataset.w===LIS[i][0];R2[i]={ok,pick:b.dataset.w};
+  const box=b.closest(".lopts");box.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.w===LIS[i][0])x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+  if(Object.keys(R2).length===LIS.length){const s=Object.values(R2).filter(r=>r.ok).length;showFb("fb2",s,LIS.length);
+    sendHW("a2",s,LIS.length,LIS.map((d,k)=>({q:k+1,s:"🔊 "+d[0],a:R2[k]?R2[k].pick:"",ok:!!(R2[k]&&R2[k].ok),c:d[0]})))}
+  else{const f=$("fb2");f.className="feedback";f.textContent=`${Object.keys(R2).length}/${LIS.length} done`}
+}
+
+/* ---- Activity 3: spell the word (meaning → word, first letter given) ---- */
+const SPM={
+ Australia:"A very big country with sea all around it.",
+ Australian:"From Australia, or a person from Australia.",
+ world:"All the countries and people on Earth.",
+ island:"A piece of land with water all around it.",
+ coast:"The land next to the sea.",
+ city:"A very big town with lots of tall buildings and people.",
+ bridge:"It goes over water or a road, so people and cars can cross.",
+ desert:"A very hot, dry place with little water and few plants.",
+ kangaroo:"An Australian animal. It jumps on strong back legs and carries its baby in a pocket.",
+ koala:"A small grey Australian animal. It lives in trees and eats leaves.",
+ emu:"A very big Australian bird. It can't fly, but it can run fast."
+};
+let ORDER3=[];
+function build3(){
+  ORDER3=shuffle(WORDS.map((_,i)=>i));
+  $("list3").innerHTML=ORDER3.map((i,n)=>{const w=WORDS[i];return `<div class="sp" data-i="${i}">
+    <div class="mean"><span class="n">${n+1}.</span>${escH(SPM[w])}<span class="vn">(${w.length} letters)</span></div>
+    <label class="wbox"><b>${w[0]}</b><input autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${w.length+3}" placeholder="${"_ ".repeat(w.length-1).trim()}"></label>
+    <div class="fix"></div></div>`}).join("");
+  $("list3").querySelectorAll("input").forEach((inp,k,all)=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();(all[k+1]||inp).focus()}}));
+  $("fb3").textContent="";const sc=$("sc3");if(sc)sc.textContent="";
+}
+function check3(){
+  let s=0;const ans=[];
+  document.querySelectorAll("#list3 .sp").forEach(r=>{const w=WORDS[+r.dataset.i],inp=r.querySelector("input"),typed=w[0]+inp.value.trim();
+    const ok=typed.toLowerCase()===w.toLowerCase();if(ok)s++;
+    r.querySelector(".wbox").classList.toggle("right",ok);r.querySelector(".wbox").classList.toggle("wrong",!ok);
+    r.querySelector(".fix").innerHTML=ok?`<span class="ok">✔ ${w}</span> <button class="btn-ghost" style="padding:.15em .6em" onclick="sayW('${w}')">🔊</button>`
+      :inp.value.trim()?`<span class="bad">✘ Not quite – try again!</span>`:"";
+    ans.push({q:ans.length+1,s:SPM[w],a:inp.value.trim()?typed:"",ok,c:w})});
+  showFb("fb3",s,WORDS.length);sendHW("a3",s,WORDS.length,ans);
+}
+build1();build2();build3();
+
+/* ---- slides first (only the first time this lesson is opened) ---- */
+const gateBox=document.createElement("div");gateBox.setAttribute("style","margin:0 0 12px;padding:10px 14px;border-radius:12px;font-weight:700;background:#fff3cd;color:#5c4400");
+$("slides").prepend(gateBox);
+const GATE=HubHW.slidesGate({key:"australia",total:WORDS.length,state:()=>[sIdx,sStep,STEPS],onChange:(n,t,done)=>drawGate(n,t,done)});
+function drawGate(n,t,done){
+  const ok=done||GATE.done();
+  ["a1","a2","a3","video"].forEach(id=>{const sec=$(id);sec.classList.toggle("locked",!ok);let m=sec.querySelector(".lockmsg");
+    if(!ok&&!m){m=document.createElement("div");m.className="lockmsg";sec.prepend(m)}if(m)m.innerHTML=ok?"":`🔒 Watch all the slides first (${n}/${t}).<br><a href="#slides">📖 Go to the slides</a>`;if(ok&&m)m.remove()});
+  if(ok){gateBox.style.background="#d9f2e1";gateBox.style.color="#1f5c3a";gateBox.textContent="✅ Slides done – the activities are open!";return}
+  gateBox.textContent=`🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done). Then the activities open.`;
+}
+drawGate(GATE.seen(),GATE.total,GATE.done());
+
 loadVideo();
 HubHW.lessonBar();
 </script>

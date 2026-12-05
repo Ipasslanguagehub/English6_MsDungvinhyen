@@ -314,6 +314,19 @@ slideR();
   HubHW.lessonBar();
   const hs = HubHW.student();
   if(hs){ const n=document.getElementById("wn"), c=document.getElementById("wc"); if(n&&!n.value)n.value=who.n||hs.name; if(c&&!c.value)c.value=who.c||"English 6"; }
+  // slides first (only the first time this lesson is opened)
+  const gateBox = document.createElement("div"); gateBox.setAttribute("style", "margin:0 0 12px;padding:10px 14px;border-radius:12px;font-weight:700;background:#fff3cd;color:#5c4400");
+  document.getElementById("sl").prepend(gateBox);
+  const G = HubHW.slidesGate({key: "jungle", total: JS.length, state: () => [si, ss, SST], onChange: (n, t, done) => drawGate(n, t, done)});
+  function drawGate(n, t, done){
+    if(done || G.done()){ gateBox.style.background = "#d9f2e1"; gateBox.style.color = "#1f5c3a"; gateBox.textContent = "✅ Slides done – the activities are open!"; return; }
+    gateBox.textContent = `🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done). Then the activities open.`;
+  }
+  drawGate(G.seen(), G.total, G.done());
+  document.querySelector('nav[role="tablist"]').addEventListener("click", e => {
+    const b = e.target.closest("button[data-t]"); if(!b || b.dataset.t === "sl" || G.done()) return;
+    e.stopImmediatePropagation(); e.preventDefault(); gateBox.animate([{transform:"scale(1.04)"},{transform:"none"}],{duration:300});
+  }, true);
   const orig = send;
   send = function(k, status){
     orig.apply(this, arguments);
