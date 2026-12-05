@@ -625,7 +625,7 @@ document.addEventListener("keydown",e=>{
   const G = HubHW.slidesGate({key: KEY, total: SLIDES.length, state: () => [sIdx, sStep, STEPS], onChange: (n, t, done) => drawGate(n, t, done)});
   function drawGate(n, t, done){
     if(done || G.done()){ gateBox.style.background = "#d9f2e1"; gateBox.style.color = "#1f5c3a"; gateBox.textContent = "✅ Slides done – the missions are open!"; return; }
-    gateBox.textContent = `🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done). Then the missions open.`;
+    gateBox.textContent = `🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done${n ? ' – still to see: slide ' + G.missing().join(', ') : ''}). Then the missions open.`;
   }
   drawGate(G.seen(), G.total, G.done());
   const oGo = go, oClose = closeSlides;

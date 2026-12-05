@@ -176,7 +176,8 @@
     let seen = new Set((() => { try{ return JSON.parse(get(SK) || '[]'); }catch(e){ return []; } })());
     const g = {
       done(){ return get(DK) === '1' || !!best(item); },
-      seen: () => seen.size, total: cfg.total
+      seen: () => seen.size, total: cfg.total,
+      missing: () => Array.from({length: cfg.total}, (_, k) => k + 1).filter(k => !seen.has(k))
     };
     function finish(){
       if(get(DK) === '1') return;
@@ -184,7 +185,7 @@
       report(item, cfg.total, cfg.total, Array.from({length: cfg.total}, (_, i) => ({q: i + 1, s: 'Slide ' + (i + 1), a: '✔ seen', ok: true, c: ''})));
       cfg.onChange && cfg.onChange(seen.size, cfg.total, true);
     }
-    setInterval(() => {
+    function check(){
       if(get(DK) === '1') return;
       let st; try{ st = cfg.state(); }catch(e){ return; }
       const [i, step, steps] = st;
@@ -193,7 +194,10 @@
         cfg.onChange && cfg.onChange(seen.size, cfg.total, false);
         if(seen.size >= cfg.total) finish();
       }
-    }, 300);
+    }
+    // check just BEFORE every click / key press (so a fast "Next" on the last part still counts) and just after it
+    ['pointerdown', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { check(); setTimeout(check, 0); }, true));
+    setInterval(check, 150);
     // homework results from the sheet may say it was done on another device
     (loaded || load()).then(() => { if(g.done()) cfg.onChange && cfg.onChange(cfg.total, cfg.total, true); });
     return g;

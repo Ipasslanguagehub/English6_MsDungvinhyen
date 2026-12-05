@@ -523,9 +523,9 @@ const GATE=HubHW.slidesGate({key:"australia",total:WORDS.length,state:()=>[sIdx,
 function drawGate(n,t,done){
   const ok=done||GATE.done();
   ["a1","a2","a3","video"].forEach(id=>{const sec=$(id);sec.classList.toggle("locked",!ok);let m=sec.querySelector(".lockmsg");
-    if(!ok&&!m){m=document.createElement("div");m.className="lockmsg";sec.prepend(m)}if(m)m.innerHTML=ok?"":`🔒 Watch all the slides first (${n}/${t}).<br><a href="#slides">📖 Go to the slides</a>`;if(ok&&m)m.remove()});
+    if(!ok&&!m){m=document.createElement("div");m.className="lockmsg";sec.prepend(m)}if(m)m.innerHTML=ok?"":`🔒 Watch all the slides first (${n}/${t}).${n?'<br>Still to see: slide '+GATE.missing().join(', ')+'.':''}<br><a href="#slides">📖 Go to the slides</a>`;if(ok&&m)m.remove()});
   if(ok){gateBox.style.background="#d9f2e1";gateBox.style.color="#1f5c3a";gateBox.textContent="✅ Slides done – the activities are open!";return}
-  gateBox.textContent=`🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done). Then the activities open.`;
+  gateBox.textContent=`🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done${n?' – still to see: slide '+GATE.missing().join(', '):''}). Then the activities open.`;
 }
 drawGate(GATE.seen(),GATE.total,GATE.done());
 

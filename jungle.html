@@ -320,7 +320,7 @@ slideR();
   const G = HubHW.slidesGate({key: "jungle", total: JS.length, state: () => [si, ss, SST], onChange: (n, t, done) => drawGate(n, t, done)});
   function drawGate(n, t, done){
     if(done || G.done()){ gateBox.style.background = "#d9f2e1"; gateBox.style.color = "#1f5c3a"; gateBox.textContent = "✅ Slides done – the activities are open!"; return; }
-    gateBox.textContent = `🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done). Then the activities open.`;
+    gateBox.textContent = `🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done${n ? ' – still to see: slide ' + G.missing().join(', ') : ''}). Then the activities open.`;
   }
   drawGate(G.seen(), G.total, G.done());
   document.querySelector('nav[role="tablist"]').addEventListener("click", e => {
