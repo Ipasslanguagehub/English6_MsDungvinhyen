@@ -32,6 +32,30 @@ a.lesson:hover,a.lesson:focus-visible{transform:translateY(-4px);box-shadow:0 12
 .soon{opacity:.6}.soon .go{background:var(--muted)}
 .empty{color:var(--muted);text-align:center;margin-top:30px}
 footer{margin-top:40px;color:var(--muted);font-size:.85em;text-align:center}
+/* My homework */
+.myhw{margin-top:22px}
+.hw-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hw-h{margin:0 0 10px;font-size:1.35em}
+.hw-me{color:var(--muted);font-size:.9em}.hw-me button{font:inherit;font-size:.9em;border:0;background:none;color:var(--brand);text-decoration:underline;cursor:pointer}
+.hw-login{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hw-login span{width:100%;color:var(--muted)}
+.hw-login input{font:inherit;padding:.45em .8em;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:1;min-width:150px}
+.hw-login button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.5em 1.1em;background:var(--brand);color:#fff;cursor:pointer}
+.hw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.hw{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--brand);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.hw.hw-done{border-left-color:#2e8b57}.hw.hw-late:not(.hw-done){border-left-color:#e05a5a}
+.hw-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.hw-top b{font-size:1.1em}
+.hw-due{font-size:.85em;color:var(--muted)}.hw-left{font-weight:700;color:#e05a5a}
+.hw-note{margin:6px 0 0;font-size:.95em}
+.hw-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hw-item{border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:.88em;color:var(--ink);text-decoration:none;font-weight:600}
+.hw-item:hover{border-color:var(--brand)}.hw-item.ok{border-color:#2e8b57}
+.hw-score{color:#2e8b57}
+.hw-prog{margin:8px 0 0;font-size:.85em;font-weight:700;color:var(--muted)}
+.hw-empty{border-left-color:var(--line);color:var(--muted);max-width:560px}
+.hw-err{display:block;font-size:.75em;margin-top:4px;opacity:.8}
+footer a{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -49,12 +73,15 @@ footer{margin-top:40px;color:var(--muted);font-size:.85em;text-align:center}
     <input class="search" id="q" type="search" placeholder="🔎 Find a lesson or a word…" aria-label="Find a lesson">
   </div>
 
+  <section id="myHW" class="myhw"></section>
+
   <main class="grid" id="list"></main>
   <p class="empty" id="none" hidden>No lesson found. Try another word.</p>
 
-  <footer>Ipass Language Hub</footer>
+  <footer>Ipass Language Hub · <a href="teacher.html">👩‍🏫 Teacher</a></footer>
 </div>
 
+<script src="hub-homework.js"></script>
 <script>
 /* =========================================================
    TEACHER: HOW TO ADD A NEW LESSON

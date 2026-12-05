@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teacher – Homework &amp; reports · Ipass Language Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc93c,#1b1a30);--card:light-dark(#fffdf6,#2a2848);--ink:light-dark(#1d1b2e,#f6f3ff);--soft:light-dark(#5a5670,#bdb8d8);
+ --blue:light-dark(#2b59c3,#8fb0ff);--coral:#ff5a5f;--green:light-dark(#1f8a4c,#6fdc9a);--line:light-dark(#eadfc4,#3d3a63);--tint:light-dark(#e6edff,#26305a);--warm:light-dark(#fff1e6,#3a2a20)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3,.btn{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:clamp(20px,4vw,44px) max(3vw,14px) 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font:700 clamp(28px,4vw,40px)/1.1 Fredoka,sans-serif;margin:0}
+.card{background:var(--card);border-radius:22px;padding:clamp(16px,2.5vw,26px);box-shadow:0 6px 0 rgba(0,0,0,.08);margin-top:18px}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-size:16px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.coral{background:var(--coral)}.btn.green{background:var(--green)}
+.btn.sm{padding:4px 10px;font-size:14px;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{color:var(--soft);font-size:14.5px}
+.err{color:var(--coral);font-weight:700}
+input,select,textarea{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:light-dark(#fff,#1f1d38);color:var(--ink)}
+label.f{display:grid;gap:4px;font-weight:700;font-size:14.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tabs{display:flex;gap:8px;margin-top:18px}
+.tab{border:0;border-radius:14px;padding:9px 16px;background:light-dark(#ffe08a,#24223f);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card)}
+/* picker */
+.pick{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.pick h3{margin:0 0 6px;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.pick .opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:14.5px;user-select:none}
+.opt:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.opt input{margin:0}
+.topicname{width:100%;font-weight:700;font-size:14px;color:var(--soft);margin:6px 0 2px}
+/* list */
+.alist{display:grid;gap:12px}
+.acard{border:2px solid var(--line);border-left:8px solid var(--blue);border-radius:16px;padding:12px 14px}
+.acard.past{border-left-color:var(--soft)}.acard.future{border-left-color:#e3a008}
+.acard h3{margin:0;font-size:19px}
+.badge{display:inline-block;border-radius:999px;padding:1px 9px;font:700 12px Nunito,sans-serif;background:var(--tint);color:var(--blue);margin-left:6px;vertical-align:middle}
+.acard .meta{font-size:14px;color:var(--soft);margin:2px 0 8px}
+/* report */
+.sumrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.sum{background:var(--tint);border-radius:12px;padding:8px 14px;font-size:14.5px}
+.sum b{font:700 22px Fredoka,sans-serif;margin-right:4px}
+.tbl-wrap{overflow:auto;max-height:70vh;border:2px solid var(--line);border-radius:14px}
+table.rep{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
+.rep th,.rep td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.rep thead th{position:sticky;top:0;background:light-dark(#ffe08a,#3a3520);z-index:2;font:600 13px Fredoka,sans-serif;white-space:normal;min-width:90px;max-width:160px;vertical-align:bottom}
+.rep td:first-child,.rep th:first-child{position:sticky;left:0;background:var(--card);text-align:left;z-index:1;font-weight:700}
+.rep thead th:first-child{z-index:3;background:light-dark(#ffe08a,#3a3520)}
+.c-full{background:light-dark(#d9f2e1,#1d3a2a)}.c-part{background:light-dark(#fff4d6,#3a3520)}.c-low{background:light-dark(#ffe1e1,#3a1d22)}.c-none{color:var(--soft)}
+.small{display:block;font-size:11.5px;color:var(--soft);font-weight:400}
+.late{color:var(--coral);font-weight:700}
+dialog{border:0;border-radius:22px;padding:24px;background:var(--card);color:var(--ink);max-width:420px;width:92vw}
+dialog::backdrop{background:rgba(20,18,40,.55)}
+.savebar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px -10px -10px;padding:12px 10px;background:var(--card);border-top:2px solid var(--line);box-shadow:0 -6px 12px -8px rgba(0,0,0,.25);border-radius:0 0 18px 18px}
+#saveMsg{font-weight:700}
+#saveMsg.bad{color:var(--coral)}#saveMsg.good{color:var(--green)}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 20px;border-radius:14px;font:600 17px Fredoka,sans-serif;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+/* answers: per student (dialog) and per question (class) */
+.cellbtn{all:unset;cursor:pointer;display:block;border-radius:8px;padding:2px 4px}
+.cellbtn:hover,.cellbtn:focus-visible{outline:2px solid var(--blue)}
+.cellbtn .see{display:block;font-size:12px;color:var(--blue);font-weight:700}
+dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
+.ans{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
+.ans th,.ans td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ans th{font-size:13px;color:var(--soft)}
+.ans tr.no td{background:light-dark(#ffecec,#3a1d22)}
+.ans .mk{font-weight:700;white-space:nowrap}.ans tr.ok .mk{color:var(--green)}.ans tr.no .mk{color:var(--coral)}
+.ans .q{font-weight:700;white-space:nowrap}.ans .s{display:block;color:var(--soft);font-size:13.5px}
+.try{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.try h4{margin:0 0 4px;font:600 16px Fredoka,sans-serif}
+.qa h3{margin:22px 0 6px}
+.qbar{display:inline-block;height:10px;border-radius:6px;background:var(--green);vertical-align:middle;margin-right:6px}
+.qbar.bad{background:var(--coral)}
+.wrong{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>👩‍🏫 Teacher – Homework &amp; reports</h1><p class="note" style="margin:4px 0 0">Ipass Language Hub (English 6 lessons) · <a href="index.html" style="color:var(--ink)">back to the lessons</a></p></div>
+    <button class="btn ghost sm" id="logout" type="button" hidden>Log out</button>
+  </div>
+
+  <!-- login -->
+  <div class="card" id="loginBox">
+    <h2 style="margin-top:0">🔒 Teacher log-in</h2>
+    <p class="note">Use the same teacher password as on your IELTS 082026 teacher page.</p>
+    <form class="row" id="loginForm"><input type="password" id="tpass" placeholder="Teacher password" autocomplete="current-password" required><button class="btn" type="submit">Log in</button></form>
+    <div class="err" id="loginErr"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab" type="button" data-v="list" aria-selected="true">📋 Homework</button>
+      <button class="tab" type="button" data-v="edit" aria-selected="false">➕ New homework</button>
+    </div>
+
+    <!-- list -->
+    <div class="card" id="vList">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">📋 Homework</h2><button class="btn ghost sm" type="button" id="reload">↻ Refresh</button></div>
+      <p class="note" id="listMsg"></p>
+      <div class="alist" id="alist"></div>
+    </div>
+
+    <!-- create / edit -->
+    <div class="card" id="vEdit" hidden>
+      <h2 style="margin-top:0" id="editTitle">➕ New homework</h2>
+      <form id="aform">
+        <div class="grid2">
+          <label class="f">Title<input id="fTitle" required placeholder="e.g. Week 14 – Australia"></label>
+          <label class="f">Class (exactly as students type it, e.g. 6A)<input id="fCls" required placeholder="6A"></label>
+          <label class="f">Start (students see it from)<input id="fStart" type="datetime-local" required></label>
+          <label class="f">Deadline<input id="fDue" type="datetime-local" required></label>
+        </div>
+        <label class="f" style="margin-top:12px">Note for students (optional)<textarea id="fNote" rows="2" placeholder="e.g. Learn the new words, then do the video activity before Friday."></textarea></label>
+        <h3 style="margin:16px 0 0">Activities <span class="badge" id="pickCount">0 selected</span></h3>
+        <div id="picker"></div>
+        <div class="savebar"><button class="btn green" type="submit" id="saveBtn">💾 Save homework</button><button class="btn ghost" type="button" id="cancelEdit">Cancel</button><span id="saveMsg"></span><span class="note" id="saveHint"></span></div>
+        <div id="saveHelp"></div>
+      </form>
+    </div>
+
+    <!-- report -->
+    <div class="card" id="vReport" hidden>
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="repTitle">📊 Report</h2>
+        <div class="row"><button class="btn ghost sm" type="button" id="repReload">↻ Refresh</button><button class="btn ghost sm" type="button" id="csv">⬇ Download CSV</button><button class="btn ghost sm" type="button" id="repBack">← Homework list</button></div></div>
+      <p class="note" id="repMeta"></p>
+      <div class="sumrow" id="repSum"></div>
+      <div class="tbl-wrap"><table class="rep" id="repTable"></table></div>
+      <p class="note" id="repOld" hidden>ℹ To see each student's answers, put the new <b>sheet-script.gs (version 7)</b> into your Google Sheet and deploy a <b>New version</b>. Results done before that show the score only.</p>
+      <p class="note">👆 <b>Click a score</b> to see the student's answers (✓ right / ✗ wrong) for every try. Each cell = the student's best score · number of tries · <span class="late">⏰</span> = first done after the deadline. Students appear when they have done an activity with this class.</p>
+      <div class="qa" id="repQs"></div>
+    </div>
+    <dialog class="det" id="detDlg"><div class="row" style="justify-content:space-between"><h2 style="margin:0" id="detTitle"></h2><button class="btn ghost sm" type="button" id="detClose">✕ Close</button></div><div id="detBody"></div></dialog>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script>
+// explains "wrong secret" in plain words (what the sheet that answered says about itself)
+function secretHelp(e){
+  if(!e || e.message !== 'wrong secret') return '';
+  const v = e.version ? `<li>The sheet that answered is <b>${String(e.sheet||'?').replace(/[<>&]/g,'')}</b> (script version ${e.version}). If this is <b>not</b> the Class 082026 sheet, SHEET_URL in Cloudflare points to the wrong sheet.</li><li>Reason: ${String(e.why||'').replace(/[<>&]/g,'')}.</li>`
+    : `<li>The sheet that answered runs an <b>older script</b> (before version 7): the new code was saved but <b>Deploy → Manage deployments → Edit → New version</b> was not done, <b>or</b> SHEET_URL in Cloudflare points to another sheet.</li>`;
+  return `<div class="note" style="margin-top:8px;text-align:left"><b>What "wrong secret" means:</b> the Cloudflare Worker <b>ielts082026</b> and the Google Sheet script do not have the same password (this is <b>not</b> the teacher password).<ul style="margin:6px 0 0 18px">${v}<li>Fix: copy the text between the quotes on line 4 (<code>SECRET</code>) of Apps Script → Cloudflare → ielts082026 → Settings → Variables and Secrets → SHEET_SECRET → ✏️ → paste → <b>Deploy</b>.</li></ul></div>`;
+}
+window.ROLL_SPEAK_CONFIG = {aiUrl: "https://ielts082026.dothithanhdung.workers.dev"};</script>
+<script src="hub-homework.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tpass = sessionStorage.getItem('t_pass') || '', list = [], editing = null, report = null;
+const OLD = 'The Google Sheet that the Worker uses still has an OLD script (it does not know about assignments). Put the new sheet-script.gs (version 7) into THAT sheet and deploy a New version – or update SHEET_URL in Cloudflare to the link of the sheet that has version 7.';
+const api = body => Assign.call({...body, tpass}).catch(e => { if(e.message === 'OLD_SCRIPT') throw new Error(OLD); throw e; });
+const fmt = d => d ? new Date(d).toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '–';
+const local = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0,16); };
+
+// ---------- login ----------
+async function tryLogin(p){
+  tpass = p; $('loginErr').textContent = 'Checking…';
+  try{ const j = await api({type:'asg_all'}); list = j.assignments || []; sessionStorage.setItem('t_pass', p);
+    $('loginBox').hidden = true; $('app').hidden = false; $('logout').hidden = false; $('loginErr').textContent = ''; drawList(); }
+  catch(e){ $('loginErr').innerHTML = esc(/password|OLD script/i.test(e.message) ? '❌ ' + e.message : '❌ Could not connect: ' + e.message) + secretHelp(e); sessionStorage.removeItem('t_pass'); }
+}
+$('loginForm').onsubmit = e => { e.preventDefault(); tryLogin($('tpass').value); };
+$('logout').onclick = () => { sessionStorage.removeItem('t_pass'); location.reload(); };
+if(tpass) tryLogin(tpass);
+
+// ---------- views ----------
+function view(v){
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+  $('vList').hidden = v !== 'list'; $('vEdit').hidden = v !== 'edit'; $('vReport').hidden = v !== 'report';
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { if(!leaveEdit()) return; dirty = false; if(t.dataset.v === 'edit') openEdit(null); else view('list'); });
+
+// ---------- list ----------
+async function reloadList(){ $('listMsg').textContent = 'Loading…'; try{ list = (await api({type:'asg_all'})).assignments || []; $('listMsg').textContent = ''; drawList(); }catch(e){ $('listMsg').textContent = '❌ ' + e.message; } }
+$('reload').onclick = reloadList;
+function status(a){ const now = Date.now(); return new Date(a.start) > now ? 'future' : a.due && new Date(a.due) < now ? 'past' : 'now'; }
+const HUB = id => /^(jungle|space|museum|routine|australia):/.test(id);
+function drawList(){
+  const order = {now:0, future:1, past:2};
+  const L = list.filter(a => a.items.some(HUB)).sort((a,b) => order[status(a)] - order[status(b)] || new Date(a.due) - new Date(b.due));
+  $('alist').innerHTML = L.length ? L.map(a => { const st = status(a);
+    return `<div class="acard ${st}"><h3>${esc(a.title)} <span class="badge">${st==='now'?'Open':st==='future'?'Not started yet':'Finished'}</span></h3>
+      <p class="meta">Class ${esc(a.cls)} · ${fmt(a.start)} → <b>${fmt(a.due)}</b> · ${a.items.length} activit${a.items.length>1?'ies':'y'}</p>
+      ${a.note ? `<p style="margin:0 0 8px">${esc(a.note)}</p>` : ''}
+      <div class="row"><button class="btn sm" type="button" data-rep="${esc(a.id)}">📊 Report</button><button class="btn ghost sm" type="button" data-edit="${esc(a.id)}">✏️ Edit</button><button class="btn ghost sm" type="button" data-copy="${esc(a.id)}">⧉ Copy</button><button class="btn ghost sm" type="button" data-del="${esc(a.id)}">🗑 Delete</button></div></div>`; }).join('')
+    : '<p class="note">No homework yet. Press ➕ New homework.</p>';
+}
+$('alist').onclick = async e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.rep) openReport(b.dataset.rep);
+  if(b.dataset.edit) openEdit(list.find(a => a.id === b.dataset.edit));
+  if(b.dataset.copy){ const a = list.find(x => x.id === b.dataset.copy); openEdit({...a, id: null, title: a.title + ' (copy)'}); }
+  if(b.dataset.del){ const a = list.find(x => x.id === b.dataset.del);
+    if(confirm(`Delete "${a.title}"? Students will no longer see it. (Their results stay in the Results tab of the sheet.)`)){ try{ await api({type:'asg_delete', id:a.id}); reloadList(); }catch(err){ alert(err.message); } } }
+};
+
+// ---------- create / edit ----------
+const CAT = Assign.catalogue();
+function drawPicker(sel){
+  const groups = [...new Set(CAT.map(c => c.group))];
+  $('picker').innerHTML = groups.map(g => {
+    const items = CAT.filter(c => c.group === g);
+    let body;
+    if(g === 'Grammar'){
+      const topics = []; items.forEach(c => { const t = c.label.split(' – Exercise')[0]; if(!topics.includes(t)) topics.push(t); });
+      body = topics.map(t => `<p class="topicname">${esc(t)}</p><div class="opts">${items.filter(c => c.label.startsWith(t + ' – ')).map(c => opt(c, 'Exercise ' + c.label.split(' – Exercise ')[1])).join('')}</div>`).join('');
+    } else if(g === 'Pronunciation'){
+      body = `<div class="opts">${items.map(c => opt(c, '/' + c.id.slice(5) + '/ ' + c.label.split('“')[1].replace('”',''))).join('')}</div>`;
+    } else body = `<div class="opts">${items.map(c => opt(c, c.label)).join('')}</div>`;
+    return `<div class="pick"><h3><span>${esc(g)}</span><button class="btn ghost sm" type="button" data-none="${esc(g)}">Clear</button></h3>${body}</div>`;
+  }).join('');
+  function opt(c, text){ return `<label class="opt"><input type="checkbox" value="${esc(c.id)}" ${sel.has(c.id)?'checked':''}>${esc(text)}</label>`; }
+  count();
+}
+let dirty = false;
+function count(){ const n = $('picker').querySelectorAll('input:checked').length; $('pickCount').textContent = n + ' selected'; $('saveHint').textContent = n ? n + ' activit' + (n>1?'ies':'y') + ' selected' : 'Tick at least one activity above'; }
+$('picker').addEventListener('change', () => { dirty = true; count(); });
+$('aform').addEventListener('input', () => { dirty = true; });
+function msg(t, kind){ if(kind !== 'bad') $('saveHelp').innerHTML = ''; $('saveMsg').textContent = t; $('saveMsg').className = kind || ''; }
+function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 3500); }
+function leaveEdit(){ return !dirty || $('vEdit').hidden || confirm("You haven't saved this homework. Leave without saving?"); }
+window.addEventListener('beforeunload', e => { if(dirty && !$('vEdit').hidden){ e.preventDefault(); e.returnValue = ''; } });
+$('picker').addEventListener('click', e => { const b = e.target.closest('[data-none]'); if(b){ b.closest('.pick').querySelectorAll('input').forEach(i => i.checked = false); count(); } });
+function openEdit(a){
+  editing = a && a.id ? a.id : null;
+  $('editTitle').textContent = editing ? '✏️ Edit homework' : '➕ New homework';
+  const now = new Date(), due = new Date(now.getTime() + 7*86400000); due.setHours(21, 0, 0, 0);
+  $('fTitle').value = a ? a.title : ''; $('fCls').value = a ? a.cls : '';
+  $('fStart').value = local(a && a.start ? a.start : now); $('fDue').value = local(a && a.due ? a.due : due);
+  $('fNote').value = a ? a.note : ''; msg(''); dirty = false;
+  drawPicker(new Set(a ? a.items : [])); view('edit');
+  document.querySelectorAll('.tab')[1].setAttribute('aria-selected', 'true'); document.querySelectorAll('.tab')[0].setAttribute('aria-selected', 'false');
+}
+$('cancelEdit').onclick = () => { if(leaveEdit()){ dirty = false; view('list'); } };
+$('aform').addEventListener('invalid', () => msg('❌ Fill in the title, class code, start and deadline.', 'bad'), true);
+$('aform').onsubmit = async e => {
+  e.preventDefault();
+  const items = [...$('picker').querySelectorAll('input:checked')].map(i => i.value);
+  if(!items.length){ msg('❌ Tick at least one activity first.', 'bad'); return; }
+  const start = new Date($('fStart').value), due = new Date($('fDue').value);
+  if(isNaN(start) || isNaN(due)){ msg('❌ Choose a start and a deadline.', 'bad'); return; }
+  if(due <= start){ msg('❌ The deadline must be after the start.', 'bad'); return; }
+  $('saveBtn').disabled = true; msg('Saving…');
+  try{
+    const r = await api({type:'asg_save', assignment:{id: editing, title: $('fTitle').value.trim(), cls: $('fCls').value.trim(), start: start.toISOString(), due: due.toISOString(), note: $('fNote').value.trim(), items}});
+    dirty = false; msg('✅ Saved', 'good');
+    await reloadList();
+    if(!list.some(a => a.id === r.id)){ msg('⚠ Saved, but it does not come back in the list – check the Assignments tab in the Google Sheet.', 'bad'); $('saveBtn').disabled = false; return; }
+    view('list');
+    toast(start <= new Date() ? '✅ Saved – students can see it now' : '✅ Saved – students will see it from ' + fmt(start));
+  }catch(err){ msg('❌ Not saved: ' + err.message, 'bad'); $('saveHelp').innerHTML = secretHelp(err); }
+  $('saveBtn').disabled = false;
+};
+
+// ---------- report ----------
+async function openReport(id){
+  view('report'); $('repTitle').textContent = '📊 Report'; $('repMeta').textContent = 'Loading…'; $('repSum').innerHTML = ''; $('repTable').innerHTML = '';
+  try{ report = await api({type:'asg_report', id}); drawReport(); }catch(e){ $('repMeta').textContent = '❌ ' + e.message; }
+  $('repReload').onclick = () => openReport(id);
+}
+$('repBack').onclick = () => view('list');
+function table(){
+  const a = report.assignment, due = a.due ? new Date(a.due) : null;
+  const names = {}; report.students.concat(report.results.map(r => r.name)).forEach(n => { const k = n.trim().toLowerCase().replace(/\s+/g,' '); if(!names[k]) names[k] = n.trim(); });
+  const rows = Object.entries(names).sort((x,y) => x[1].localeCompare(y[1])).map(([k, name]) => {
+    const cells = a.items.map(item => {
+      const rs = report.results.filter(r => r.item === item && r.name.trim().toLowerCase().replace(/\s+/g,' ') === k);
+      if(!rs.length) return null;
+      const best = rs.reduce((b,x) => x.score/x.total > b.score/b.total ? x : b);
+      const first = rs.reduce((b,x) => new Date(x.t) < new Date(b.t) ? x : b);
+      return {best, tries: rs.length, late: due && new Date(first.t) > due, first};
+    });
+    return {name, k, cells, done: cells.filter(Boolean).length};
+  });
+  return rows;
+}
+function drawReport(){
+  const a = report.assignment, rows = table(), n = a.items.length;
+  $('repTitle').textContent = '📊 ' + a.title;
+  $('repMeta').textContent = `Class ${a.cls} · ${fmt(a.start)} → deadline ${fmt(a.due)} · ${n} activit${n>1?'ies':'y'}`;
+  const all = rows.filter(r => r.done === n).length, some = rows.filter(r => r.done && r.done < n).length, none = rows.filter(r => !r.done).length;
+  const pcts = rows.flatMap(r => r.cells.filter(Boolean).map(c => c.best.score / c.best.total));
+  $('repSum').innerHTML = `<span class="sum"><b>${rows.length}</b>students</span><span class="sum"><b>${all}</b>finished everything</span><span class="sum"><b>${some}</b>started</span><span class="sum"><b>${none}</b>not started</span><span class="sum"><b>${pcts.length ? Math.round(pcts.reduce((x,y)=>x+y,0)/pcts.length*100) : 0}%</b>average score</span>`;
+  const cls = c => !c ? 'c-none' : c.best.score === c.best.total ? 'c-full' : c.best.score/c.best.total >= .5 ? 'c-part' : 'c-low';
+  $('repTable').innerHTML = `<thead><tr><th>Student</th>${a.items.map(i => `<th>${esc(Assign.info(i).label)}</th>`).join('')}<th>Done</th></tr></thead><tbody>${
+    rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map((c,ci) => `<td class="${cls(c)}">${c ? `<button type="button" class="cellbtn" data-who="${esc(r.k)}" data-item="${esc(a.items[ci])}"><b>${c.best.score}/${c.best.total}</b>${c.late ? ' <span class="late" title="first done after the deadline">⏰</span>' : ''}<span class="small">${c.tries} tr${c.tries>1?'ies':'y'} · ${new Date(c.first.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><span class="see">${c.best.answers || c.tries > 1 ? 'see answers ›' : ''}</span></button>` : '–'}</td>`).join('')}<td><b>${r.done}/${n}</b></td></tr>`).join('')
+    : `<tr><td colspan="${n+2}" style="text-align:center;padding:20px">No students yet.</td></tr>`}</tbody>`;
+  drawQs();
+  $('repOld').hidden = !report.results.length || report.results.some(r => r.answers);
+}
+const normName = n => n.trim().toLowerCase().replace(/\s+/g,' ');
+function ansTable(list){
+  return `<table class="ans"><thead><tr><th>#</th><th>Student's answer</th><th></th><th>Correct answer</th></tr></thead><tbody>${list.map(x =>
+    `<tr class="${x.ok ? 'ok' : 'no'}"><td class="q">${esc(x.q)}</td><td>${x.s ? `<span class="s">${esc(x.s)}</span>` : ''}${x.a ? esc(x.a) : '<i>(no answer)</i>'}</td><td class="mk">${x.ok ? '✓' : '✗'}</td><td>${x.ok ? '' : esc(x.c)}</td></tr>`).join('')}</tbody></table>`;
+}
+function openDetail(k, item){
+  const rs = report.results.filter(r => r.item === item && normName(r.name) === k).sort((x,y) => new Date(y.t) - new Date(x.t));
+  if(!rs.length) return;
+  $('detTitle').textContent = `${rs[0].name.trim()} · ${Assign.info(item).label}`;
+  $('detBody').innerHTML = `<p class="note">${rs.length} tr${rs.length>1?'ies':'y'} – newest first. Red rows = wrong answers.</p>` + rs.map((r,i) =>
+    `<div class="try"><h4>Try ${rs.length - i} · <b>${r.score}/${r.total}</b> · ${esc(fmt(r.t))}</h4>${r.answers ? ansTable(r.answers) : '<p class="note">Only the score was saved for this try (sheet script older than version 7, or this exercise has no single answers).</p>'}</div>`).join('');
+  $('detDlg').showModal();
+}
+$('repTable').addEventListener('click', e => { const b = e.target.closest('.cellbtn'); if(b) openDetail(b.dataset.who, b.dataset.item); });
+$('detClose').onclick = () => $('detDlg').close();
+$('detDlg').addEventListener('click', e => { if(e.target === $('detDlg')) $('detDlg').close(); });
+// question by question for the whole class (each student's LAST try)
+function drawQs(){
+  const a = report.assignment; let html = '';
+  a.items.forEach(item => {
+    const last = {};
+    report.results.filter(r => r.item === item && r.answers).forEach(r => { const k = normName(r.name); if(!last[k] || new Date(r.t) > new Date(last[k].t)) last[k] = r; });
+    const tries = Object.values(last); if(!tries.length) return;
+    const qs = []; tries.forEach(r => r.answers.forEach(x => { let q = qs.find(y => y.q === String(x.q)); if(!q){ q = {q: String(x.q), s: x.s, c: x.c, ok: 0, n: 0, wrong: []}; qs.push(q); } q.n++; if(x.ok) q.ok++; else q.wrong.push(r.name.trim() + (x.a ? ': ' + x.a : ' (no answer)')); }));
+    if(qs.every(q => q.ok === q.n && !q.c)) return;   // e.g. speaking: nothing to mark
+    html += `<h3>🔎 ${esc(Assign.info(item).label)} – question by question <span class="note">(${tries.length} student${tries.length>1?'s':''}, last try)</span></h3>
+      <table class="ans"><thead><tr><th>#</th><th>Right</th><th>Correct answer</th><th>Who got it wrong</th></tr></thead><tbody>${qs.map(q => { const p = Math.round(q.ok / q.n * 100);
+        return `<tr class="${p < 50 ? 'no' : 'ok'}"><td class="q">${esc(q.q)}</td><td style="white-space:nowrap"><span class="qbar${p < 50 ? ' bad' : ''}" style="width:${Math.max(4, p * .8)}px"></span>${q.ok}/${q.n}</td><td>${q.s ? `<span class="s">${esc(q.s)}</span>` : ''}${esc(q.c)}</td><td class="wrong">${q.wrong.map(esc).join('<br>') || '–'}</td></tr>`; }).join('')}</tbody></table>`;
+  });
+  $('repQs').innerHTML = html;
+}
+$('csv').onclick = () => {
+  if(!report) return;
+  const a = report.assignment, rows = table(), q = v => '"' + String(v).replace(/"/g,'""') + '"';
+  const lines = [['Student', ...a.items.map(i => Assign.info(i).label), 'Done'].map(q).join(',')]
+    .concat(rows.map(r => [r.name, ...r.cells.map(c => c ? `${c.best.score}/${c.best.total}${c.late?' (late)':''}` : ''), `${r.done}/${a.items.length}`].map(q).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\n')], {type:'text/csv'}), url = URL.createObjectURL(blob);
+  const link = document.createElement('a'); link.href = url; link.download = a.title.replace(/[^\w\- ]+/g,'') + ' – report.csv'; link.click(); URL.revokeObjectURL(url);
+};
+}
+</script>
+</body>
+</html>

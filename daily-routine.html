@@ -832,5 +832,24 @@ if(LOG_URL){const q=getQ();if(q.length){setQ([]);q.forEach(tx)}}
 build1();build2();build3();build4();restore();
 addEventListener("pagehide",saveState);
 </script>
+<!-- My homework: send scores + answers of assigned activities to the teacher page -->
+<script src="hub-homework.js"></script>
+<script>
+(function(){
+  const KEY = "routine";
+  const st = HubHW.student();
+  if(st){ const n=document.getElementById("sName"), c=document.getElementById("sClass"); if(n&&!n.value)n.value=st.name; if(c&&!c.value)c.value=st.cls; }
+  const orig = setScore;
+  setScore = function(n, s){
+    orig.apply(this, arguments);
+    try{
+      if(typeof QUIET!=="undefined" && QUIET) return;   // restoring old progress, not a new check
+      if(!S.name) return;
+      const it = items(+n) || [[],[]];
+      HubHW.report(KEY + ":" + n, s, S.max[n], HubHW.fromMarks(it[0], it[1]), {name: S.name, cls: S.cls});
+    }catch(e){}
+  };
+})();
+</script>
 </body>
 </html>

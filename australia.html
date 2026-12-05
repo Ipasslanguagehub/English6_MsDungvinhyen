@@ -80,6 +80,7 @@ mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
 .teach textarea{width:100%;font:inherit;border-radius:10px;padding:.4em}
 .tm{font-family:Consolas,monospace;font-weight:700;color:var(--gold)}
 </style>
+<script src="hub-homework.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -105,6 +106,7 @@ mark{background:#FFD24D;color:#0E4D64;border-radius:5px;padding:0 3px}
 <section class="panel" id="video">
   <h2>🎬 Activity 1 · Watch and choose</h2>
   <p class="hint">First <b>read the sentence</b> and the two choices. Then press <b>▶ Watch now</b>. The video stops when you can answer. Press 🔁 to watch the part again.</p>
+  <div class="q" id="whoBox"></div>
   <div class="q"><b>👀 Before you watch – read the 6 sentences:</b><ol id="vlist" style="margin:.4em 0 0;padding-left:1.4em;line-height:1.8"></ol></div>
   <div class="vdots" id="vdots"></div>
   <div id="vbox"></div>
@@ -269,7 +271,7 @@ function watch(){if(V.noVideo||!V.player)return;clearInterval(CD);V.phase="watch
 function rewatch(){const from=V.cur?PAUSES[V.cur-1]:0;V.phase="watch";showQ();V.player.seekTo(Math.max(0,from-1),true);V.player.playVideo()}
 function choose(j){
   const i=V.cur,d=VQ[i];if(V.res[i])return;
-  const ok=j===d.k;V.res[i]={ok};
+  const ok=j===d.k;V.res[i]={ok,pick:d.o[j]};
   d.o.forEach((_,x)=>{const b=$("vo"+x);b.disabled=true;if(x===d.k)b.classList.add("right");else if(x===j)b.classList.add("wrong")});
   $("vfb").innerHTML=ok?`<span class="ok">✔ Correct!</span> ${full(d,"<b>"+d.o[d.k]+"</b>")}`:`<span class="bad">✘ Not quite.</span> ${full(d,"<b>"+d.o[d.k]+"</b>")}`;
   say(full(d,d.o[d.k]));
@@ -277,7 +279,8 @@ function choose(j){
   renderDots();
 }
 function nextQ(){V.cur++;V.phase=V.noVideo?"answer":"pre";showQ()}
-function finishV(){const n=Object.values(V.res).filter(r=>r.ok).length;$("vcap").classList.add("hide");
+function finishV(){const n=Object.values(V.res).filter(r=>r.ok).length;
+  try{const w=HubHW.student();if(w)HubHW.report("australia:video",n,VQ.length,VQ.map((d,i)=>({q:i+1,s:gapHTML(d).replace(/<[^>]+>/g,""),a:V.res[i]?V.res[i].pick:"",ok:!!(V.res[i]&&V.res[i].ok),c:d.o[d.k]})),w)}catch(e){}$("vcap").classList.add("hide");
   $("vbox").innerHTML=`<div class="vcard"><div class="qq">🎉 You finished! Score: ${n}/${VQ.length}</div>You can watch the rest of the video now.</div>`;V.phase="free"}
 
 /* ---- teacher setup ---- */
@@ -308,6 +311,17 @@ function tSave(){
 function tClose(){V.teacher=false;$("teach").classList.add("hide");try{V.player.seekTo(0,true);V.player.pauseVideo()}catch(e){}
   V.maxT=0;V.cur=0;V.phase="pre";V.res={};showQ()}
 try{const o=JSON.parse(localStorage.getItem("ausVideoOrder")||"null");if(Array.isArray(o)&&o.length===VQ.length&&timesSet()){const m=o.map(w=>VQ.find(d=>d.o[d.k]===w));if(m.every(Boolean))VQ=m}}catch(e){}
+/* ---- who is the student (for My homework) ---- */
+function drawWho(){
+  const w=window.HubHW&&HubHW.student(),b=$("whoBox");
+  if(w){b.innerHTML=`👤 <b>${w.name}</b> · ${w.cls} <button class="tlink" onclick="localStorage.removeItem('hub_student');drawWho()">Not you?</button>`;return}
+  b.innerHTML=`<b>✍️ Write your name and class</b> (so your teacher can see your answers):<div class="row" style="margin-top:8px">
+    <input id="wName" placeholder="Your name" style="font:inherit;padding:.45em .7em;border-radius:10px;border:0">
+    <input id="wCls" placeholder="Class (e.g. 6A)" style="font:inherit;padding:.45em .7em;border-radius:10px;border:0;width:140px">
+    <button class="btn-gold" onclick="saveWho()">OK</button></div>`;
+}
+function saveWho(){const n=$("wName").value.trim(),c=$("wCls").value.trim();if(!n||!c){$("wName").focus();return}HubHW.setStudent(n,c);HubHW.load();drawWho()}
+drawWho();
 loadVideo();
 </script>
 

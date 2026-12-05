@@ -307,4 +307,21 @@ slideR();
 </script>
 <!-- back to lesson list -->
 <a href="index.html" id="hubHome" title="Home" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2f6fdf;color:#fff;font:700 15px/1 'Segoe UI',Arial,sans-serif;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px #0005">🏠 Home</a>
+<!-- My homework: send scores + answers of assigned activities to the teacher page -->
+<script src="hub-homework.js"></script>
+<script>
+(function(){
+  const hs = HubHW.student();
+  if(hs){ const n=document.getElementById("wn"), c=document.getElementById("wc"); if(n&&!n.value)n.value=who.n||hs.name; if(c&&!c.value)c.value=who.c||hs.cls; }
+  const orig = send;
+  send = function(k, status){
+    orig.apply(this, arguments);
+    try{
+      if(status!=="done" || !who.n) return;
+      const answers = W.map((x,i)=>{const w=st[k]&&st[k].w[i];return {q:i+1,s:x.w,a:w?(w.ok?"✔ right":"✘ wrong")+(w.t>1?` (${w.t} tries)`:""):"",ok:!!(w&&w.ok),c:""}});
+      HubHW.report("jungle:" + k, score[k], N, answers, {name: who.n, cls: who.c});
+    }catch(e){}
+  };
+})();
+</script>
 </body></html>

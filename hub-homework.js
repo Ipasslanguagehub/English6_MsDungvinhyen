@@ -1,0 +1,140 @@
+// My homework (student side) for the Ipass Language Hub lessons.
+// Works like the IELTS 082026 site: the teacher makes homework on teacher.html, students see it under
+// "📌 My homework" on the home page, and when they finish an assigned activity the score and their
+// answers go to the teacher's report. Data is kept in the same Google Sheet (tabs "Assignments" and
+// "Results") through the same Cloudflare Worker (/class) as the IELTS site.
+(function(){
+  const URL_ = 'https://ielts082026.dothithanhdung.workers.dev/class';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const SKEY = 'hub_student', CACHE = 'hub_asg_cache_v1';
+  const get = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  const set = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+  function student(){ try{ const s = JSON.parse(get(SKEY) || 'null'); return s && s.name && s.cls ? s : null; }catch(e){ return null; } }
+  function setStudent(name, cls){
+    name = String(name || '').trim().replace(/\s+/g, ' '); cls = String(cls || '').trim();
+    if(!name || !cls) return;
+    const old = student();
+    set(SKEY, JSON.stringify({name, cls}));
+    if(!old || old.name !== name || old.cls !== cls){ state = {assignments: [], results: []}; loaded = null; }
+  }
+
+  // ---------- everything the teacher can give as homework ----------
+  const LESSONS = [
+    {key: 'jungle',   file: 'jungle.html',        title: 'Jungle Words',
+     acts: {m:'1 Match', l:'2 Missing letters', g:'3 Fill the gap', s:'4 Say the word', q:'5 Listen and choose', f:'6 Finish the sentence'}},
+    {key: 'space',    file: 'space.html',         title: 'Space Vocabulary',
+     acts: {1:'1 Vocabulary', 2:'2 Spelling', 3:'3 Listening', 4:'4 Speaking', 5:'5 Reading', 6:'6 Writing'}},
+    {key: 'museum',   file: 'museum.html',        title: 'At the Museum',
+     acts: {1:'1 Word & meaning', 2:'2 Sentences', 3:'3 Listen & write', 4:'4 Listen & choose', 5:'5 Reading', 6:'6 Speaking', 7:'7 Maze game'}},
+    {key: 'routine',  file: 'daily-routine.html', title: 'Unit 5B · Daily routine',
+     acts: {1:'1 Listen & answer', 2:'2 Fill in the gaps', 3:'3 Boss Battle', 4:'4 Dice speaking', 5:'5 Video quiz'}},
+    {key: 'australia', file: 'australia.html',    title: 'Lesson 6 · Australia',
+     acts: {video:'1 Watch and choose (video)'}}
+  ];
+  function catalogue(){
+    const list = [];
+    LESSONS.forEach(L => Object.entries(L.acts).forEach(([k, name]) => list.push({
+      id: `${L.key}:${k}`, group: L.title, label: `${L.title} · ${name}`, link: L.file })));
+    return list;
+  }
+  function info(id){ return catalogue().find(x => x.id === id) || {label: id, link: 'index.html'}; }
+
+  async function call(body){
+    const r = await fetch(URL_, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    const j = await r.json().catch(() => ({}));
+    if(!j.ok){
+      const err = new Error(j.error || ('HTTP ' + r.status));
+      err.why = j.why || ''; err.sheet = j.sheet || ''; err.version = j.version || 0;
+      throw err;
+    }
+    const need = {asg_list: 'assignments', asg_all: 'assignments', asg_save: 'id', asg_report: 'assignment'}[body.type];
+    if(need && !(need in j)) throw new Error('OLD_SCRIPT');
+    return j;
+  }
+
+  // ---------- load this student's homework ----------
+  let state = (() => { try{ return JSON.parse(get(CACHE) || 'null'); }catch(e){ return null; } })() || {assignments: [], results: []};
+  let loaded = null, lastError = '', everLoaded = false;
+  function load(){
+    const st = student(); if(!st) return Promise.resolve(state);
+    if(state.who && state.who !== st.name + '|' + st.cls){ state = {assignments: [], results: []}; render(); }
+    loaded = call({type:'asg_list', name: st.name, cls: st.cls}).then(j => {
+      state = {assignments: j.assignments || [], results: j.results || [], who: st.name + '|' + st.cls}; everLoaded = true; lastError = '';
+      set(CACHE, JSON.stringify(state)); render(); return state;
+    }).catch(e => { lastError = e.message; render(true); return state; });
+    return loaded;
+  }
+  const assignedIds = () => new Set(state.assignments.flatMap(a => a.items));
+  function best(item){ const r = state.results.filter(x => x.item === item); return r.length ? r.reduce((b,x) => (x.score/x.total) > (b.score/b.total) ? x : b) : null; }
+
+  // ---------- send a result (only for activities that are homework) ----------
+  // who = {name, cls} typed in the lesson (it also becomes the student on the home page)
+  // answers = [{q, s: question, a: student's answer, ok, c: correct answer}]
+  async function report(item, score, total, answers, who){
+    if(who && who.name && who.cls) setStudent(who.name, who.cls);
+    const st = student(); if(!st || !total) return;
+    if(!loaded) load(); try{ await loaded; }catch(e){}
+    if(!assignedIds().has(item)) return;
+    state.results.push({t: new Date().toISOString(), item, score, total}); set(CACHE, JSON.stringify(state)); render();
+    const clip = v => String(v == null ? '' : v).slice(0, 400);
+    const ans = answers ? answers.slice(0, 60).map(x => ({q: clip(x.q), s: clip(x.s), a: clip(x.a), ok: !!x.ok, c: clip(x.c)})) : undefined;
+    try{ await call({type:'res_add', name: st.name, cls: st.cls, item, label: info(item).label, score, total, answers: ans}); }catch(e){}
+  }
+  // turns a lesson's [labels, marks] list ("✔" / "✘ answer") into answers for the teacher
+  function fromMarks(labels, marks){
+    return (labels || []).map((lab, i) => {
+      const m = String((marks || [])[i] || '').trim(), ok = m.startsWith('✔');
+      const s = String(lab).replace(/^\d+\.\s*/, '');
+      const a = !m ? '' : ok ? (m.slice(1).trim() || '✔ right') : m.replace(/^✘\s*/, '');
+      return {q: i + 1, s, a, ok, c: ''};
+    });
+  }
+
+  // ---------- "📌 My homework" panel (home page: <section id="myHW">) ----------
+  function fmt(d){ return new Date(d).toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }
+  function left(d){
+    const ms = new Date(d) - Date.now(); if(ms <= 0) return '⏰ Deadline passed';
+    const h = Math.floor(ms/3600000), dd = Math.floor(h/24);
+    return dd >= 1 ? `${dd} day${dd>1?'s':''} ${h%24} h left` : h >= 1 ? `${h} h ${Math.floor(ms/60000)%60} min left` : `${Math.max(1,Math.floor(ms/60000))} min left`;
+  }
+  function render(offline){
+    const box = document.getElementById('myHW'); if(!box) return;
+    const st = student();
+    if(!st){
+      if(document.getElementById('hwLogin')) return;   // don't wipe what the student is typing
+      box.innerHTML = `<h2 class="hw-h">📌 My homework</h2><form class="hw-login" id="hwLogin">
+        <span>Write your name and class to see your homework:</span>
+        <input id="hwName" placeholder="Your name" maxlength="40" required><input id="hwCls" placeholder="Class (e.g. 6A)" maxlength="20" required>
+        <button type="submit">Show my homework</button></form>`;
+      document.getElementById('hwLogin').onsubmit = e => { e.preventDefault(); setStudent(document.getElementById('hwName').value, document.getElementById('hwCls').value); render(); load(); };
+      return;
+    }
+    const me = `<span class="hw-me">👤 ${esc(st.name)} · ${esc(st.cls)} <button type="button" id="hwOut">Not you?</button></span>`;
+    const list = state.assignments;
+    let body;
+    if(!list.length){
+      body = `<div class="hw hw-empty">${
+        offline && !everLoaded ? `⚠ Couldn't load your homework right now. Check the internet and reload the page.<span class="hw-err">${esc(lastError)}</span>`
+        : everLoaded ? '🎉 No homework right now. When your teacher gives you homework, it will appear here.' : 'Loading your homework…'}</div>`;
+    } else {
+      const sorted = list.slice().sort((a,b) => new Date(a.due||8e15) - new Date(b.due||8e15));
+      body = `<div class="hw-list">${sorted.map(a => {
+        const done = a.items.filter(i => best(i)).length, late = a.due && new Date(a.due) < Date.now();
+        return `<div class="hw${done===a.items.length?' hw-done':''}${late?' hw-late':''}"><div class="hw-top"><b>${esc(a.title)}</b>
+          <span class="hw-due">${a.due ? `Due ${esc(fmt(a.due))} · <span class="hw-left">${esc(left(a.due))}</span>` : 'No deadline'}</span></div>
+          ${a.note ? `<p class="hw-note">${esc(a.note)}</p>` : ''}
+          <div class="hw-items">${a.items.map(i => { const b = best(i), x = info(i);
+            return `<a class="hw-item${b?' ok':''}" href="${esc(x.link)}">${b ? '✓' : '○'} ${esc(x.label)}${b ? ` <span class="hw-score">${b.score}/${b.total}</span>` : ''}</a>`; }).join('')}</div>
+          <p class="hw-prog">${done} / ${a.items.length} done${offline ? ' · ⚠ offline' : ''}</p></div>`; }).join('')}</div>`;
+    }
+    box.innerHTML = `<div class="hw-head"><h2 class="hw-h">📌 My homework</h2>${me}</div>${body}`;
+    document.getElementById('hwOut').onclick = () => { try{ localStorage.removeItem(SKEY); localStorage.removeItem(CACHE); }catch(e){} state = {assignments: [], results: []}; everLoaded = false; render(); };
+  }
+
+  window.HubHW = {load, report, fromMarks, catalogue, info, call, student, setStudent, get state(){ return state; }};
+  window.Assign = window.HubHW;   // the teacher page uses this name
+  document.addEventListener('DOMContentLoaded', () => { render(); load(); });
+  let lastLoad = Date.now();
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && Date.now() - lastLoad > 20000){ lastLoad = Date.now(); load(); } });
+  setInterval(() => render(), 60000);
+})();

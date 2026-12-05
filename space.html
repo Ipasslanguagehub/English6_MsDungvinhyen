@@ -611,5 +611,24 @@ document.addEventListener("keydown",e=>{
 
 <!-- back to lesson list -->
 <a href="index.html" id="hubHome" title="Home" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2f6fdf;color:#fff;font:700 15px/1 'Segoe UI',Arial,sans-serif;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px #0005">🏠 Home</a>
+<!-- My homework: send scores + answers of assigned activities to the teacher page -->
+<script src="hub-homework.js"></script>
+<script>
+(function(){
+  const KEY = "space";
+  const st = HubHW.student();
+  if(st){ const n=document.getElementById("sName"), c=document.getElementById("sClass"); if(n&&!n.value)n.value=st.name; if(c&&!c.value)c.value=st.cls; }
+  const orig = setScore;
+  setScore = function(n, s){
+    orig.apply(this, arguments);
+    try{
+      if(typeof QUIET!=="undefined" && QUIET) return;   // restoring old progress, not a new check
+      if(!S.name) return;
+      const it = items(+n) || [[],[]];
+      HubHW.report(KEY + ":" + n, s, S.max[n], HubHW.fromMarks(it[0], it[1]), {name: S.name, cls: S.cls});
+    }catch(e){}
+  };
+})();
+</script>
 </body>
 </html>
