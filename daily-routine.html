@@ -632,7 +632,7 @@ async function record(i){
   let stream=null,mr=null,chunks=[];
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);
     mr.ondataavailable=e=>chunks.push(e.data);
-    mr.onstop=()=>{clips[i]=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));const p=$("play"+i);p.disabled=false;p.style.opacity=1;stream.getTracks().forEach(t=>t.stop())};
+    mr.onstop=()=>{const vb=new Blob(chunks,{type:mr.mimeType});clips[i]=URL.createObjectURL(vb);try{HubHW.voice("routine:4",i+1,SPK[i].q,vb,()=>heard4[i])}catch(e){}const p=$("play"+i);p.disabled=false;p.style.opacity=1;stream.getTracks().forEach(t=>t.stop())};
     mr.start();
   }catch(e){$("hd"+i).textContent="Please allow the microphone to record.";}
   const stop=()=>{btn.classList.remove("on");btn.textContent="🎤 Answer";if(mr&&mr.state==="recording")mr.stop()};
@@ -834,7 +834,7 @@ addEventListener("pagehide",saveState);
 </script>
 <!-- My homework: send scores + answers of assigned activities to the teacher page -->
 <script src="word-quest.js?v=1796485039"></script>
-<script src="hub-homework.js?v=1796518321"></script>
+<script src="hub-homework.js?v=1796523106"></script>
 <script>
 (function(){
   HubHW.lessonBar();

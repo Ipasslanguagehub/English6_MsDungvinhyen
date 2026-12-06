@@ -100,6 +100,22 @@
     const ans = answers ? answers.slice(0, 60).map(x => ({q: clip(x.q), s: clip(x.s), a: clip(x.a), ok: !!x.ok, c: clip(x.c)})) : undefined;
     try{ await call({type:'res_add', name: st.name, pass: st.pass, item, label: info(item).label, score, total, answers: ans}); }catch(e){}
   }
+  // ---------- students' voice recordings → the teacher's Google Drive (only for homework activities) ----------
+  // item = homework id (e.g. "australia:say"), q = number/key of the question, text = what the student had to say,
+  // blob = the recording, heard = function that returns what the computer heard (read a moment later)
+  async function voice(item, q, text, blob, heard){
+    try{
+      const st = student(); if(!st || !blob || !blob.size || blob.size > 2500000) return;
+      if(!loaded) load(); try{ await loaded; }catch(e){}
+      if(!assignedIds().has(item)) return;
+      await new Promise(r => setTimeout(r, 1500));
+      const data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+      let h = ''; try{ h = heard ? String(heard() || '') : ''; }catch(e){}
+      await call({type:'voice_add', name: st.name, pass: st.pass, item, q: String(q), text: String(text || '').slice(0, 300), heard: h.slice(0, 300),
+        mime: (blob.type || 'audio/webm').split(';')[0], data});
+    }catch(e){}
+  }
+
   // turns a lesson's [labels, marks] list ("✔" / "✘ answer") into answers for the teacher
   function fromMarks(labels, marks){
     return (labels || []).map((lab, i) => {
@@ -220,7 +236,7 @@
     return g;
   }
 
-  window.HubHW = {slidesGate, lessonBar, load, report, fromMarks, catalogue, info, call, student, login, logout, loginForm, bindLogin, get state(){ return state; }};
+  window.HubHW = {voice, slidesGate, lessonBar, load, report, fromMarks, catalogue, info, call, student, login, logout, loginForm, bindLogin, get state(){ return state; }};
   window.Assign = window.HubHW;   // the teacher page uses this name
   document.addEventListener('DOMContentLoaded', () => { render(); load(); });
   let lastLoad = Date.now();

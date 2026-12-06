@@ -506,7 +506,7 @@ async function record(i){
   let stream=null,mr=null,chunks=[];
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);
     mr.ondataavailable=e=>chunks.push(e.data);
-    mr.onstop=()=>{clips[i]=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));const p=$("play"+i);p.disabled=false;p.style.opacity=1;stream.getTracks().forEach(t=>t.stop())};
+    mr.onstop=()=>{const vb=new Blob(chunks,{type:mr.mimeType});clips[i]=URL.createObjectURL(vb);try{HubHW.voice("museum:6",i+1,SPK[i].q,vb,()=>heard6[i])}catch(e){}const p=$("play"+i);p.disabled=false;p.style.opacity=1;stream.getTracks().forEach(t=>t.stop())};
     mr.start();
   }catch(e){$("hd"+i).textContent="Please allow the microphone to record.";}
   const stop=()=>{btn.classList.remove("on");btn.textContent="🎤 Answer";if(mr&&mr.state==="recording")mr.stop()};
@@ -651,7 +651,7 @@ build1();build2();build3();build4();build5();build6();
 <a href="index.html" id="hubHome" title="Home" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2f6fdf;color:#fff;font:700 15px/1 'Segoe UI',Arial,sans-serif;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px #0005">🏠 Home</a>
 <!-- My homework: send scores + answers of assigned activities to the teacher page -->
 <script src="word-quest.js?v=1796485039"></script>
-<script src="hub-homework.js?v=1796518321"></script>
+<script src="hub-homework.js?v=1796523106"></script>
 <script>
 (function(){
   HubHW.lessonBar();

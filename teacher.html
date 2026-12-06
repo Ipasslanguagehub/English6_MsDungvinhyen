@@ -72,6 +72,10 @@ dialog::backdrop{background:rgba(20,18,40,.55)}
 .cellbtn{all:unset;cursor:pointer;display:block;border-radius:8px;padding:2px 4px}
 .cellbtn:hover,.cellbtn:focus-visible{outline:2px solid var(--blue)}
 .cellbtn .see{display:block;font-size:12px;color:var(--blue);font-weight:700}
+.voices{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--tint)}
+.voices h4{margin:0 0 8px}
+.vrow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.vrow .small{display:block;font-size:13px;opacity:.8}
 dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
 .ans{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
 .ans th,.ans td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
@@ -158,7 +162,7 @@ function secretHelp(e){
   return `<div class="note" style="margin-top:8px;text-align:left"><b>What "wrong secret" means:</b> the Cloudflare Worker <b>ielts082026</b> and the Google Sheet script do not have the same password (this is <b>not</b> the teacher password).<ul style="margin:6px 0 0 18px">${v}<li>Fix: copy the text between the quotes on line 4 (<code>SECRET</code>) of Apps Script → Cloudflare → ielts082026 → Settings → Variables and Secrets → SHEET_SECRET → ✏️ → paste → <b>Deploy</b>.</li></ul></div>`;
 }
 window.ROLL_SPEAK_CONFIG = {aiUrl: "https://ielts082026.dothithanhdung.workers.dev"};</script>
-<script src="hub-homework.js?v=1796518321"></script>
+<script src="hub-homework.js?v=1796523106"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -304,7 +308,7 @@ function drawReport(){
   $('repSum').innerHTML = `<span class="sum"><b>${rows.length}</b>students</span><span class="sum"><b>${all}</b>finished everything</span><span class="sum"><b>${some}</b>started</span><span class="sum"><b>${none}</b>not started</span><span class="sum"><b>${pcts.length ? Math.round(pcts.reduce((x,y)=>x+y,0)/pcts.length*100) : 0}%</b>average score</span>`;
   const cls = c => !c ? 'c-none' : c.best.score === c.best.total ? 'c-full' : c.best.score/c.best.total >= .5 ? 'c-part' : 'c-low';
   $('repTable').innerHTML = `<thead><tr><th>Student</th>${a.items.map(i => `<th>${esc(Assign.info(i).label)}</th>`).join('')}<th>Done</th></tr></thead><tbody>${
-    rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map((c,ci) => `<td class="${cls(c)}">${c ? `<button type="button" class="cellbtn" data-who="${esc(r.k)}" data-item="${esc(a.items[ci])}"><b>${c.best.score}/${c.best.total}</b>${c.late ? ' <span class="late" title="first done after the deadline">⏰</span>' : ''}<span class="small">${c.tries} tr${c.tries>1?'ies':'y'} · ${new Date(c.first.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><span class="see">${c.best.answers || c.tries > 1 ? 'see answers ›' : ''}</span></button>` : '–'}</td>`).join('')}<td><b>${r.done}/${n}</b></td></tr>`).join('')
+    rows.length ? rows.map(r => `<tr><td>${esc(r.name)}</td>${r.cells.map((c,ci) => `<td class="${cls(c)}">${c ? `<button type="button" class="cellbtn" data-who="${esc(r.k)}" data-item="${esc(a.items[ci])}"><b>${c.best.score}/${c.best.total}</b>${c.late ? ' <span class="late" title="first done after the deadline">⏰</span>' : ''}<span class="small">${c.tries} tr${c.tries>1?'ies':'y'} · ${new Date(c.first.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><span class="see">${(report.voices || []).some(v => v.item === a.items[ci] && normName(v.name) === r.k) ? '🎙 ' : ''}${c.best.answers || c.tries > 1 ? 'see answers ›' : ''}</span></button>` : '–'}</td>`).join('')}<td><b>${r.done}/${n}</b></td></tr>`).join('')
     : `<tr><td colspan="${n+2}" style="text-align:center;padding:20px">No students yet.</td></tr>`}</tbody>`;
   drawQs();
   $('repOld').hidden = !report.results.length || report.results.some(r => r.answers);
@@ -320,8 +324,22 @@ function openDetail(k, item){
   $('detTitle').textContent = `${rs[0].name.trim()} · ${Assign.info(item).label}`;
   $('detBody').innerHTML = `<p class="note">${rs.length} tr${rs.length>1?'ies':'y'} – newest first. Red rows = wrong answers.</p>` + rs.map((r,i) =>
     `<div class="try"><h4>Try ${rs.length - i} · <b>${r.score}/${r.total}</b> · ${esc(fmt(r.t))}</h4>${r.answers ? ansTable(r.answers) : '<p class="note">Only the score was saved for this try (sheet script older than version 7, or this exercise has no single answers).</p>'}</div>`).join('');
+  const vs = (report.voices || []).filter(v => v.item === item && normName(v.name) === k);
+  if(vs.length) $('detBody').insertAdjacentHTML('afterbegin', `<div class="voices"><h4>🎙 Recordings (${vs.length}) – the newest for each question</h4>${vs.map(v =>
+    `<div class="vrow"><button type="button" class="btn sm vplay" data-id="${esc(v.id)}">▶ Play</button><div><b>${esc(v.text || ('Question ' + v.q))}</b><span class="small">Computer heard: ${v.heard ? '“' + esc(v.heard) + '”' : '<i>(nothing)</i>'} · ${esc(fmt(v.t))}</span></div></div>`).join('')}</div>`);
   $('detDlg').showModal();
 }
+// play a recording (it is kept in the teacher's Google Drive; the script sends it only with the teacher password)
+const vcache = {};
+$('detBody').addEventListener('click', async e => {
+  const b = e.target.closest('.vplay'); if(!b) return;
+  const id = b.dataset.id; b.disabled = true; const old = b.textContent; b.textContent = '⏳ Loading…';
+  try{
+    if(!vcache[id]){ const j = await api({type:'voice_get', id}); vcache[id] = 'data:' + j.mime + ';base64,' + j.data; }
+    if(window._va) window._va.pause(); window._va = new Audio(vcache[id]); await window._va.play(); b.textContent = '▶ Play';
+  }catch(err){ b.textContent = '⚠ Could not play'; }
+  b.disabled = false;
+});
 $('repTable').addEventListener('click', e => { const b = e.target.closest('.cellbtn'); if(b) openDetail(b.dataset.who, b.dataset.item); });
 $('detClose').onclick = () => $('detDlg').close();
 $('detDlg').addEventListener('click', e => { if(e.target === $('detDlg')) $('detDlg').close(); });

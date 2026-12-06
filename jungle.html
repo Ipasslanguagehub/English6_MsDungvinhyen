@@ -208,12 +208,12 @@ $('#tmc').onchange=setTm;if(!SR){$('#tmc').checked=true;$('#tmc').disabled=true;
 let mr=null,chunks=[],stream=null,noRec=false;
 const stopStream=()=>{if(stream)stream.getTracks().forEach(x=>x.stop());stream=null};
 async function recStart(){if(noRec||!navigator.mediaDevices||!window.MediaRecorder)return false;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.start();return true}catch(e){stopStream();return false}}
-function recStop(){return new Promise(res=>{if(!mr||mr.state=='inactive'){stopStream();return res(null)}mr.onstop=()=>{stopStream();res(chunks.length?URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'})):null)};mr.stop()})}
+function recStop(){return new Promise(res=>{if(!mr||mr.state=='inactive'){stopStream();return res(null)}mr.onstop=()=>{stopStream();window.__lastVoice=chunks.length?new Blob(chunks,{type:mr.mimeType||'audio/webm'}):null;res(window.__lastVoice?URL.createObjectURL(window.__lastVoice):null)};mr.stop()})}
 function setMine(sel,url){const b=$(sel);if(b._u)URL.revokeObjectURL(b._u);b._u=url;b.hidden=!url;b.onclick=()=>{if(curA)curA.pause();curA=new Audio(url);curA.play()}}
 async function toggleRec(btn,pbtn,mid){if(!btn._on){if(await recStart()){btn._on=true;btn.textContent='⏹ Stop'}else msg(mid,'Cannot use the microphone. Please allow it in the browser.','bad')}else{btn._on=false;btn.textContent='🎙 Record';setMine(pbtn,await recStop())}}
 async function listen(i,btn,done){const rec=await recStart();const r=new SR();r.lang='en-US';r.maxAlternatives=5;let got=false;btn.disabled=true;btn.textContent='🎤 Listening…';
  const fin=async(ok,tx,er)=>{if(got)return;got=true;btn.disabled=false;btn.textContent='🎤 Speak';const url=rec?await recStop():null;
-  if(er=='audio-capture'&&rec){noRec=true;return listen(i,btn,done)}done(ok,tx,er,url)};
+  if(er=='audio-capture'&&rec){noRec=true;return listen(i,btn,done)}try{const tb=document.querySelector('nav button[aria-selected="true"]'),t=tb?tb.dataset.t:'s';if(rec&&window.__lastVoice)HubHW.voice('jungle:'+t,i+1,(t==='f'?'Finish the sentence: ':'')+W[i].w,window.__lastVoice,()=>tx)}catch(e){}done(ok,tx,er,url)};
  r.onresult=e=>{const a=[...e.results[0]].map(x=>x.transcript);fin(a.some(x=>forms(i).some(f=>nos(x).includes(f))),a[0])};
  r.onerror=e=>fin(false,'',e.error);r.onend=()=>fin(false,'');try{r.start()}catch(e){fin(false,'','start')}}
 let voice=null,voices=[];
@@ -309,7 +309,7 @@ slideR();
 <a href="index.html" id="hubHome" title="Home" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2f6fdf;color:#fff;font:700 15px/1 'Segoe UI',Arial,sans-serif;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px #0005">🏠 Home</a>
 <!-- My homework: send scores + answers of assigned activities to the teacher page -->
 <script src="word-quest.js?v=1796485039"></script>
-<script src="hub-homework.js?v=1796518321"></script>
+<script src="hub-homework.js?v=1796523106"></script>
 <script>
 (function(){
   HubHW.lessonBar();
