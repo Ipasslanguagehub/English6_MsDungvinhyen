@@ -219,7 +219,7 @@ section.panel{scroll-margin-top:64px}
 .srow.done{outline:2px solid #6FD3A8}
 #speechNote{background:#fff3cd;color:#5c4400;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:600}
 </style>
-<script src="hub-homework.js?v=1796523106"></script>
+<script src="hub-homework.js?v=1796526166"></script>
 </head>
 <body>
 <div class="wrap">
@@ -762,7 +762,7 @@ async function sayRec(id){
   btn.classList.add("on");btn.textContent="● Listening…";hd.textContent="";
   let stream=null,mr=null,chunks=[];
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);mr.ondataavailable=e=>chunks.push(e.data);
-    mr.onstop=()=>{const vb=new Blob(chunks,{type:mr.mimeType});SAYCLIP[id]=URL.createObjectURL(vb);try{HubHW.voice("australia:say",id,it.text,vb,()=>SAYRES[id]&&SAYRES[id].heard)}catch(e){}const p=$("p_"+id);p.disabled=false;p.style.opacity=1;stream.getTracks().forEach(t=>t.stop())};mr.start()}
+    mr.onstop=()=>{const vb=new Blob(chunks,{type:mr.mimeType});SAYCLIP[id]=URL.createObjectURL(vb);try{HubHW.voice("australia:say",id,it.text,vb,()=>SAYRES[id]&&SAYRES[id].heard).then(r=>{if(r)hd.insertAdjacentHTML("beforeend",r.ok?" <span class='ok'>· 🎙 saved for your teacher</span>":" <span class='bad'>· ⚠ voice not saved: "+escH(r.error)+"</span>")})}catch(e){}const p=$("p_"+id);p.disabled=false;p.style.opacity=1;stream.getTracks().forEach(t=>t.stop())};mr.start()}
   catch(e){hd.textContent="Please allow the microphone.";}
   const stop=()=>{btn.classList.remove("on");btn.textContent="🎤 Say it";if(mr&&mr.state==="recording")mr.stop()};
   if(!SR){setTimeout(stop,it.kind==="w"?2500:4500);return}

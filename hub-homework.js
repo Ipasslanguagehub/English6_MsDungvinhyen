@@ -113,7 +113,8 @@
       let h = ''; try{ h = heard ? String(heard() || '') : ''; }catch(e){}
       await call({type:'voice_add', name: st.name, pass: st.pass, item, q: String(q), text: String(text || '').slice(0, 300), heard: h.slice(0, 300),
         mime: (blob.type || 'audio/webm').split(';')[0], data});
-    }catch(e){}
+      return {ok: true};
+    }catch(e){ return {ok: false, error: e.message || String(e)}; }
   }
 
   // turns a lesson's [labels, marks] list ("✔" / "✘ answer") into answers for the teacher
