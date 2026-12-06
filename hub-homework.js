@@ -67,9 +67,24 @@
     if(state.who && state.who !== st.name){ state = {assignments: [], results: []}; render(); }
     loaded = call({type:'asg_list', name: st.name, pass: st.pass}).then(j => {
       state = {assignments: j.assignments || [], results: j.results || [], who: st.name}; everLoaded = true; lastError = '';
-      set(CACHE, JSON.stringify(state)); render(); return state;
+      set(CACHE, JSON.stringify(state)); render(); setTimeout(backfillSlides, 0); return state;
     }).catch(e => { lastError = e.message; if(/wrong name or password/.test(e.message)) logout(); else render(true); return state; });
     return loaded;
+  }
+  // slides finished on this device (maybe before logging in, or before the homework was set) → send the result now
+  let backfilling = false;
+  async function backfillSlides(){
+    if(backfilling) return; backfilling = true;
+    try{
+      for(const item of assignedIds()){
+        if(!/:slides$/.test(item) || best(item)) continue;
+        const key = item.split(':')[0];
+        if(get('hub_slides_done_' + key) !== '1') continue;
+        let n = 0; try{ n = JSON.parse(get('hub_slides_seen_' + key) || '[]').length; }catch(e){}
+        n = n || 1;
+        await report(item, n, n, Array.from({length: n}, (_, i) => ({q: i + 1, s: 'Slide ' + (i + 1), a: '✔ seen', ok: true, c: ''})));
+      }
+    } finally { backfilling = false; }
   }
   const assignedIds = () => new Set(state.assignments.flatMap(a => a.items));
   function best(item){ const r = state.results.filter(x => x.item === item); return r.length ? r.reduce((b,x) => (x.score/x.total) > (b.score/b.total) ? x : b) : null; }
