@@ -752,7 +752,7 @@ function sayMark(id,score,heard){
   $("r_"+id).classList.toggle("done",best>=1);
   const n=Object.values(SAYRES).filter(r=>r.score>=1).length,m=SAYITEMS.length;
   const f=$("fbS");f.className="feedback "+(n===m?"ok":"");f.textContent=`✔ ${n}/${m}`;const sc=$("scS");if(sc)sc.textContent=n+"/"+m;
-  clearTimeout(window._sayT);window._sayT=setTimeout(()=>sendHW("say",n,m,SAYITEMS.map((it,k)=>({q:k+1,s:it.text,a:SAYRES[it.id]?SAYRES[it.id].heard:"",ok:!!(SAYRES[it.id]&&SAYRES[it.id].score>=1),c:it.text}))),1500);
+  if(n<=(window._saySent||0))return;clearTimeout(window._sayT);window._sayT=setTimeout(()=>{window._saySent=Math.max(window._saySent||0,n);sendHW("say",n,m,SAYITEMS.map((it,k)=>({q:k+1,s:it.text,a:SAYRES[it.id]?SAYRES[it.id].heard:"",ok:!!(SAYRES[it.id]&&SAYRES[it.id].score>=1),c:it.text})))},4000);
 }
 function sayTick(id){sayMark(id,1,"(ticked by student)")}
 function sayPlay(id){if(SAYCLIP[id]){stopAudio();new Audio(SAYCLIP[id]).play()}}
