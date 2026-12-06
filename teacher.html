@@ -76,6 +76,7 @@ dialog::backdrop{background:rgba(20,18,40,.55)}
 .voices h4{margin:0 0 8px}
 .vrow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .vrow .small{display:block;font-size:13px;opacity:.8}
+.vcell .vplay{margin:2px 0}
 dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
 .ans{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
 .ans th,.ans td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
@@ -331,12 +332,12 @@ function openDetail(k, item){
 }
 // play a recording (it is kept in the teacher's Google Drive; the script sends it only with the teacher password)
 const vcache = {};
-$('detBody').addEventListener('click', async e => {
+document.addEventListener('click', async e => {
   const b = e.target.closest('.vplay'); if(!b) return;
-  const id = b.dataset.id; b.disabled = true; const old = b.textContent; b.textContent = '⏳ Loading…';
+  const id = b.dataset.id; b.disabled = true; const label = b.dataset.label || (b.dataset.label = b.textContent); b.textContent = '⏳ Loading…';
   try{
     if(!vcache[id]){ const j = await api({type:'voice_get', id}); vcache[id] = 'data:' + j.mime + ';base64,' + j.data; }
-    if(window._va) window._va.pause(); window._va = new Audio(vcache[id]); await window._va.play(); b.textContent = '▶ Play';
+    if(window._va) window._va.pause(); window._va = new Audio(vcache[id]); await window._va.play(); b.textContent = label;
   }catch(err){ b.textContent = '⚠ Could not play'; }
   b.disabled = false;
 });
@@ -344,6 +345,7 @@ $('repTable').addEventListener('click', e => { const b = e.target.closest('.cell
 $('detClose').onclick = () => $('detDlg').close();
 $('detDlg').addEventListener('click', e => { if(e.target === $('detDlg')) $('detDlg').close(); });
 // question by question for the whole class (each student's LAST try)
+const normT = t => String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 function drawQs(){
   const a = report.assignment; let html = '';
   a.items.forEach(item => {
@@ -351,10 +353,14 @@ function drawQs(){
     report.results.filter(r => r.item === item && r.answers).forEach(r => { const k = normName(r.name); if(!last[k] || new Date(r.t) > new Date(last[k].t)) last[k] = r; });
     const tries = Object.values(last); if(!tries.length) return;
     const qs = []; tries.forEach(r => r.answers.forEach(x => { let q = qs.find(y => y.q === String(x.q)); if(!q){ q = {q: String(x.q), s: x.s, c: x.c, ok: 0, n: 0, wrong: []}; qs.push(q); } q.n++; if(x.ok) q.ok++; else q.wrong.push(r.name.trim() + (x.a ? ': ' + x.a : ' (no answer)')); }));
-    if(qs.every(q => q.ok === q.n && !q.c)) return;   // e.g. speaking: nothing to mark
+    const vs = (report.voices || []).filter(v => v.item === item), hasV = vs.length > 0;
+    const speak = /^(australia:say|museum:6|space:4|routine:4|jungle:s|jungle:f|lesson2:speaking|pron:.*)$/.test(item);
+    if(!hasV && qs.every(q => q.ok === q.n && !q.c)) return;   // e.g. speaking without recordings: nothing to mark
     html += `<h3>🔎 ${esc(Assign.info(item).label)} – question by question <span class="note">(${tries.length} student${tries.length>1?'s':''}, last try)</span></h3>
-      <table class="ans"><thead><tr><th>#</th><th>Right</th><th>Correct answer</th><th>Who got it wrong</th></tr></thead><tbody>${qs.map(q => { const p = Math.round(q.ok / q.n * 100);
-        return `<tr class="${p < 50 ? 'no' : 'ok'}"><td class="q">${esc(q.q)}</td><td style="white-space:nowrap"><span class="qbar${p < 50 ? ' bad' : ''}" style="width:${Math.max(4, p * .8)}px"></span>${q.ok}/${q.n}</td><td>${q.s ? `<span class="s">${esc(q.s)}</span>` : ''}${esc(q.c)}</td><td class="wrong">${q.wrong.map(esc).join('<br>') || '–'}</td></tr>`; }).join('')}</tbody></table>`;
+      ${hasV ? '' : (speak ? `<p class="note">🎙 No recordings for this activity yet. Voices are saved from now on – when a student does it as homework while logged in.</p>` : '')}
+      <table class="ans"><thead><tr><th>#</th><th>Right</th><th>Correct answer</th><th>Who got it wrong</th>${hasV ? '<th>🎙 Listen</th>' : ''}</tr></thead><tbody>${qs.map(q => { const p = Math.round(q.ok / q.n * 100);
+        const qv = vs.filter(v => normT(v.text) === normT(q.s) || normT(v.text) === normT(q.c) || v.q === q.q);
+        return `<tr class="${p < 50 ? 'no' : 'ok'}"><td class="q">${esc(q.q)}</td><td style="white-space:nowrap"><span class="qbar${p < 50 ? ' bad' : ''}" style="width:${Math.max(4, p * .8)}px"></span>${q.ok}/${q.n}</td><td>${q.s ? `<span class="s">${esc(q.s)}</span>` : ''}${esc(q.c)}</td><td class="wrong">${q.wrong.map(esc).join('<br>') || '–'}</td>${hasV ? `<td class="vcell">${qv.map(v => `<button type="button" class="btn sm vplay" data-id="${esc(v.id)}" title="Computer heard: ${esc(v.heard)}">▶ ${esc(v.name.trim())}</button>`).join(' ') || '–'}</td>` : ''}</tr>`; }).join('')}</tbody></table>`;
   });
   $('repQs').innerHTML = html;
 }
