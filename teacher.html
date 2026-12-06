@@ -35,6 +35,9 @@ label.f{display:grid;gap:4px;font-weight:700;font-size:14.5px}
 .pick{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
 .pick h3{margin:0 0 6px;font-size:17px;display:flex;justify-content:space-between;gap:8px}
 .pick .opts{display:flex;flex-wrap:wrap;gap:6px}
+.allbox{display:flex;align-items:center;gap:8px;cursor:pointer}
+.allbox input{width:20px;height:20px;accent-color:var(--brand,#2f6fdf);cursor:pointer}
+.allbox small{font-weight:400;opacity:.7;font-size:13px}
 .opt{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:14.5px;user-select:none}
 .opt:has(input:checked){border-color:var(--blue);background:var(--tint)}
 .opt input{margin:0}
@@ -222,21 +225,23 @@ function drawPicker(sel){
       body = topics.map(t => `<p class="topicname">${esc(t)}</p><div class="opts">${items.filter(c => c.label.startsWith(t + ' – ')).map(c => opt(c, 'Exercise ' + c.label.split(' – Exercise ')[1])).join('')}</div>`).join('');
     } else if(g === 'Pronunciation'){
       body = `<div class="opts">${items.map(c => opt(c, '/' + c.id.slice(5) + '/ ' + c.label.split('“')[1].replace('”',''))).join('')}</div>`;
-    } else body = `<div class="opts">${items.map(c => opt(c, c.label)).join('')}</div>`;
-    return `<div class="pick"><h3><span>${esc(g)}</span><button class="btn ghost sm" type="button" data-none="${esc(g)}">Clear</button></h3>${body}</div>`;
+    } else body = `<div class="opts">${items.map(c => opt(c, c.name || c.label)).join('')}</div>`;
+    return `<div class="pick"><h3><label class="allbox" title="Tick to give every activity of this lesson"><input type="checkbox" class="all"> ${esc(g)} <small>(all)</small></label><button class="btn ghost sm" type="button" data-none="${esc(g)}">Clear</button></h3>${body}</div>`;
   }).join('');
-  function opt(c, text){ return `<label class="opt"><input type="checkbox" value="${esc(c.id)}" ${sel.has(c.id)?'checked':''}>${esc(text)}</label>`; }
-  count();
+  function opt(c, text){ return `<label class="opt"><input type="checkbox" class="it" value="${esc(c.id)}" ${sel.has(c.id)?'checked':''}>${esc(text)}</label>`; }
+  syncAll(); count();
 }
+// the box next to a lesson name ticks / unticks all its activities; it shows ✓ when all are ticked, – when some are
+function syncAll(){ $('picker').querySelectorAll('.pick').forEach(p => { const its = [...p.querySelectorAll('input.it')], n = its.filter(i => i.checked).length, a = p.querySelector('input.all'); if(!a) return; a.checked = n === its.length && n > 0; a.indeterminate = n > 0 && n < its.length; }); }
 let dirty = false;
-function count(){ const n = $('picker').querySelectorAll('input:checked').length; $('pickCount').textContent = n + ' selected'; $('saveHint').textContent = n ? n + ' activit' + (n>1?'ies':'y') + ' selected' : 'Tick at least one activity above'; }
-$('picker').addEventListener('change', () => { dirty = true; count(); });
+function count(){ const n = $('picker').querySelectorAll('input.it:checked').length; $('pickCount').textContent = n + ' selected'; $('saveHint').textContent = n ? n + ' activit' + (n>1?'ies':'y') + ' selected' : 'Tick at least one activity above'; }
+$('picker').addEventListener('change', e => { if(e.target.classList.contains('all')) e.target.closest('.pick').querySelectorAll('input.it').forEach(i => i.checked = e.target.checked); dirty = true; syncAll(); count(); });
 $('aform').addEventListener('input', () => { dirty = true; });
 function msg(t, kind){ if(kind !== 'bad') $('saveHelp').innerHTML = ''; $('saveMsg').textContent = t; $('saveMsg').className = kind || ''; }
 function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 3500); }
 function leaveEdit(){ return !dirty || $('vEdit').hidden || confirm("You haven't saved this homework. Leave without saving?"); }
 window.addEventListener('beforeunload', e => { if(dirty && !$('vEdit').hidden){ e.preventDefault(); e.returnValue = ''; } });
-$('picker').addEventListener('click', e => { const b = e.target.closest('[data-none]'); if(b){ b.closest('.pick').querySelectorAll('input').forEach(i => i.checked = false); count(); } });
+$('picker').addEventListener('click', e => { const b = e.target.closest('[data-none]'); if(b){ b.closest('.pick').querySelectorAll('input').forEach(i => i.checked = false); dirty = true; syncAll(); count(); } });
 function openEdit(a){
   editing = a && a.id ? a.id : null;
   $('editTitle').textContent = editing ? '✏️ Edit homework' : '➕ New homework';
@@ -251,7 +256,7 @@ $('cancelEdit').onclick = () => { if(leaveEdit()){ dirty = false; view('list'); 
 $('aform').addEventListener('invalid', () => msg('❌ Fill in the title, start and deadline.', 'bad'), true);
 $('aform').onsubmit = async e => {
   e.preventDefault();
-  const items = [...$('picker').querySelectorAll('input:checked')].map(i => i.value);
+  const items = [...$('picker').querySelectorAll('input.it:checked')].map(i => i.value);
   if(!items.length){ msg('❌ Tick at least one activity first.', 'bad'); return; }
   const start = new Date($('fStart').value), due = new Date($('fDue').value);
   if(isNaN(start) || isNaN(due)){ msg('❌ Choose a start and a deadline.', 'bad'); return; }
