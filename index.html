@@ -41,7 +41,16 @@ footer{margin-top:40px;color:var(--muted);font-size:.85em;text-align:center}
 .hw-login span{width:100%;color:var(--muted)}
 .hw-login input{font:inherit;padding:.45em .8em;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:1;min-width:150px}
 .hw-login button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.5em 1.1em;background:var(--brand);color:#fff;cursor:pointer}
-.hw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.hw-list{display:grid;grid-template-columns:1fr;gap:14px}
+.hw-les{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:10px}
+.hw-lt{font-weight:800;font-size:.9em;color:var(--muted);white-space:nowrap}
+.hw-les .hw-items{margin-top:0}
+.hw-item{white-space:nowrap}
+@media(max-width:640px){
+  .hw-les{flex-direction:column;align-items:stretch}
+  .hw-les .hw-items{flex-direction:column}
+  .hw-item{white-space:normal;padding:8px 12px}
+}
 .hw{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--brand);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
 .hw.hw-done{border-left-color:#2e8b57}.hw.hw-late:not(.hw-done){border-left-color:#e05a5a}
 .hw-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
@@ -81,7 +90,7 @@ footer a{color:var(--muted)}
   <footer>Ipass Language Hub · <a href="teacher.html">👩‍🏫 Teacher</a></footer>
 </div>
 
-<script src="hub-homework.js?v=1796483207"></script>
+<script src="hub-homework.js?v=1796516940"></script>
 <script>
 /* =========================================================
    TEACHER: HOW TO ADD A NEW LESSON

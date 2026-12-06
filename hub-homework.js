@@ -39,7 +39,7 @@
   function catalogue(){
     const list = [];
     LESSONS.forEach(L => Object.entries(L.acts).forEach(([k, name]) => list.push({
-      id: `${L.key}:${k}`, group: L.title, label: `${L.title} · ${name}`, link: L.file })));
+      id: `${L.key}:${k}`, group: L.title, name, label: `${L.title} · ${name}`, link: L.file })));
     return list;
   }
   function info(id){ return catalogue().find(x => x.id === id) || {label: id, link: 'index.html'}; }
@@ -126,8 +126,10 @@
         return `<div class="hw${done===a.items.length?' hw-done':''}${late?' hw-late':''}"><div class="hw-top"><b>${esc(a.title)}</b>
           <span class="hw-due">${a.due ? `Due ${esc(fmt(a.due))} · <span class="hw-left">${esc(left(a.due))}</span>` : 'No deadline'}</span></div>
           ${a.note ? `<p class="hw-note">${esc(a.note)}</p>` : ''}
-          <div class="hw-items">${a.items.map(i => { const b = best(i), x = info(i);
-            return `<a class="hw-item${b?' ok':''}" href="${esc(x.link)}">${b ? '✓' : '○'} ${esc(x.label)}${b ? ` <span class="hw-score">${b.score}/${b.total}</span>` : ''}</a>`; }).join('')}</div>
+          ${(() => { const groups = [];   // one line per lesson, its activities side by side
+            a.items.forEach(i => { const x = info(i), g = x.group || ''; let G = groups.find(y => y.g === g); if(!G){ G = {g, items: []}; groups.push(G); } G.items.push(i); });
+            return groups.map(G => `<div class="hw-les">${G.g ? `<span class="hw-lt">${esc(G.g)}</span>` : ''}<div class="hw-items">${G.items.map(i => { const b = best(i), x = info(i);
+              return `<a class="hw-item${b?' ok':''}" href="${esc(x.link)}">${b ? '✓' : '○'} ${esc(x.name || x.label)}${b ? ` <span class="hw-score">${b.score}/${b.total}</span>` : ''}</a>`; }).join('')}</div></div>`).join(''); })()}
           <p class="hw-prog">${done} / ${a.items.length} done${offline ? ' · ⚠ offline' : ''}</p></div>`; }).join('')}</div>`;
     }
     box.innerHTML = `<div class="hw-head"><h2 class="hw-h">📌 My homework</h2>${me}</div>${body}`;
