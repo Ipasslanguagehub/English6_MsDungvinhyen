@@ -198,13 +198,17 @@ section.panel{scroll-margin-top:64px}
 
 /* ACTIVITY 4: listen and say */
 .sayhead{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
-.sayhead button.on{background:var(--gold);color:#0E4D64}
+.sayhead{display:grid;grid-template-columns:28px minmax(320px,1fr) 1.5fr;gap:10px;align-items:end;color:var(--muted);font-size:.9em}
+.sayhead b:first-child{grid-column:2}
+.spair{display:grid;grid-template-columns:28px minmax(320px,1fr) 1.5fr;gap:10px;align-items:stretch;margin:10px 0}
+.snum{font-weight:900;color:var(--gold);font-size:1.2em;padding-top:12px;text-align:center}
+@media(max-width:700px){.sayhead{display:none}.spair{grid-template-columns:1fr;gap:6px;border-top:2px solid #ffffff22;padding-top:8px}.snum{text-align:left;padding:0}}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .srow{background:var(--card2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .srow .top{display:flex;align-items:center;gap:10px}
 .srow img{width:54px;height:54px;object-fit:cover;border-radius:10px;border:2px solid #fff;flex:none}
 .srow .txt{font-weight:800;font-size:1.15em;flex:1}
-.srow.sent .txt{font-size:1.05em;font-weight:700}
+.srow.ssent .txt{font-size:1.05em;font-weight:700}
 .srow .tick{font-size:1.5em;min-width:1.4em;text-align:center}
 .srow .btns{display:flex;gap:6px;flex-wrap:wrap}
 .srow .btns button{padding:.4em .8em;font-size:.95em}
@@ -270,10 +274,9 @@ section.panel{scroll-margin-top:64px}
   <h2>🗣️ Activity 4 · Listen and say</h2>
   <p class="hint">Press 🔊 and listen. Then press 🎤 and say it. You get a ✔ when the computer hears it clearly. ▶ Hear yourself to check.</p>
   <div id="speechNote" class="hide"></div>
-  <div class="sayhead"><button class="btn-ghost on" id="sayTabW" onclick="sayTab('w')">A · Words</button><button class="btn-ghost" id="sayTabS" onclick="sayTab('s')">B · Sentences</button>
-    <span class="feedback" id="fbS" style="margin:0 0 0 auto"></span></div>
-  <div class="sgrid" id="sayW"></div>
-  <div class="sgrid hide" id="sayS" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))"></div>
+  <div style="text-align:right"><span class="feedback" id="fbS" style="margin:0"></span></div>
+  <div class="sayhead"><b>Word</b><b>Sentence with the word</b></div>
+  <div id="sayList"></div>
 </section>
 
 <section class="panel" id="a3">
@@ -731,7 +734,7 @@ function judgeSay(it,heard){
 function sayRow(it){
   const img=it.kind==="w"?`<img src="${IMG[it.w]}" alt="">`:"";
   const txt=it.kind==="s"?escH(it.text).replace(new RegExp("\\b("+it.w+")\\b","i"),"<u>$1</u>"):escH(it.text);
-  return `<div class="srow ${it.kind==="s"?"sent":""}" id="r_${it.id}"><div class="top">${img}<div class="txt">${txt}</div><div class="tick" id="t_${it.id}"></div></div>
+  return `<div class="srow ${it.kind==="s"?"ssent":""}" id="r_${it.id}"><div class="top">${img}<div class="txt">${txt}</div><div class="tick" id="t_${it.id}"></div></div>
     <div class="btns"><button class="btn-sky" onclick="sayW(${JSON.stringify(it.text).replace(/"/g,"&quot;")})">🔊 Listen</button>
     <button class="rec" id="m_${it.id}" onclick="sayRec('${it.id}')">🎤 Say it</button>
     <button class="btn-ghost" id="p_${it.id}" onclick="sayPlay('${it.id}')" disabled style="opacity:.5">▶ Hear myself</button>
@@ -740,10 +743,8 @@ function sayRow(it){
 }
 function buildSay(){
   if(!SR){$("speechNote").classList.remove("hide");$("speechNote").textContent="Tip: open this page in Chrome or Edge so the computer can check you. You can still record and hear yourself, then press ✔ when you said it well.";}
-  $("sayW").innerHTML=SAYITEMS.filter(x=>x.kind==="w").map(sayRow).join("");
-  $("sayS").innerHTML=SAYITEMS.filter(x=>x.kind==="s").map(sayRow).join("");
+  $("sayList").innerHTML=WORDS.map((w,k)=>`<div class="spair"><span class="snum">${k+1}</span>${sayRow(SAYITEMS.find(x=>x.id==="w_"+w))}${sayRow(SAYITEMS.find(x=>x.id==="s_"+w))}</div>`).join("");
 }
-function sayTab(k){$("sayW").classList.toggle("hide",k!=="w");$("sayS").classList.toggle("hide",k!=="s");$("sayTabW").classList.toggle("on",k==="w");$("sayTabS").classList.toggle("on",k==="s")}
 function sayMark(id,score,heard){
   const prev=SAYRES[id];if(!prev||score>prev.score)SAYRES[id]={score,heard};
   const best=SAYRES[id].score;
