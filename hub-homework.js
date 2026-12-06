@@ -5,7 +5,7 @@
 // "Results") of the teacher's Google Sheet, through the Apps Script in that sheet (kept private – not in this repository).
 (function(){
   // TEACHER: the Web app link of the script in your Google Sheet (Deploy → Web app). It ends with /exec
-  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwRzG8c9foZgtZrnZFgpf0nP6SmoMQg3PnKr9qyT2BdzqVZMWSS2y4HHmbzAOxb6tPMAQ/exec';
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwre8FwU5P9XxmYTj4ZsoIjA5x4dhyMzCnsn9C5hcl4fMVEFtdO5fseGbxjcaBfdTWWjw/exec';
   const URL_ = SHEET_URL;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const SKEY = 'hub_student', CACHE = 'hub_asg_cache_v1';
