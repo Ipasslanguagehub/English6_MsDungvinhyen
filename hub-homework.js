@@ -39,7 +39,7 @@
   function catalogue(){
     const list = [];
     LESSONS.forEach(L => Object.entries(L.acts).forEach(([k, name]) => list.push({
-      id: `${L.key}:${k}`, group: L.title, name, label: `${L.title} · ${name}`, link: L.file })));
+      id: `${L.key}:${k}`, group: L.title, name, label: `${L.title} · ${name}`, link: `${L.file}#${k}` })));   // #k opens that activity directly
     return list;
   }
   function info(id){ return catalogue().find(x => x.id === id) || {label: id, link: 'index.html'}; }

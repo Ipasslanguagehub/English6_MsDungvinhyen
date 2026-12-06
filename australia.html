@@ -196,7 +196,7 @@ section.panel{scroll-margin-top:64px}
 .fq .why b{color:#B85042}
 @media(max-width:600px){.fq .opts{grid-template-columns:1fr}.pitch{height:240px}.ball{top:180px}}
 </style>
-<script src="hub-homework.js?v=1796517695"></script>
+<script src="hub-homework.js?v=1796518023"></script>
 </head>
 <body>
 <div class="wrap">
@@ -772,7 +772,8 @@ function showSec(id){if(!SECS.includes(id))return;SECS.forEach(s=>$(s).classList
   document.querySelectorAll("#anav a[href^='#']").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
   try{stopAudio()}catch(e){}window.scrollTo({top:0,behavior:"smooth"})}
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const id=a.getAttribute("href").slice(1);if(SECS.includes(id)){e.preventDefault();showSec(id)}});
-showSec(GATE.done()?"game":"slides");
+{const h=decodeURIComponent(location.hash.slice(1));showSec(SECS.includes(h)?h:(GATE.done()?"game":"slides"))}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(SECS.includes(h))showSec(h)});
 
 HubHW.lessonBar();
 </script>

@@ -309,7 +309,7 @@ slideR();
 <a href="index.html" id="hubHome" title="Home" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#2f6fdf;color:#fff;font:700 15px/1 'Segoe UI',Arial,sans-serif;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px #0005">🏠 Home</a>
 <!-- My homework: send scores + answers of assigned activities to the teacher page -->
 <script src="word-quest.js?v=1796485039"></script>
-<script src="hub-homework.js?v=1796517695"></script>
+<script src="hub-homework.js?v=1796518023"></script>
 <script>
 (function(){
   HubHW.lessonBar();
@@ -343,6 +343,9 @@ slideR();
     next: {label: "Next: 1. Match ›", go: () => nav.querySelector('button[data-t="m"]').click()}});
   // "Start the activities" after the slides opens the game first (until it has been played once)
   const sgo = document.getElementById("sgo"); if(sgo) sgo.onclick = () => (WordQuest.played("jungle") ? nav.querySelector('button[data-t="m"]') : wqBtn).click();
+  // open the activity named in the link (e.g. jungle.html#g) – used by the homework buttons
+  { const h = decodeURIComponent(location.hash.slice(1)), t = h === "game" ? "wq" : h === "slides" ? "sl" : h;
+    const btn = t && nav.querySelector(`button[data-t="${t}"]`); if(btn) setTimeout(() => btn.click(), 200); }
   const orig = send;
   send = function(k, status){
     orig.apply(this, arguments);
