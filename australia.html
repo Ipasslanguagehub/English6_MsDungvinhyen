@@ -195,15 +195,34 @@ section.panel{scroll-margin-top:64px}
 .fq .why{margin-top:10px;font-size:.98em;color:#335}
 .fq .why b{color:#B85042}
 @media(max-width:600px){.fq .opts{grid-template-columns:1fr}.pitch{height:240px}.ball{top:180px}}
+
+/* ACTIVITY 4: listen and say */
+.sayhead{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.sayhead button.on{background:var(--gold);color:#0E4D64}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.srow{background:var(--card2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.srow .top{display:flex;align-items:center;gap:10px}
+.srow img{width:54px;height:54px;object-fit:cover;border-radius:10px;border:2px solid #fff;flex:none}
+.srow .txt{font-weight:800;font-size:1.15em;flex:1}
+.srow.sent .txt{font-size:1.05em;font-weight:700}
+.srow .tick{font-size:1.5em;min-width:1.4em;text-align:center}
+.srow .btns{display:flex;gap:6px;flex-wrap:wrap}
+.srow .btns button{padding:.4em .8em;font-size:.95em}
+.rec{background:#E07B39;color:#fff}.rec.on{background:#e05a5a;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #e05a5a44}}
+.srow .heard{font-size:.92em;color:var(--muted);min-height:1.2em}
+.srow .heard .ok{color:#6FD3A8}.srow .heard .bad{color:#FFB0A0}
+.srow.done{outline:2px solid #6FD3A8}
+#speechNote{background:#fff3cd;color:#5c4400;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:600}
 </style>
-<script src="hub-homework.js?v=1796518023"></script>
+<script src="hub-homework.js?v=1796483207"></script>
 </head>
 <body>
 <div class="wrap">
 <header><div class="em">🦘</div><div><h1>Lesson 6 · Australia</h1><div class="hint" style="margin:0">Learn the new words</div></div></header>
 
 <nav class="anav" id="anav">
-  <a href="index.html" class="home">🏠 Home</a><a href="#slides">📖 Slides</a><a href="#game">1 Game<span class="sc" id="scG"></span></a><a href="#a1">2 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">3 Listen<span class="sc" id="sc2"></span></a><a href="#a3">4 Spell<span class="sc" id="sc3"></span></a><a href="#video">5 Video<span class="sc" id="sc4"></span></a><a href="#foot">6 Football<span class="sc" id="scF"></span></a>
+  <a href="index.html" class="home">🏠 Home</a><a href="#slides">📖 Slides</a><a href="#game">1 Game<span class="sc" id="scG"></span></a><a href="#a1">2 Meaning<span class="sc" id="sc1"></span></a><a href="#a2">3 Listen<span class="sc" id="sc2"></span></a><a href="#say">4 Say<span class="sc" id="scS"></span></a><a href="#a3">5 Spell<span class="sc" id="sc3"></span></a><a href="#video">6 Video<span class="sc" id="sc4"></span></a><a href="#foot">7 Football<span class="sc" id="scF"></span></a>
 </nav>
 <section class="panel" id="slides">
   <div class="slideBar">
@@ -247,8 +266,18 @@ section.panel{scroll-margin-top:64px}
   <div class="feedback" id="fb2"></div>
 </section>
 
+<section class="panel" id="say">
+  <h2>🗣️ Activity 4 · Listen and say</h2>
+  <p class="hint">Press 🔊 and listen. Then press 🎤 and say it. You get a ✔ when the computer hears it clearly. ▶ Hear yourself to check.</p>
+  <div id="speechNote" class="hide"></div>
+  <div class="sayhead"><button class="btn-ghost on" id="sayTabW" onclick="sayTab('w')">A · Words</button><button class="btn-ghost" id="sayTabS" onclick="sayTab('s')">B · Sentences</button>
+    <span class="feedback" id="fbS" style="margin:0 0 0 auto"></span></div>
+  <div class="sgrid" id="sayW"></div>
+  <div class="sgrid hide" id="sayS" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))"></div>
+</section>
+
 <section class="panel" id="a3">
-  <h2>✍️ Activity 4 · Spell the word</h2>
+  <h2>✍️ Activity 5 · Spell the word</h2>
   <p class="hint">Read the meaning. The first letter is given – type the rest of the word. Then press <b>Check</b>.</p>
   <div id="list3"></div>
   <div class="row" style="margin-top:12px"><button class="btn-gold" onclick="check3()">✔ Check</button><button class="btn-ghost" onclick="build3()">↺ Try again</button></div>
@@ -256,7 +285,7 @@ section.panel{scroll-margin-top:64px}
 </section>
 
 <section class="panel" id="video">
-  <h2>🎬 Activity 5 · Watch, then choose</h2>
+  <h2>🎬 Activity 6 · Watch, then choose</h2>
   <div class="vstep"><b>Step 1 · Watch the video.</b> Watch the whole video on YouTube. Listen for facts about Australia: the coast, the biggest desert, the highest mountain, animals and Sydney.
     <a class="ytopen" id="ytBtn" href="https://www.youtube.com/watch?v=JXW6FYR-c_w" target="_blank" rel="noopener">▶ Watch the video on YouTube</a></div>
   <div class="vstep" id="step2"><b>Step 2 · Choose the correct word.</b> Come back here after the video. Tap the correct word in each sentence, then press <b>Check</b>.
@@ -268,7 +297,7 @@ section.panel{scroll-margin-top:64px}
   <div class="vstep" id="step2lock">🔒 Step 2 opens after you press <b>▶ Watch the video on YouTube</b>.</div>
 </section>
 <section class="panel" id="foot">
-  <h2>⚽ Activity 6 · Penalty shootout – Australia quiz</h2>
+  <h2>⚽ Activity 7 · Penalty shootout – Australia quiz</h2>
   <p class="hint">8 questions about the reading text "Australia". Answer correctly, then choose where to shoot: <b>left, middle or right</b>. Can you beat the goalkeeper? 🧤</p>
   <div class="fwrap" id="fbox"></div>
   <div class="feedback" id="fbF"></div>
@@ -669,6 +698,84 @@ function gEnd(){
 }
 gStartScreen();
 
+/* ---- Activity 4: listen and say (words + short sentences) ---- */
+const SAYS={
+ Australia:"Australia is a very big country.",
+ Australian:"Jack is Australian.",
+ world:"There are many countries in the world.",
+ island:"Tasmania is an island.",
+ coast:"Many people live on the coast.",
+ city:"Sydney is a big city.",
+ bridge:"We can climb the bridge.",
+ desert:"The desert is hot and dry.",
+ kangaroo:"A kangaroo can jump very far.",
+ koala:"The koala lives in a tree.",
+ emu:"An emu can run very fast."
+};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SAYITEMS=[...WORDS.map(w=>({id:"w_"+w,kind:"w",w,text:w})),...WORDS.map(w=>({id:"s_"+w,kind:"s",w,text:SAYS[w]}))];
+const SAYRES={},SAYCLIP={};
+const normS=s=>String(s).toLowerCase().replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const near=(x,y)=>x===y||x===y+"s"||(y.length>=4&&lev(x,y)<=(y.length>=7?2:1));
+const SMALL=["a","an","the","is","are","on","in","we","can"];
+function judgeSay(it,heard){
+  const h=normS(heard).split(" ").filter(Boolean);if(!h.length)return 0;
+  if(it.kind==="w"){const target=normS(it.text).split(" ");return target.every(tw=>h.some(x=>near(x,tw)))?1:0}
+  const target=normS(it.text).split(" ").filter(x=>!SMALL.includes(x));
+  const got=target.filter(tw=>h.some(x=>near(x,tw))).length/target.length;
+  const key=h.some(x=>near(x,normS(it.w).split(" ")[0]));
+  return key&&got>=.75?1:got>=.5?.5:0;
+}
+function sayRow(it){
+  const img=it.kind==="w"?`<img src="${IMG[it.w]}" alt="">`:"";
+  const txt=it.kind==="s"?escH(it.text).replace(new RegExp("\\b("+it.w+")\\b","i"),"<u>$1</u>"):escH(it.text);
+  return `<div class="srow ${it.kind==="s"?"sent":""}" id="r_${it.id}"><div class="top">${img}<div class="txt">${txt}</div><div class="tick" id="t_${it.id}"></div></div>
+    <div class="btns"><button class="btn-sky" onclick="sayW(${JSON.stringify(it.text).replace(/"/g,"&quot;")})">🔊 Listen</button>
+    <button class="rec" id="m_${it.id}" onclick="sayRec('${it.id}')">🎤 Say it</button>
+    <button class="btn-ghost" id="p_${it.id}" onclick="sayPlay('${it.id}')" disabled style="opacity:.5">▶ Hear myself</button>
+    ${SR?"":`<button class="btn-ghost" onclick="sayTick('${it.id}')">✔ I said it</button>`}</div>
+    <div class="heard" id="h_${it.id}"></div></div>`;
+}
+function buildSay(){
+  if(!SR){$("speechNote").classList.remove("hide");$("speechNote").textContent="Tip: open this page in Chrome or Edge so the computer can check you. You can still record and hear yourself, then press ✔ when you said it well.";}
+  $("sayW").innerHTML=SAYITEMS.filter(x=>x.kind==="w").map(sayRow).join("");
+  $("sayS").innerHTML=SAYITEMS.filter(x=>x.kind==="s").map(sayRow).join("");
+}
+function sayTab(k){$("sayW").classList.toggle("hide",k!=="w");$("sayS").classList.toggle("hide",k!=="s");$("sayTabW").classList.toggle("on",k==="w");$("sayTabS").classList.toggle("on",k==="s")}
+function sayMark(id,score,heard){
+  const prev=SAYRES[id];if(!prev||score>prev.score)SAYRES[id]={score,heard};
+  const best=SAYRES[id].score;
+  $("t_"+id).textContent=best>=1?"✔":best>0?"…":"";$("t_"+id).style.color=best>=1?"#6FD3A8":"#F2A65A";
+  $("r_"+id).classList.toggle("done",best>=1);
+  const n=Object.values(SAYRES).filter(r=>r.score>=1).length,m=SAYITEMS.length;
+  const f=$("fbS");f.className="feedback "+(n===m?"ok":"");f.textContent=`✔ ${n}/${m}`;const sc=$("scS");if(sc)sc.textContent=n+"/"+m;
+  clearTimeout(window._sayT);window._sayT=setTimeout(()=>sendHW("say",n,m,SAYITEMS.map((it,k)=>({q:k+1,s:it.text,a:SAYRES[it.id]?SAYRES[it.id].heard:"",ok:!!(SAYRES[it.id]&&SAYRES[it.id].score>=1),c:it.text}))),1500);
+}
+function sayTick(id){sayMark(id,1,"(ticked by student)")}
+function sayPlay(id){if(SAYCLIP[id]){stopAudio();new Audio(SAYCLIP[id]).play()}}
+async function sayRec(id){
+  const it=SAYITEMS.find(x=>x.id===id),btn=$("m_"+id),hd=$("h_"+id);if(btn.classList.contains("on"))return;
+  try{speechSynthesis.cancel()}catch(e){}
+  btn.classList.add("on");btn.textContent="● Listening…";hd.textContent="";
+  let stream=null,mr=null,chunks=[];
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);mr.ondataavailable=e=>chunks.push(e.data);
+    mr.onstop=()=>{SAYCLIP[id]=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));const p=$("p_"+id);p.disabled=false;p.style.opacity=1;stream.getTracks().forEach(t=>t.stop())};mr.start()}
+  catch(e){hd.textContent="Please allow the microphone.";}
+  const stop=()=>{btn.classList.remove("on");btn.textContent="🎤 Say it";if(mr&&mr.state==="recording")mr.stop()};
+  if(!SR){setTimeout(stop,it.kind==="w"?2500:4500);return}
+  const r=new SR();r.lang="en-GB";r.maxAlternatives=5;r.interimResults=false;
+  r.onresult=e=>{let best=-1,said="";for(const alt of e.results[0]){const s=judgeSay(it,alt.transcript);if(s>best){best=s;said=alt.transcript}}
+    sayMark(id,best,said);
+    hd.innerHTML=`I heard: <i>"${escH(said)}"</i> – ${best>=1?"<span class='ok'>✔ Great!</span>":best>0?"<span class='bad'>Almost! Listen again and say every word.</span>":"<span class='bad'>Try again. Press 🔊 and listen first.</span>"}`};
+  r.onerror=e=>{hd.textContent=e.error==="no-speech"?"I didn't hear you. Speak a bit louder.":e.error==="not-allowed"?"Please allow the microphone.":"The speech check isn't working here. You can still hear yourself."};
+  r.onend=stop;
+  try{r.start()}catch(e){stop()}
+  setTimeout(()=>{try{r.stop()}catch(e){}},it.kind==="w"?4000:7000);
+}
+buildSay();
+
 /* ---- Activity 6: penalty shootout quiz (reading text "Australia") ---- */
 const FQ=[
  {q:"Where do a lot of people in Australia live?",o:["by the coast","in the desert","in the mountains"],why:"A lot of people in Australia live <b>by the coast</b>. They like surfing and going to the beach."},
@@ -738,7 +845,7 @@ $("slides").prepend(gateBox);
 const GATE=HubHW.slidesGate({key:"australia",total:WORDS.length,state:()=>[sIdx,sStep,STEPS],onChange:(n,t,done)=>drawGate(n,t,done)});
 function drawGate(n,t,done){
   const ok=done||GATE.done();
-  ["game","a1","a2","a3","video","foot"].forEach(id=>{const sec=$(id);sec.classList.toggle("locked",!ok);let m=sec.querySelector(".lockmsg");
+  ["game","a1","a2","say","a3","video","foot"].forEach(id=>{const sec=$(id);sec.classList.toggle("locked",!ok);let m=sec.querySelector(".lockmsg");
     if(!ok&&!m){m=document.createElement("div");m.className="lockmsg";sec.prepend(m)}if(m)m.innerHTML=ok?"":`🔒 Watch all the slides first (${n}/${t}).${n?'<br>Still to see: slide '+GATE.missing().join(', ')+'.':''}<br><a href="#slides">📖 Go to the slides</a>`;if(ok&&m)m.remove()});
   if(ok){gateBox.style.background="#d9f2e1";gateBox.style.color="#1f5c3a";gateBox.textContent="✅ Slides done – the activities are open!";return}
   gateBox.textContent=`🔒 First time here? Learn the words first: go through ALL the slides to the end of each one (${n}/${t} done${n?' – still to see: slide '+GATE.missing().join(', '):''}). Then the activities open.`;
@@ -767,7 +874,7 @@ function checkW(){
 buildW();drawSteps();
 
 /* ---- tabs: show one part at a time ---- */
-const SECS=["slides","game","a1","a2","a3","video","foot"];
+const SECS=["slides","game","a1","a2","say","a3","video","foot"];
 function showSec(id){if(!SECS.includes(id))return;SECS.forEach(s=>$(s).classList.toggle("off",s!==id));
   document.querySelectorAll("#anav a[href^='#']").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
   try{stopAudio()}catch(e){}window.scrollTo({top:0,behavior:"smooth"})}
