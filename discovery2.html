@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery 2 · Ipass Language Hub</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#1d2640;--muted:#5b6785;--line:#e3e8f2;--brand:#2f6fdf}
+@media (prefers-color-scheme:dark){:root{--bg:#10162a;--card:#1a2340;--ink:#eef2fb;--muted:#a8b3d1;--line:#2a3560}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--brand);font-weight:700;text-decoration:none}
+.top h1{margin:0;font-size:1.25em}
+.top .btn{background:var(--brand);color:#fff;border-radius:999px;padding:.45em 1em}
+.book{flex:1;width:100%;min-height:75vh;border:0}
+.fallback{padding:14px 18px;color:var(--muted);font-size:.95em}
+.fallback a{color:var(--brand);font-weight:700}
+</style>
+</head>
+<body>
+  <div class="top">
+    <a href="index.html">🏠 Home</a>
+    <h1>📖 Discovery 2</h1>
+    <a class="btn" href="https://cec.com.vn/book/dis2/" target="_blank" rel="noopener">Open in a new tab ↗</a>
+  </div>
+  <iframe class="book" src="https://cec.com.vn/book/dis2/" title="Discovery 2 flipbook" allowfullscreen></iframe>
+  <p class="fallback">If the book does not show above, <a href="https://cec.com.vn/book/dis2/" target="_blank" rel="noopener">open Discovery 2 in a new tab</a>.</p>
+</body>
+</html>
