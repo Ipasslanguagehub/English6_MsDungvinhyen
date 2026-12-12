@@ -179,7 +179,7 @@ function initG(){rs('g');score.g=0;show('g');chip=null;msg('#gm','');$('#ge').in
   li.append(W[i].s[0],g,W[i].s[1]);$('#gs').appendChild(li)})}
 
 /* ===== collecting results for the teacher ===== */
-const LOG_URL='https://script.google.com/macros/s/AKfycbyIIRRe3asyCxMBZuozL0BgMXxFsMC8jTtoYhXQeU90QbgOhzoyJs3uLWC1NgB2hV_kpQ/exec'; /* paste the Google Apps Script web app URL between the quotes; leave empty to switch collecting off */
+const LOG_URL='https://script.google.com/macros/s/AKfycby-HKvdNDWTYU6fKARA_vFxhsCuVsG79R2h9LsmfSVfymMQJV149EpZDLduG0C9Xg_S/exec'; /* paste the Google Apps Script web app URL between the quotes; leave empty to switch collecting off */
 const ACT={m:'1 Match',l:'2 Missing letters',g:'3 Fill the gap',s:'4 Say the word',q:'5 Listen and choose',f:'6 Finish the sentence'};
 let who={n:'',c:''};try{who=JSON.parse(localStorage.getItem('jwho'))||who}catch(e){}
 const st={},rs=k=>st[k]={t0:Date.now(),w:{},sent:0,pl:0};

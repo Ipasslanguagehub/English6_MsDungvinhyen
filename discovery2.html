@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discovery 2 · Ipass Language Hub</title>
+<title>Discovery 2 · Unit 1 · Ipass Language Hub</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#1d2640;--muted:#5b6785;--line:#e3e8f2;--brand:#2f6fdf}
 @media (prefers-color-scheme:dark){:root{--bg:#10162a;--card:#1a2340;--ink:#eef2fb;--muted:#a8b3d1;--line:#2a3560}}
@@ -13,18 +13,56 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Ari
 .top a{color:var(--brand);font-weight:700;text-decoration:none}
 .top h1{margin:0;font-size:1.25em}
 .top .btn{background:var(--brand);color:#fff;border-radius:999px;padding:.45em 1em}
-.book{flex:1;width:100%;min-height:75vh;border:0}
-.fallback{padding:14px 18px;color:var(--muted);font-size:.95em}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.nav button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.45em 1.1em;background:var(--brand);color:#fff;cursor:pointer}
+.nav button:disabled{background:var(--muted);cursor:default;opacity:.5}
+.nav .pg{font-weight:700;min-width:7em;text-align:center}
+.nav .dots{display:flex;gap:6px}
+.nav .dots button{background:var(--line);color:var(--ink);padding:.3em .7em}
+.nav .dots button.on{background:var(--brand);color:#fff}
+.book{flex:1;width:100%;min-height:75vh;border:0;background:#fff}
+.fallback{padding:14px 18px;color:var(--muted);font-size:.95em;text-align:center}
 .fallback a{color:var(--brand);font-weight:700}
 </style>
 </head>
 <body>
   <div class="top">
     <a href="index.html">🏠 Home</a>
-    <h1>📖 Discovery 2</h1>
-    <a class="btn" href="https://cec.com.vn/book/dis2/" target="_blank" rel="noopener">Open in a new tab ↗</a>
+    <h1>📖 Discovery 2 · Unit 1</h1>
+    <a class="btn" href="https://cec.com.vn/book/dis2/" target="_blank" rel="noopener">Open full book ↗</a>
   </div>
-  <iframe class="book" src="https://cec.com.vn/book/dis2/" title="Discovery 2 flipbook" allowfullscreen></iframe>
-  <p class="fallback">If the book does not show above, <a href="https://cec.com.vn/book/dis2/" target="_blank" rel="noopener">open Discovery 2 in a new tab</a>.</p>
+  <div class="nav">
+    <button id="prev">‹ Previous</button>
+    <span class="pg" id="pg"></span>
+    <button id="next">Next ›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+  <iframe class="book" id="view" title="Discovery 2 Unit 1 pages"></iframe>
+  <p class="fallback">If the pages do not show, <a href="https://cec.com.vn/book/dis2/" target="_blank" rel="noopener">open Discovery 2 in a new tab</a>.</p>
+<script>
+/* Unit 1 = book pages 10 to 16 */
+const FIRST = 10, LAST = 16;
+const BASE = "https://cec.com.vn/book/dis2/files/basic-html/page";
+let cur = FIRST;
+const view = document.getElementById("view"), pg = document.getElementById("pg");
+const prev = document.getElementById("prev"), next = document.getElementById("next"), dots = document.getElementById("dots");
+for (let n = FIRST; n <= LAST; n++) {
+  const b = document.createElement("button");
+  b.textContent = n; b.dataset.n = n;
+  b.onclick = () => show(n);
+  dots.appendChild(b);
+}
+function show(n) {
+  cur = Math.min(LAST, Math.max(FIRST, n));
+  view.src = BASE + cur + ".html";
+  pg.textContent = "Page " + cur + " of " + LAST;
+  prev.disabled = cur === FIRST;
+  next.disabled = cur === LAST;
+  dots.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.n === cur));
+}
+prev.onclick = () => show(cur - 1);
+next.onclick = () => show(cur + 1);
+show(FIRST);
+</script>
 </body>
 </html>
