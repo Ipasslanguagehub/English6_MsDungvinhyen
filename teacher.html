@@ -38,6 +38,10 @@ label.f{display:grid;gap:4px;font-weight:700;font-size:14.5px}
 .allbox{display:flex;align-items:center;gap:8px;cursor:pointer}
 .allbox input{width:20px;height:20px;accent-color:var(--brand,#2f6fdf);cursor:pointer}
 .allbox small{font-weight:400;opacity:.7;font-size:13px}
+/* already given in another homework */
+.opt.given{border-style:dashed;border-color:var(--green)}
+.gtag{display:inline-block;border-radius:999px;padding:0 7px;margin-left:4px;font:700 11.5px Nunito,sans-serif;background:light-dark(#dcf5e6,#1e3d2c);color:var(--green);white-space:nowrap}
+.givennote{font-size:14px;opacity:.8;margin:8px 0 0}
 .opt{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:14.5px;user-select:none}
 .opt:has(input:checked){border-color:var(--blue);background:var(--tint)}
 .opt input{margin:0}
@@ -221,8 +225,8 @@ $('alist').onclick = async e => {
 // ---------- create / edit ----------
 const CAT = Assign.catalogue();
 function drawPicker(sel){
-  const groups = [...new Set(CAT.map(c => c.group))];
-  $('picker').innerHTML = groups.map(g => {
+  const groups = [...new Set(CAT.map(c => c.group))], G = givenMap();
+  $('picker').innerHTML = `<p class="givennote"><span class="gtag">✓ 12 Dec</span> = already given in another homework (the date it started). Point at it to see which one. You can still tick it.</p>` + groups.map(g => {
     const items = CAT.filter(c => c.group === g);
     let body;
     if(g === 'Grammar'){
@@ -233,9 +237,19 @@ function drawPicker(sel){
     } else body = `<div class="opts">${items.map(c => opt(c, c.name || c.label)).join('')}</div>`;
     return `<div class="pick"><h3><label class="allbox" title="Tick to give every activity of this lesson"><input type="checkbox" class="all"> ${esc(g)} <small>(all)</small></label><button class="btn ghost sm" type="button" data-none="${esc(g)}">Clear</button></h3>${body}</div>`;
   }).join('');
-  function opt(c, text){ return `<label class="opt"><input type="checkbox" class="it" value="${esc(c.id)}" ${sel.has(c.id)?'checked':''}>${esc(text)}</label>`; }
+  function opt(c, text){ const g = G[c.id]; return `<label class="opt${g ? ' given' : ''}"${g ? ` title="${esc(gTitle(g))}"` : ''}><input type="checkbox" class="it" value="${esc(c.id)}" ${sel.has(c.id)?'checked':''}>${esc(text)}${gTag(g)}</label>`; }
   syncAll(); count();
 }
+// activities already given in other homework (not the one being edited): id -> [assignment], newest first
+function givenMap(){
+  const m = {};
+  list.filter(a => a.id !== editing).forEach(a => new Set(a.items || []).forEach(i => (m[i] = m[i] || []).push(a)));
+  Object.values(m).forEach(v => v.sort((x, y) => new Date(y.start) - new Date(x.start)));
+  return m;
+}
+const dshort = d => d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short'}) : '?';
+const gTitle = g => 'Already given:\n' + g.map(a => `• ${a.title} – class ${a.cls}, ${dshort(a.start)}`).join('\n');
+const gTag = g => g && g.length ? ` <span class="gtag">✓ ${dshort(g[0].start)}${g.length > 1 ? ' ×' + g.length : ''}</span>` : '';
 // the box next to a lesson name ticks / unticks all its activities; it shows ✓ when all are ticked, – when some are
 function syncAll(){ $('picker').querySelectorAll('.pick').forEach(p => { const its = [...p.querySelectorAll('input.it')], n = its.filter(i => i.checked).length, a = p.querySelector('input.all'); if(!a) return; a.checked = n === its.length && n > 0; a.indeterminate = n > 0 && n < its.length; }); }
 let dirty = false;
