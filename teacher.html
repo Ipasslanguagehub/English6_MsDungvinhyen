@@ -94,6 +94,42 @@ dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
 .qbar{display:inline-block;height:10px;border-radius:6px;background:var(--green);vertical-align:middle;margin-right:6px}
 .qbar.bad{background:var(--coral)}
 .wrong{font-size:14px;color:var(--soft)}
+/* 👥 Students */
+.stu-add{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0 4px}
+.stu-add label{display:grid;gap:4px;font-weight:700;font-size:14.5px;flex:1 1 180px}
+table.stu{width:100%;border-collapse:collapse;font-size:15px}
+.stu th,.stu td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:middle}
+.stu th{font-size:13px;color:var(--soft)}
+.stu .pw{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.5px}
+.stu .acts{display:flex;gap:6px;flex-wrap:wrap}
+.stu .never{color:var(--coral);font-weight:700}
+/* 📝 Test design */
+#vTest .card{box-shadow:0 6px 0 rgba(0,0,0,.08)}
+#td h2{margin:0 0 6px}
+#td button{font:600 15px Fredoka,Nunito,sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--card);color:var(--ink);cursor:pointer}
+#td button.pri,#td button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#td button.del{border-color:transparent;color:var(--coral)}
+#td button:disabled{opacity:.6;cursor:default}
+#td input:not([type=checkbox]){width:100%}
+#td .inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#td .inline>input{flex:1 1 160px;width:auto}
+#td .pksec{border:2px solid var(--line);border-radius:14px;padding:4px 12px;margin:8px 0}
+#td .pksec>summary{cursor:pointer;padding:6px 2px;font-size:17px}
+#td .pkchips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}
+#td .pkc{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;padding:4px 10px;border:2px solid var(--line);border-radius:99px;cursor:pointer}
+#td .pkc input{width:18px;height:18px;margin:0}
+#td .pkc:has(input:checked){border-color:var(--blue);background:var(--tint);font-weight:700}
+#td .td-mini{padding:2px 10px;font-size:13px;margin-left:4px;border-radius:8px}
+#td .td-x{padding:0 4px;border:0;color:var(--coral);font-size:16px;line-height:1;background:none}
+#td .td-add{margin-top:8px;gap:6px}
+#td .td-sum{margin-top:12px;padding:10px 12px;background:var(--tint);border-radius:10px}
+#td .td-opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#td .td-opts label{display:grid;gap:4px;font-size:14px;flex:1;font-weight:700}
+#td .td-tools{align-items:center;gap:8px}
+.td-paper{background:#fff;color:#000;border:2px solid var(--line);border-radius:12px;padding:28px 34px;margin-top:8px;outline:none}
+.td-paper .tdp-test,.td-paper .tdp-key{font-family:"Times New Roman",Times,serif;font-size:17px;line-height:1.55;color:#000}
+.td-paper .tdp-l1,.td-paper .tdp-t,.td-paper .tdp-sub{text-align:center;margin:0}.td-paper .tdp-t{font-size:22px;color:#000}.td-paper .tdp-sub{font-style:italic;margin-bottom:8px}
+.td-paper .tdp-box{border:1px solid #000;padding:6px 10px;text-align:center}.td-paper .tdp-q{margin:4px 0}.td-paper .tdp-opt{margin:0 0 6px 28px}
+.td-paper .tdp-k{margin:2px 0}.td-paper .tdp-kt{font-size:19px;color:#000}.td-paper .tdp-src{color:#555;font-size:14px}.td-paper .tdp-key{margin-top:28px;border-top:1px dashed #999;padding-top:12px}
 </style>
 </head>
 <body>
@@ -106,7 +142,7 @@ dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
   <!-- login -->
   <div class="card" id="loginBox">
     <h2 style="margin-top:0">🔒 Teacher log-in</h2>
-    <p class="note">Type the teacher password you wrote in the script of your Google Sheet (the line <code>TEACHER_PASSWORD</code>).</p>
+    <p class="note">Type the teacher password you wrote in the script of your Google Sheet (the line <code>TEACHER_PASSWORD</code>, line 21).</p>
     <form class="row" id="loginForm"><input type="password" id="tpass" placeholder="Teacher password" autocomplete="current-password" required><button class="btn" type="submit">Log in</button></form>
     <div class="err" id="loginErr"></div>
   </div>
@@ -115,7 +151,25 @@ dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
     <div class="tabs" role="tablist">
       <button class="tab" type="button" data-v="list" aria-selected="true">📋 Homework</button>
       <button class="tab" type="button" data-v="edit" aria-selected="false">➕ New homework</button>
+      <button class="tab" type="button" data-v="students" aria-selected="false">👥 Students</button>
+      <button class="tab" type="button" data-v="test" aria-selected="false">📝 Test design</button>
     </div>
+
+    <!-- students -->
+    <div class="card" id="vStudents" hidden>
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">👥 Students</h2><button class="btn ghost sm" type="button" id="stuReload">↻ Refresh</button></div>
+      <p class="note">Students log in with their <b>name</b> and <b>password</b>. In the name, capital letters, spaces and Vietnamese accents don't matter (<i>nhat minh</i> = <i>Nhật Minh</i>). The password must be exactly the same.</p>
+      <form class="stu-add" id="stuForm">
+        <label>Student's name<input id="stuName" required maxlength="60" placeholder="e.g. Nhat Minh" autocomplete="off"></label>
+        <label>Password<input id="stuPass" required minlength="3" maxlength="40" autocomplete="off"></label>
+        <button class="btn green" type="submit">➕ Add student</button>
+      </form>
+      <p class="note" id="stuMsg"></p>
+      <div id="stuList"></div>
+    </div>
+
+    <!-- test design -->
+    <div id="vTest" hidden></div>
 
     <!-- list -->
     <div class="card" id="vList">
@@ -149,8 +203,8 @@ dialog.det{max-width:860px;width:94vw;max-height:88vh;overflow:auto}
       <p class="note" id="repMeta"></p>
       <div class="sumrow" id="repSum"></div>
       <div class="tbl-wrap"><table class="rep" id="repTable"></table></div>
-      <p class="note" id="repOld" hidden>ℹ To see each student's answers, put the new <b>sheet-script.gs (version 7)</b> into your Google Sheet and deploy a <b>New version</b>. Results done before that show the score only.</p>
-      <p class="note">👆 <b>Click a score</b> to see the student's answers (✓ right / ✗ wrong) for every try. Each cell = the student's best score · number of tries · <span class="late">⏰</span> = first done after the deadline. All students on your list in the Google Sheet script appear here.</p>
+      <p class="note" id="repOld" hidden>ℹ Only the score was saved for these results.</p>
+      <p class="note">👆 <b>Click a score</b> to see the student's answers (✓ right / ✗ wrong) for every try. Each cell = the student's best score · number of tries · <span class="late">⏰</span> = first done after the deadline. All students on the 👥 Students list appear here.</p>
       <div class="qa" id="repQs"></div>
     </div>
     <dialog class="det" id="detDlg"><div class="row" style="justify-content:space-between"><h2 style="margin:0" id="detTitle"></h2><button class="btn ghost sm" type="button" id="detClose">✕ Close</button></div><div id="detBody"></div></dialog>
@@ -168,13 +222,15 @@ function secretHelp(e){
 }
 window.ROLL_SPEAK_CONFIG = {aiUrl: "https://ielts082026.dothithanhdung.workers.dev"};</script>
 <script src="hub-homework.js?v=1796526779"></script>
+<script src="hub-words.js?v=4"></script>
+<script src="testdesign.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tpass = sessionStorage.getItem('t_pass') || '', list = [], editing = null, report = null;
 const NOTSET = 'The website is not connected to your Google Sheet yet. Put the homework script into the sheet, deploy it as a Web app and send the link to Claude.';
-const OLD = 'The Google Sheet that the Worker uses still has an OLD script (it does not know about assignments). Put the new sheet-script.gs (version 7) into THAT sheet and deploy a New version – or update SHEET_URL in Cloudflare to the link of the sheet that has version 7.';
+const OLD = 'Your Google Sheet still has an OLD script (it does not know about homework). Paste the English 6 sheet script (version 4) into the sheet, then Deploy → Manage deployments → ✏️ → New version.';
 const api = body => Assign.call({...body, tpass}).catch(e => { if(e.message === 'OLD_SCRIPT') throw new Error(OLD); if(e.message === 'NOT_SET') throw new Error(NOTSET); throw e; });
 const fmt = d => d ? new Date(d).toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '–';
 const local = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0,16); };
@@ -194,9 +250,12 @@ if(tpass) tryLogin(tpass);
 function view(v){
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
   $('vList').hidden = v !== 'list'; $('vEdit').hidden = v !== 'edit'; $('vReport').hidden = v !== 'report';
+  $('vStudents').hidden = v !== 'students'; $('vTest').hidden = v !== 'test';
+  if(v === 'students') loadStudents();
+  if(v === 'test'){ $('vTest').innerHTML = window.TD ? TD.html() : '<div class="card">Test design could not load. Reload the page.</div>'; if(window.TD) TD.after(); }
   window.scrollTo(0, 0);
 }
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => { if(!leaveEdit()) return; dirty = false; if(t.dataset.v === 'edit') openEdit(null); else view('list'); });
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { if(!leaveEdit()) return; dirty = false; if(t.dataset.v === 'edit') openEdit(null); else view(t.dataset.v); });
 
 // ---------- list ----------
 async function reloadList(){ $('listMsg').textContent = 'Loading…'; try{ list = (await api({type:'asg_all'})).assignments || []; $('listMsg').textContent = ''; drawList(); }catch(e){ $('listMsg').textContent = '❌ ' + e.message; } }
@@ -257,6 +316,7 @@ function count(){ const n = $('picker').querySelectorAll('input.it:checked').len
 $('picker').addEventListener('change', e => { if(e.target.classList.contains('all')) e.target.closest('.pick').querySelectorAll('input.it').forEach(i => i.checked = e.target.checked); dirty = true; syncAll(); count(); });
 $('aform').addEventListener('input', () => { dirty = true; });
 function msg(t, kind){ if(kind !== 'bad') $('saveHelp').innerHTML = ''; $('saveMsg').textContent = t; $('saveMsg').className = kind || ''; }
+window.toast = t => toast(t);
 function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 3500); }
 function leaveEdit(){ return !dirty || $('vEdit').hidden || confirm("You haven't saved this homework. Leave without saving?"); }
 window.addEventListener('beforeunload', e => { if(dirty && !$('vEdit').hidden){ e.preventDefault(); e.returnValue = ''; } });
@@ -385,6 +445,53 @@ $('csv').onclick = () => {
     .concat(rows.map(r => [r.name, ...r.cells.map(c => c ? `${c.best.score}/${c.best.total}${c.late?' (late)':''}` : ''), `${r.done}/${a.items.length}`].map(q).join(',')));
   const blob = new Blob(['﻿' + lines.join('\n')], {type:'text/csv'}), url = URL.createObjectURL(blob);
   const link = document.createElement('a'); link.href = url; link.download = a.title.replace(/[^\w\- ]+/g,'') + ' – report.csv'; link.click(); URL.revokeObjectURL(url);
+};
+
+// ---------- 👥 Students ----------
+const SITE = location.origin + location.pathname.replace(/teacher\.html$/, 'index.html');
+const randPass = () => { const w = ['cat','dog','sun','star','moon','fish','tree','bird','book','cake','frog','lion']; return w[Math.random()*w.length|0] + (100 + Math.random()*900|0); };
+let students = [];
+async function loadStudents(){
+  $('stuMsg').textContent = 'Loading…'; if(!$('stuPass').value) $('stuPass').value = randPass();
+  try{ students = (await api({type:'stu_list'})).students || []; $('stuMsg').textContent = ''; drawStudents(); }
+  catch(e){ $('stuMsg').textContent = '❌ ' + (/unknown type/.test(e.message) ? 'Your Google Sheet has an older script. Paste the English 6 sheet script (version 4) and deploy a New version.' : e.message); }
+}
+$('stuReload').onclick = loadStudents;
+const dd = d => d ? new Date(d).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+function drawStudents(){
+  const L = students.slice().sort((a,b) => a.name.localeCompare(b.name));
+  $('stuList').innerHTML = L.length ? `<p class="note"><b>${L.length}</b> student${L.length>1?'s':''} · <button class="btn ghost sm" type="button" data-copyall="1">📋 Copy all log-ins</button></p>
+    <div class="tbl-wrap" style="max-height:none"><table class="stu"><thead><tr><th>Name</th><th>Password</th><th>Last log-in</th><th>Homework done</th><th></th></tr></thead><tbody>${L.map(s => `<tr>
+      <td><b>${esc(s.name)}</b>${s.note ? `<span class="small">${esc(s.note)}</span>` : ''}</td>
+      <td class="pw">${esc(s.pass)}</td>
+      <td>${s.login ? esc(dd(s.login)) : '<span class="never">never</span>'}</td>
+      <td>${s.results ? `${s.results} result${s.results>1?'s':''}<span class="small">last: ${esc(dd(s.lastWork))}</span>` : '–'}</td>
+      <td><div class="acts"><button class="btn ghost sm" type="button" data-copy1="${esc(s.name)}" title="Copy the website, name and password to send to the student">📋 Copy log-in</button><button class="btn ghost sm" type="button" data-pw="${esc(s.name)}">🔑 New password</button><button class="btn ghost sm" type="button" data-ren="${esc(s.name)}">✏️ Rename</button><button class="btn ghost sm" type="button" data-rm="${esc(s.name)}">🗑 Remove</button></div></td></tr>`).join('')}</tbody></table></div>`
+    : '<p class="note">No students yet. Add the first one above.</p>';
+}
+const loginText = s => `English 6 – homework\nWebsite: ${SITE}\nName: ${s.name}\nPassword: ${s.pass}`;
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast('📋 Copied'); }catch(e){ prompt('Copy this:', t); } }
+$('stuForm').onsubmit = async e => {
+  e.preventDefault(); const name = $('stuName').value.trim().replace(/\s+/g,' '), pass = $('stuPass').value.trim();
+  $('stuMsg').textContent = 'Adding…';
+  try{ await api({type:'stu_add', name, pass}); $('stuName').value = ''; $('stuPass').value = randPass(); toast('✅ ' + name + ' added'); await loadStudents(); $('stuName').focus(); }
+  catch(err){ $('stuMsg').textContent = '❌ ' + err.message; }
+};
+$('stuList').onclick = async e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const s = students.find(x => x.name === (b.dataset.copy1 || b.dataset.pw || b.dataset.ren || b.dataset.rm));
+  try{
+    if(b.dataset.copyall) return copyText(students.slice().sort((a,b) => a.name.localeCompare(b.name)).map(loginText).join('\n\n'));
+    if(b.dataset.copy1) return copyText(loginText(s));
+    if(b.dataset.pw){ const p = prompt(`New password for ${s.name}:`, randPass()); if(p == null) return; await api({type:'stu_update', name: s.name, pass: p.trim()}); toast('🔑 Password changed – tell ' + s.name); }
+    if(b.dataset.ren){ const n = prompt(`New name for ${s.name} (their results move with them):`, s.name); if(n == null || !n.trim() || n.trim() === s.name) return; await api({type:'stu_update', name: s.name, newName: n.trim()}); toast('✏️ Renamed'); }
+    if(b.dataset.rm){
+      if(!confirm(`Remove ${s.name}? They can't log in any more.`)) return;
+      const purge = s.results && confirm(`Also DELETE all of ${s.name}'s homework results and voice recordings?\n\nOK = delete everything · Cancel = keep their results in the sheet`);
+      const r = await api({type:'stu_remove', name: s.name, purge: !!purge}); toast('🗑 Removed' + (r.deleted ? ` (${r.deleted} rows deleted)` : ''));
+    }
+    await loadStudents();
+  }catch(err){ alert('❌ ' + err.message); }
 };
 }
 </script>

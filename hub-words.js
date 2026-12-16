@@ -1,0 +1,462 @@
+// English 6 lessons for the teacher page → 📝 Test design (words + grammar of each lesson).
+// Each word: [word, meaning (simple English), Vietnamese, IPA, example sentence from the lesson].
+// TEACHER / CLAUDE: when a new lesson is made, add it here too.
+window.VOCAB_LESSONS = [
+ {
+  "id": "jungle",
+  "unit": "Level 3",
+  "title": "Jungle Words",
+  "words": [
+   [
+    "jungle",
+    "A big forest in a hot place. Many trees and animals live there.",
+    "rừng rậm nhiệt đới",
+    "/ˈdʒʌŋ.ɡəl/",
+    "Tigers live in the jungle."
+   ],
+   [
+    "orang-utan",
+    "A big animal like a monkey. It has long red-brown hair and lives in trees.",
+    "con đười ươi",
+    "/ɔːˈræŋ.uː.tæn/",
+    "The orang-utan is in the tree."
+   ],
+   [
+    "ranger",
+    "A person who works in a park or forest. He or she looks after it.",
+    "kiểm lâm",
+    "/ˈreɪn.dʒə/",
+    "The ranger helps the visitors."
+   ],
+   [
+    "visitor",
+    "A person who comes to see a place.",
+    "du khách",
+    "/ˈvɪz.ɪ.tə/",
+    "The visitors like the park."
+   ],
+   [
+    "rhino",
+    "A big, strong animal with a horn on its nose.",
+    "con tê giác",
+    "/ˈraɪ.nəʊ/",
+    "The rhino is very big."
+   ],
+   [
+    "beautiful",
+    "Very nice to look at.",
+    "đẹp",
+    "/ˈbjuː.tɪ.fəl/",
+    "The picture is beautiful."
+   ],
+   [
+    "polluted",
+    "Dirty and bad for people and animals.",
+    "bị ô nhiễm",
+    "/pəˈluː.tɪd/",
+    "The ocean is polluted."
+   ],
+   [
+    "dangerous",
+    "Not safe. It can hurt you.",
+    "nguy hiểm",
+    "/ˈdeɪn.dʒər.əs/",
+    "The jungle is dangerous at night."
+   ],
+   [
+    "cut down the trees",
+    "To cut trees so they fall down.",
+    "chặt cây, đốn cây",
+    "/ˌkʌt ˈdaʊn ðə ˈtriːz/",
+    "People cut down the trees for farms."
+   ],
+   [
+    "take a photograph",
+    "To use a camera to take a picture.",
+    "chụp ảnh",
+    "/ˌteɪk ə ˈfəʊ.tə.ɡrɑːf/",
+    "Visitors take photographs of the animals."
+   ]
+  ],
+  "grammar": [
+   {
+    "name": "be + adjective",
+    "note": "It is very beautiful. / The river is polluted. / It is dangerous."
+   },
+   {
+    "name": "It is a / an …",
+    "note": "It is an orang-utan. / It is a rhino."
+   },
+   {
+    "name": "Present simple for facts",
+    "note": "Tigers live in the jungle. Farmers cut down the trees."
+   },
+   {
+    "name": "Wh- questions",
+    "note": "Where do tigers live? / Who looks after a forest? / What does the visitor do?"
+   },
+   {
+    "name": "want to + verb",
+    "note": "I want to take a photograph."
+   },
+   {
+    "name": "Imperatives",
+    "note": "Stay away from the tiger! / Ask the ranger."
+   }
+  ]
+ },
+ {
+  "id": "space",
+  "unit": "Level 3",
+  "title": "Space Vocabulary",
+  "words": [
+   [
+    "astronaut",
+    "a person who is trained to travel and work in space",
+    "phi hành gia",
+    "/ˈæstrənɔːt/",
+    "The astronaut waves from the rocket."
+   ],
+   [
+    "planet",
+    "a big, round object that moves around a star",
+    "hành tinh",
+    "/ˈplænɪt/",
+    "Earth is the planet we live on."
+   ],
+   [
+    "space",
+    "the area outside Earth, where the stars and planets are",
+    "không gian, vũ trụ",
+    "/speɪs/",
+    "There are millions of stars in space."
+   ],
+   [
+    "space station",
+    "a big spacecraft where astronauts live and work",
+    "trạm vũ trụ",
+    "/ˈspeɪs ˌsteɪʃn/",
+    "Astronauts live on the space station for months."
+   ],
+   [
+    "float",
+    "to move slowly in the air without falling down",
+    "trôi nổi, lơ lửng",
+    "/fləʊt/",
+    "In space, astronauts float around the room."
+   ],
+   [
+    "telescope",
+    "a tool that makes faraway things, like stars, look bigger",
+    "kính thiên văn",
+    "/ˈtelɪskəʊp/",
+    "I look at the Moon with a telescope."
+   ],
+   [
+    "sleeping bag",
+    "a warm bag that you sleep inside",
+    "túi ngủ",
+    "/ˈsliːpɪŋ bæɡ/",
+    "Astronauts sleep in a sleeping bag on the wall."
+   ],
+   [
+    "do a spacewalk",
+    "to go outside a spacecraft and work in space",
+    "đi bộ ngoài không gian",
+    "/duː ə ˈspeɪswɔːk/",
+    "Two astronauts do a spacewalk to fix the station."
+   ],
+   [
+    "wear a special suit",
+    "to put on special clothes that keep you safe",
+    "mặc bộ đồ đặc biệt",
+    "/weər ə ˈspeʃl suːt/",
+    "Astronauts wear a special suit to stay safe in space."
+   ]
+  ],
+  "grammar": [
+   {
+    "name": "Present simple he / she (-s)",
+    "note": "Anna lives on a planet. She sleeps in a bed. She goes outside the station."
+   },
+   {
+    "name": "Present simple they",
+    "note": "Astronauts float in space. They wear a special suit."
+   },
+   {
+    "name": "can for ability",
+    "note": "I can see the stars with my new telescope."
+   },
+   {
+    "name": "There is …",
+    "note": "There is a lot of air in space. (true / false)"
+   },
+   {
+    "name": "would like to + because",
+    "note": "I would like to be an astronaut because …"
+   }
+  ]
+ },
+ {
+  "id": "museum",
+  "unit": "Unit 5",
+  "title": "At the Museum",
+  "words": [
+   [
+    "dark",
+    "There is no light, so you can't see well.",
+    "tối",
+    "/dɑːk/",
+    "There is no light in the room, so I can't see. It's dark! I can only see two eyes."
+   ],
+   [
+    "scary",
+    "It makes you feel afraid.",
+    "đáng sợ",
+    "/ˈskeəri/",
+    "The boy hears a strange noise at night. He is afraid because it's scary!"
+   ],
+   [
+    "amazing",
+    "Very, very good. It surprises you!",
+    "tuyệt vời, đáng kinh ngạc",
+    "/əˈmeɪzɪŋ/",
+    "Wow! His robot can walk and talk. It's amazing!"
+   ],
+   [
+    "boring",
+    "Not interesting. You want to stop.",
+    "nhàm chán",
+    "/ˈbɔːrɪŋ/",
+    "The girl has nothing to do in the shop. She wants to go home. It's boring."
+   ],
+   [
+    "comfortable",
+    "It feels soft and nice for your body.",
+    "thoải mái, êm ái",
+    "/ˈkʌmftəbl/",
+    "The big armchair is soft and warm. She feels relaxed because it's comfortable."
+   ],
+   [
+    "exciting",
+    "It makes you feel happy and full of energy.",
+    "thú vị, hào hứng",
+    "/ɪkˈsaɪtɪŋ/",
+    "The roller coaster is very fast and fun. The boy shouts, \"Yay!\" It's exciting!"
+   ]
+  ],
+  "grammar": [
+   {
+    "name": "be + adjective (opinions and feelings)",
+    "note": "My bed is soft and comfortable. / What is scary for you?"
+   },
+   {
+    "name": "Yes / No questions with be",
+    "note": "Is your bedroom dark at night? – Yes, it is. / No, it isn't."
+   },
+   {
+    "name": "There is no … / can't",
+    "note": "There is no light, so you can't see well."
+   },
+   {
+    "name": "Telling the time + present simple questions",
+    "note": "What time does the Big Night start? What time do you get up? – I get up at … o'clock."
+   }
+  ]
+ },
+ {
+  "id": "routine",
+  "unit": "Unit 5B",
+  "title": "Daily routine",
+  "words": [
+   [
+    "get up",
+    "To leave your bed in the morning.",
+    "thức dậy",
+    "",
+    "I get up at six o'clock."
+   ],
+   [
+    "go to school",
+    "To travel to your school in the morning.",
+    "đi học",
+    "",
+    "I go to school by bike."
+   ],
+   [
+    "have lunch",
+    "To eat a meal in the middle of the day.",
+    "ăn trưa",
+    "",
+    "We have lunch in the school canteen."
+   ],
+   [
+    "start",
+    "To begin. (Lessons ___ at 7:30.)",
+    "bắt đầu",
+    "",
+    "Lessons start at half past seven."
+   ],
+   [
+    "finish",
+    "To end. When something is done, it stops.",
+    "kết thúc",
+    "",
+    "School finishes at half past four."
+   ],
+   [
+    "after school",
+    "In the time when school is over for the day.",
+    "sau giờ học",
+    "",
+    "I play football after school."
+   ],
+   [
+    "in the evening",
+    "In the part of the day after the afternoon, before night.",
+    "vào buổi tối",
+    "",
+    "I do my homework in the evening."
+   ],
+   [
+    "go to bed",
+    "To lie down in your bed to sleep at night.",
+    "đi ngủ",
+    "",
+    "I go to bed at half past nine."
+   ]
+  ],
+  "grammar": [
+   {
+    "name": "Present simple for routines (I / you)",
+    "note": "I get up at six o'clock. / I go to bed at half past nine."
+   },
+   {
+    "name": "Present simple he / she / it (-s / -es)",
+    "note": "Tom gets up … / It starts at seven o'clock. / It finishes at half past four."
+   },
+   {
+    "name": "Questions with do / does",
+    "note": "What time do you get up? / What time does your school start? / Where does Mai have lunch?"
+   },
+   {
+    "name": "Question words",
+    "note": "What time, Where, How, What"
+   },
+   {
+    "name": "Telling the time",
+    "note": "o'clock, half past, a quarter past"
+   },
+   {
+    "name": "Transport",
+    "note": "by bike, by bus, on foot"
+   }
+  ]
+ },
+ {
+  "id": "australia",
+  "unit": "Unit 6",
+  "title": "Australia",
+  "words": [
+   [
+    "Australia",
+    "A very big country. There is sea all around it.",
+    "nước Úc",
+    "/ɒˈstreɪliə/",
+    "Look at the map! Australia is a very big country, and there is sea all around it."
+   ],
+   [
+    "Australian",
+    "From Australia, or a person from Australia.",
+    "(thuộc) nước Úc; người Úc",
+    "/ɒˈstreɪliən/",
+    "Jack lives in Sydney. He is Australian, and he is holding his country's flag."
+   ],
+   [
+    "world",
+    "All the countries and people on Earth.",
+    "thế giới",
+    "/wɜːld/",
+    "There are about 200 countries in the world. Can you find Australia on the globe?"
+   ],
+   [
+    "island",
+    "A piece of land with water all around it.",
+    "hòn đảo",
+    "/ˈaɪlənd/",
+    "There is water all around that small piece of land. It's an island."
+   ],
+   [
+    "coast",
+    "The land next to the sea.",
+    "bờ biển, vùng ven biển",
+    "/kəʊst/",
+    "The trees grow on the land next to the sea. Many Australians live on the coast."
+   ],
+   [
+    "city",
+    "A very big town with lots of tall buildings and people.",
+    "thành phố",
+    "/ˈsɪti/",
+    "Sydney is a big city. It has lots of tall buildings and millions of people."
+   ],
+   [
+    "bridge",
+    "It goes over water or a road, so people and cars can cross.",
+    "cây cầu",
+    "/brɪdʒ/",
+    "Cars and trains go over the water on the Sydney Harbour Bridge."
+   ],
+   [
+    "desert",
+    "A very hot, dry place with little water and few plants.",
+    "sa mạc",
+    "/ˈdezət/",
+    "It's very hot and dry here. There is no water and only a few small plants. It's a desert."
+   ],
+   [
+    "kangaroo",
+    "An Australian animal. It jumps on strong back legs and carries its baby in a pocket.",
+    "con chuột túi (kangaroo)",
+    "/ˌkæŋɡəˈruː/",
+    "This animal jumps with its big back legs. Its baby is in its pocket. It's a kangaroo."
+   ],
+   [
+    "koala",
+    "A small grey Australian animal. It lives in trees and eats leaves.",
+    "gấu túi (koala)",
+    "/kəʊˈɑːlə/",
+    "This grey animal lives in a tree and eats leaves all day. It's a koala."
+   ],
+   [
+    "emu",
+    "A very big Australian bird. It can't fly, but it can run fast.",
+    "chim đà điểu Úc (emu)",
+    "/ˈiːmjuː/",
+    "This big bird has long legs. It can't fly, but it can run very fast. It's an emu."
+   ]
+  ],
+  "grammar": [
+   {
+    "name": "Superlatives",
+    "note": "the biggest island in the world / the biggest city / the highest mountain / the biggest desert"
+   },
+   {
+    "name": "There is / There are",
+    "note": "There's a big bridge in Sydney. / There are lots of mountains."
+   },
+   {
+    "name": "can / can't",
+    "note": "You can climb it. / Kangaroos can jump three metres. / The emu can't fly."
+   },
+   {
+    "name": "Present simple for facts",
+    "note": "A lot of people live by the coast. / Australians speak English. / Koalas live in trees."
+   },
+   {
+    "name": "Country and nationality",
+    "note": "Australia – Australian"
+   }
+  ]
+ }
+];
