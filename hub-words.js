@@ -547,7 +547,7 @@ window.VOCAB_LESSONS.push({
    "to live on the ground, not in water",
    "sống trên cạn",
    "/lɪv ɒn lænd/",
-   "Giraffes live on land in Africa."
+   "Elephants live on land in Africa."
   ],
   [
    "live in water",
