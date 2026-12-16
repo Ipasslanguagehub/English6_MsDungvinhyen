@@ -27,6 +27,8 @@
   const LESSONS = [
     {key: 'jungle',   file: 'jungle.html',        title: 'Jungle Words',
      acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game', m:'1 Match', l:'2 Missing letters', g:'3 Fill the gap', s:'4 Say the word', q:'5 Listen and choose', f:'6 Finish the sentence'}},
+    {key: 'disc2u1', file: 'discovery2-u1.html', title: 'Discovery 2 · Unit 1',
+     acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game'}},
     {key: 'space',    file: 'space.html',         title: 'Space Vocabulary',
      acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game', 1:'1 Vocabulary', 2:'2 Spelling', 3:'3 Listening', 4:'4 Speaking', 5:'5 Reading', 6:'6 Writing'}},
     {key: 'museum',   file: 'museum.html',        title: 'At the Museum',

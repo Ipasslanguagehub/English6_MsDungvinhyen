@@ -459,4 +459,110 @@ window.VOCAB_LESSONS = [
    }
   ]
  }
-];
+]
+window.VOCAB_LESSONS.push({
+ "id": "disc2u1",
+ "unit": "Discovery 2 · Unit 1",
+ "title": "Animals",
+ "words": [
+  [
+   "skin",
+   "the outside layer of an animal's or a person's body",
+   "da",
+   "/skɪn/",
+   "An elephant has thick, grey skin."
+  ],
+  [
+   "mammals",
+   "animals with hair or fur that feed their babies milk",
+   "động vật có vú",
+   "/ˈmæməlz/",
+   "Zebras and giraffes are mammals."
+  ],
+  [
+   "eggs",
+   "round shells that a baby animal grows in before it is born",
+   "trứng",
+   "/egz/",
+   "The hen has four brown eggs in its nest."
+  ],
+  [
+   "amphibians",
+   "animals that can live on land and in water, like frogs",
+   "động vật lưỡng cư",
+   "/æmˈfɪbiənz/",
+   "A frog is one of the amphibians."
+  ],
+  [
+   "scales",
+   "small, hard, flat pieces that cover the body of a fish",
+   "vảy",
+   "/skeɪlz/",
+   "This fish has shiny scales."
+  ],
+  [
+   "gills",
+   "body parts that fish use to breathe under water",
+   "mang cá",
+   "/ɡɪlz/",
+   "Fish breathe in water with their gills."
+  ],
+  [
+   "feathers",
+   "the light, soft parts that cover a bird's body",
+   "lông vũ",
+   "/ˈfeðəz/",
+   "The parrot has bright green feathers."
+  ],
+  [
+   "wings",
+   "the parts that a bird uses to fly",
+   "cánh",
+   "/wɪŋz/",
+   "The pelican opens its big white wings."
+  ],
+  [
+   "fur",
+   "the thick, soft hair that covers some animals",
+   "lông (thú)",
+   "/fɜː/",
+   "My cat has soft, warm fur."
+  ],
+  [
+   "mice",
+   "small animals with long tails; more than one mouse",
+   "những con chuột nhắt",
+   "/maɪs/",
+   "The cat is hunting the mice in the kitchen."
+  ],
+  [
+   "hamster",
+   "a small pet animal with big cheeks for holding food",
+   "chuột hamster",
+   "/ˈhæmstə/",
+   "My hamster likes to eat seeds."
+  ],
+  [
+   "live on land",
+   "to live on the ground, not in water",
+   "sống trên cạn",
+   "/lɪv ɒn lænd/",
+   "Giraffes live on land in Africa."
+  ],
+  [
+   "live in water",
+   "to live in the sea, a river or a lake",
+   "sống dưới nước",
+   "/lɪv ɪn ˈwɔːtə/",
+   "Fish live in water."
+  ],
+  [
+   "lay eggs",
+   "to make eggs come out of the body",
+   "đẻ trứng",
+   "/leɪ egz/",
+   "Birds lay eggs in a nest."
+  ]
+ ],
+ "grammar": []
+});
