@@ -28,7 +28,7 @@
     {key: 'jungle',   file: 'jungle.html',        title: 'Jungle Words',
      acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game', m:'1 Match', l:'2 Missing letters', g:'3 Fill the gap', s:'4 Say the word', q:'5 Listen and choose', f:'6 Finish the sentence'}},
     {key: 'disc2u1', file: 'discovery2-u1.html', title: 'Discovery 2 · Unit 1',
-     acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game'}},
+     acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game', 1:'1 Word & meaning', 2:'2 Use the word', 3:'3 Listen & choose', 4:'4 Listen & write', 5:'5 Reading', 6:'6 Speaking', 7:'7 Reading aloud (video)'}},
     {key: 'space',    file: 'space.html',         title: 'Space Vocabulary',
      acts: {slides:'📖 Slides (learn the words)', game:'🎮 Word Quest game', 1:'1 Vocabulary', 2:'2 Spelling', 3:'3 Listening', 4:'4 Speaking', 5:'5 Reading', 6:'6 Writing'}},
     {key: 'museum',   file: 'museum.html',        title: 'At the Museum',
@@ -107,7 +107,7 @@
   // blob = the recording, heard = function that returns what the computer heard (read a moment later)
   async function voice(item, q, text, blob, heard){
     try{
-      const st = student(); if(!st || !blob || !blob.size || blob.size > 2500000) return;
+      const st = student(); if(!st || !blob || !blob.size || blob.size > (/^video/.test(blob.type || '') ? 6000000 : 2500000)) return;
       if(!loaded) load(); try{ await loaded; }catch(e){}
       if(!assignedIds().has(item)) return;
       await new Promise(r => setTimeout(r, 1500));

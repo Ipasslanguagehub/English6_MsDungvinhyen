@@ -204,27 +204,48 @@ td,th{padding:8px 10px;border-bottom:1px solid var(--card2);text-align:left}
 </section>
 
 <section class="panel ex hide" id="ex3">
-  <h2>Mission 3 · Listen and write the word</h2>
-  <p class="hint">Press 🔊 and listen. Write the word you hear. 🐢 = slow.</p>
-  <div class="lw" id="list3"></div>
+  <h2>Mission 3 · Listen and choose the picture</h2>
+  <p class="hint">Press ▶ Listen, then tap the right picture. You will hear the word after you choose.</p>
+  <div id="list3"></div>
   <div class="row" style="margin-top:14px"><button class="btn-gold" onclick="check3()">Check</button></div>
   <div class="feedback" id="fb3"></div>
 </section>
 
 <section class="panel ex hide" id="ex4">
-  <h2>Mission 4 · Listen and choose the picture</h2>
-  <p class="hint">Press ▶ Listen, then tap the right picture. You will hear the word after you choose.</p>
-  <div id="list4"></div>
+  <h2>Mission 4 · Listen and write the word</h2>
+  <p class="hint">Press 🔊 and listen. Write the word you hear. 🐢 = slow.</p>
+  <div class="lw" id="list4"></div>
   <div class="row" style="margin-top:14px"><button class="btn-gold" onclick="check4()">Check</button></div>
   <div class="feedback" id="fb4"></div>
 </section>
 
-<section class="panel ex hide speak" id="ex5">
-  <h2>Mission 5 · Speaking: answer the questions</h2>
+<section class="panel ex hide" id="ex5">
+  <h2>Mission 5 · Reading</h2>
+  <p class="hint">Read the text. Then choose the right answer for each question.</p>
+  <div class="passage" id="passage"></div>
+  <div id="list5" style="margin-top:14px"></div>
+  <div class="row" style="margin-top:14px"><button class="btn-gold" onclick="check5()">Check</button></div>
+  <div class="feedback" id="fb5"></div>
+</section>
+
+<section class="panel ex hide speak" id="ex6">
+  <h2>Mission 6 · Speaking: answer the questions</h2>
   <p class="hint">1) Press 🔊 to hear the question. 2) Press 🎤 and answer in a full sentence. 3) Press ▶ to hear yourself. Stuck? Press 💡.</p>
   <div id="speechNote" class="hint hide" style="color:var(--gold)"></div>
-  <div id="list5"></div>
-  <div class="feedback" id="fb5"></div>
+  <div id="list6"></div>
+  <div class="feedback" id="fb6"></div>
+</section>
+
+<section class="panel ex hide" id="ex7">
+  <h2>Mission 7 · Reading aloud (video)</h2>
+  <p class="hint">1) Choose one paragraph. 2) Press 🎥 Record and read it aloud (up to 60 seconds). 3) Watch your video. 4) Press 📤 Send to my teacher.</p>
+  <div class="row" id="paraBtns"></div>
+  <div class="passage" id="paraText" style="margin-top:12px"></div>
+  <div class="row" style="margin-top:14px"><button class="rec" id="vRecBtn" onclick="vRecord()">🎥 Record</button><button class="btn-mint" id="vSend" onclick="vSend()" disabled style="opacity:.5">📤 Send to my teacher</button></div>
+  <video id="vLive" class="hide" muted playsinline style="width:100%;max-width:480px;border-radius:14px;margin-top:12px;background:#000"></video>
+  <video id="vPrev" class="hide" controls playsinline style="width:100%;max-width:480px;border-radius:14px;margin-top:12px;background:#000"></video>
+  <div class="hint" id="vMsg" style="margin-top:10px"></div>
+  <div class="feedback" id="fb7"></div>
 </section>
 
 <section class="panel ex hide" id="result">
@@ -251,9 +272,9 @@ const W = [{"w": "skin", "pos": "(n)", "ipa": "/skɪn/", "mean": "the outside la
 const DD = [["A frog has smooth, wet ", 0, "."], ["Whales are ", 1, ". They breathe air, not water."], ["A fish uses its ", 5, " to breathe under water."], ["A bird uses its ", 7, " to fly high."], ["A duck has soft white ", 6, "."], ["A snake has dry ", 4, " on its skin."], ["A bear has thick brown ", 8, "."], ["Frogs ", 13, " in water."]];          // mission 2 sentences: [before, word index, after]
 const LIS = [[0, [0, 8, 4]], [1, [1, 6, 5]], [5, [5, 4, 9]], [7, [7, 6, 12]], [6, [6, 8, 1]], [12, [12, 11, 13]], [13, [13, 11, 10]], [10, [10, 9, 8]]];        // mission 4: [target index, picture options]
 const SPK = [{"q": "Do you have a pet? What is it?", "help": "Yes, I have a ___. / No, I don't have a pet.", "need": ["pet", "dog", "cat", "fish", "bird", "hamster", "have", "no"]}, {"q": "Are dogs and cats mammals?", "help": "Yes, they are. They have fur.", "need": ["mammals", "mammal", "yes"]}, {"q": "Is a frog an amphibian?", "help": "Yes, it is. A frog is an amphibian.", "need": ["amphibian", "amphibians"]}, {"q": "Do fish breathe with gills?", "help": "Yes, they do. Fish breathe with their gills.", "need": ["gills", "gill", "yes"]}, {"q": "What covers a bird's body?", "help": "Feathers cover a bird's body.", "need": ["feathers", "feather"]}, {"q": "Where do elephants live?", "help": "Elephants live on land in Africa.", "need": ["land", "africa"]}, {"q": "Where do fish live?", "help": "Fish live in water.", "need": ["water", "sea", "river", "lake"]}, {"q": "Do birds lay eggs?", "help": "Yes, birds lay eggs in a nest.", "need": ["eggs", "egg", "lay", "nest"]}];        // mission 5 questions
-const MS = [1,2,3,4,5], RPT = 6;
-const S = {name:"", cls:"", scores:{}, max:{1:14, 2:8, 3:14, 4:8, 5:8}};
-const NAMES = {1:"Word & meaning", 2:"Use the word", 3:"Listen & write", 4:"Listen & choose", 5:"Speaking"};
+const MS = [1,2,3,4,5,6,7], RPT = 8;
+const S = {name:"", cls:"", scores:{}, max:{1:14, 2:8, 3:8, 4:14, 5:6, 6:8, 7:1}};
+const NAMES = {1:"Word & meaning", 2:"Use the word", 3:"Listen & choose", 4:"Listen & write", 5:"Reading", 6:"Speaking", 7:"Reading aloud"};
 const STEPS = 5;
 let cur = 0, sIdx = 0, sStep = 0;
 const $ = id => document.getElementById(id);
@@ -473,47 +494,76 @@ function build2() {
 }
 function check2() { checkDnD(2); }
 
-/* ---------- MISSION 3: listen and write ---------- */
+/* ---------- MISSION 3: listen and choose ---------- */
 function build3() {
-  const order = shuffle(W.map((_, i) => i));
-  $("list3").innerHTML = order.map((i, k) => `<div class="q"><b>${k + 1}.</b><button class="say" onclick="sayW(${i})">🔊</button><button class="slow" title="slow" onclick="sayWSlow(${i})">🐢</button>
-    <input type="text" data-a="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="write the word"><div class="ans"></div></div>`).join("");
-  document.querySelectorAll("#list3 input").forEach(x => x.oninput = () => { x.classList.remove("right", "wrong"); });
-}
-function check3() {
-  let s = 0;
-  document.querySelectorAll("#list3 input").forEach(x => { const ok = norm(x.value) === norm(W[+x.dataset.a].w); if (ok) s++; x.classList.toggle("right", ok); x.classList.toggle("wrong", !ok); });
-  setScore(3, s);
-}
-
-/* ---------- MISSION 4: listen and choose ---------- */
-function build4() {
-  $("list4").innerHTML = LIS.map(([t, o], i) => `<div class="q"><div class="row"><b>${i + 1}.</b><button class="say" onclick="sayW(${t})">▶ Listen</button><button class="slow" onclick="say(W[${t}].w,0.7)">🐢 Slow</button></div>
+  $("list3").innerHTML = LIS.map(([t, o], i) => `<div class="q"><div class="row"><b>${i + 1}.</b><button class="say" onclick="sayW(${t})">▶ Listen</button><button class="slow" onclick="say(W[${t}].w,0.7)">🐢 Slow</button></div>
    <div class="opts" data-i="${i}">${shuffle(o).map(k => `<div class="opt" data-k="${k}">${pic(k)}</div>`).join("")}</div></div>`).join("");
-  document.querySelectorAll("#list4 .opt").forEach(o => o.onclick = () => {
+  document.querySelectorAll("#list3 .opt").forEach(o => o.onclick = () => {
     const g = o.parentNode; g.querySelectorAll(".opt").forEach(x => x.classList.remove("picked", "right", "wrong"));
     o.classList.add("picked"); sayW(LIS[+g.dataset.i][0]);   // the word is spoken after each choice
   });
 }
-function check4() {
+function check3() {
   let s = 0;
-  document.querySelectorAll("#list4 .opts").forEach(g => {
+  document.querySelectorAll("#list3 .opts").forEach(g => {
     const a = LIS[+g.dataset.i][0], p = g.querySelector(".picked");
     g.querySelectorAll(".opt").forEach(x => x.classList.remove("right", "wrong"));
     if (p) { if (+p.dataset.k === a) { s++; p.classList.add("right"); } else p.classList.add("wrong"); }
   });
+  setScore(3, s);
+}
+
+/* ---------- MISSION 4: listen and write ---------- */
+function build4() {
+  const order = shuffle(W.map((_, i) => i));
+  $("list4").innerHTML = order.map((i, k) => `<div class="q"><b>${k + 1}.</b><button class="say" onclick="sayW(${i})">🔊</button><button class="slow" title="slow" onclick="sayWSlow(${i})">🐢</button>
+    <input type="text" data-a="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="write the word"><div class="ans"></div></div>`).join("");
+  document.querySelectorAll("#list4 input").forEach(x => x.oninput = () => { x.classList.remove("right", "wrong"); });
+}
+function check4() {
+  let s = 0;
+  document.querySelectorAll("#list4 input").forEach(x => { const ok = norm(x.value) === norm(W[+x.dataset.a].w); if (ok) s++; x.classList.toggle("right", ok); x.classList.toggle("wrong", !ok); });
   setScore(4, s);
 }
 
-/* ---------- MISSION 5: speaking ---------- */
+/* ---------- MISSION 5: reading ---------- */
+const PARAS = [
+ {title:'All animals', text:"All animals can breathe and move, but they're different in many amazing ways. Here we look at how they are the same and how they are different. This helps us put them into groups."},
+ {title:'Birds', text:"All birds have two legs, two wings, and feathers, and most birds can fly. The wings and feathers help them fly and the feathers help keep them warm. Birds lay eggs with hard shells. They keep the baby birds inside safe from animals that want to eat them."},
+ {title:'Fish', text:"Fish have gills to help them breathe in water. Scales all over their bodies help keep them safe from dangerous fish that want to bite them. They don't have legs, but their fins and tails help them swim. Fish lay their eggs in water, and their eggs are soft."},
+ {title:'Amphibians', text:"Amphibians are very interesting because they can live on land and in water. Amphibians need to have wet skin, so they live in wet places. They lay their soft eggs in water. They have gills when they're young and the gills help them breathe in water. Most amphibians, like frogs, have legs that help them walk and jump on land."},
+ {title:'Mammals', text:"Some mammals live on land and some live in water. Whales are water mammals, and cats, rabbits, and lions are land mammals. Hair or fur covers most land mammals' bodies and this helps keep them warm. People are mammals too! Mammals don't lay eggs. Their babies drink milk from their mothers."}
+];
+const KW = ["wings","feathers","eggs","gills","scales","fins","skin","fur","mammals","amphibians","legs"];
+const boldKW = t => t.replace(new RegExp("\\b(" + KW.join("|") + ")\\b", "g"), "<b>$1</b>");
+const RMC = [
+ ["What do all birds have?", ["two legs, two wings and feathers", "gills", "scales"], 0],
+ ["What helps fish swim?", ["gills", "fins and tails", "wings"], 1],
+ ["Where do amphibians lay their soft eggs?", ["on land", "in water", "in a nest"], 1],
+ ["What covers most land mammals' bodies?", ["scales", "feathers", "fur"], 2],
+ ["What do baby mammals drink?", ["water", "milk", "juice"], 1],
+ ["Which animals can live on land and in water?", ["amphibians", "birds", "fish"], 0]
+];
+function build5() {
+  $("passage").innerHTML = "<h3 style='margin-top:0;color:#1F3A5F'>📖 Amazing Animals</h3>" + PARAS.map(p => `<p>${boldKW(p.text)}</p>`).join("");
+  $("list5").innerHTML = RMC.map(([q, o], i) => `<div class="q mc" data-i="${i}"><b>${i + 1}. ${q}</b><div class="opts2">${o.map((t, j) => `<button data-j="${j}">${"abc"[j]}) ${t}</button>`).join("")}</div></div>`).join("");
+  document.querySelectorAll("#list5 .opts2 button").forEach(b => b.onclick = () => { b.parentNode.querySelectorAll("button").forEach(x => x.classList.remove("picked")); b.classList.add("picked"); b.closest(".mc").classList.remove("right", "wrong"); });
+}
+function check5() {
+  let s = 0;
+  document.querySelectorAll("#list5 .mc").forEach(r => { const p = r.querySelector(".picked"); r.classList.remove("right", "wrong"); if (!p) return; const ok = +p.dataset.j === RMC[+r.dataset.i][2]; if (ok) s++; r.classList.add(ok ? "right" : "wrong"); });
+  setScore(5, s);
+}
+
+/* ---------- MISSION 6: speaking ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const best5 = {}, clips = {}, heard5 = {};
+const best6 = {}, clips = {}, heard6 = {};
 function judge(d, text) {
   const w = norm(text).split(" ").filter(Boolean); if (!w.length) return 0;
   const has = d.need.some(n => w.includes(n));
   if (has && w.length >= 3) return 1; if (has) return 0.5; return w.length >= 3 ? 0.3 : 0;
 }
-function row5(d, i) {
+function row6(d, i) {
   return `<div class="q"><div class="qtop"><div class="target">${i + 1}. ${d.q}<div class="helpline"><a href="#" onclick="event.preventDefault();helpOn(${i})">💡 Need help?</a><span id="hp${i}"></span></div></div>
      <button class="say" onclick="say(SPK[${i}].q)">🔊 Question</button></div>
    <div class="row"><button class="rec" id="rec${i}" onclick="record(${i})">🎤 Answer</button>
@@ -522,12 +572,12 @@ function row5(d, i) {
    <span class="stars" id="st${i}"></span></div><div class="heard" id="hd${i}"></div></div>`;
 }
 function helpOn(i) { $("hp" + i).textContent = " 💡 " + SPK[i].help; }
-function build5() {
+function build6() {
   if (!SR) { $("speechNote").classList.remove("hide"); $("speechNote").textContent = "Tip: open this page in Chrome or Edge so the computer can check your answers. You can still record and listen to yourself, then tick ✔ when you answer well."; }
-  $("list5").innerHTML = SPK.map((d, i) => row5(d, i)).join("");
+  $("list6").innerHTML = SPK.map((d, i) => row6(d, i)).join("");
 }
-function score5() { setScore(5, Object.values(best5).filter(v => v >= 1).length); }
-function selfTick(i) { best5[i] = 1; heard5[i] = "(ticked by student)"; $("st" + i).textContent = "⭐⭐⭐"; score5(); }
+function score6() { setScore(6, Object.values(best6).filter(v => v >= 1).length); }
+function selfTick(i) { best6[i] = 1; heard6[i] = "(ticked by student)"; $("st" + i).textContent = "⭐⭐⭐"; score6(); }
 async function record(i) {
   const btn = $("rec" + i); if (btn.classList.contains("on")) return;
   stopAudio(); btn.classList.add("on"); btn.textContent = "● Listening...";
@@ -535,7 +585,7 @@ async function record(i) {
   try {
     stream = await navigator.mediaDevices.getUserMedia({audio: true}); mr = new MediaRecorder(stream);
     mr.ondataavailable = e => chunks.push(e.data);
-    mr.onstop = () => { const vb = new Blob(chunks, {type: mr.mimeType}); clips[i] = URL.createObjectURL(vb); try { HubHW.voice(KEY + ":5", i + 1, SPK[i].q, vb, () => heard5[i]); } catch (e) {} const p = $("play" + i); p.disabled = false; p.style.opacity = 1; stream.getTracks().forEach(t => t.stop()); };
+    mr.onstop = () => { const vb = new Blob(chunks, {type: mr.mimeType}); clips[i] = URL.createObjectURL(vb); try { HubHW.voice(KEY + ":6", i + 1, SPK[i].q, vb, () => heard6[i]); } catch (e) {} const p = $("play" + i); p.disabled = false; p.style.opacity = 1; stream.getTracks().forEach(t => t.stop()); };
     mr.start();
   } catch (e) { $("hd" + i).textContent = "Please allow the microphone to record."; }
   const stop = () => { btn.classList.remove("on"); btn.textContent = "🎤 Answer"; if (mr && mr.state === "recording") mr.stop(); };
@@ -544,11 +594,11 @@ async function record(i) {
     r.onresult = e => {
       let best = -1, said = "";
       for (const alt of e.results[0]) { const sc = judge(d, alt.transcript); if (sc > best) { best = sc; said = alt.transcript; } }
-      best5[i] = Math.max(best5[i] || 0, best); heard5[i] = said;
+      best6[i] = Math.max(best6[i] || 0, best); heard6[i] = said;
       $("st" + i).textContent = best >= 1 ? "⭐⭐⭐" : best >= 0.5 ? "⭐⭐" : best > 0 ? "⭐" : "";
       const tip = best < 1 ? (best === 0.5 ? "Answer in a full sentence." : "Use one of the words from the help in your answer.") : "";
       $("hd" + i).innerHTML = `I heard: <i>"${said}"</i> — ${best >= 1 ? "<span class='ok'>Great answer!</span>" : `<span class='bad'>Try again. ${tip} Press 💡 for help.</span>`}`;
-      score5();
+      score6();
     };
     r.onerror = e => { $("hd" + i).textContent = e.error === "no-speech" ? "I didn't hear you. Speak a bit louder." : "Speech check is not available here, but you can still hear yourself."; };
     r.onend = () => setTimeout(stop, 300);
@@ -556,6 +606,54 @@ async function record(i) {
   } else setTimeout(stop, 6000);
 }
 function playMe(i) { if (clips[i]) { stopAudio(); new Audio(clips[i]).play(); } }
+
+/* ---------- MISSION 7: reading aloud (video, sent to the teacher like the audio recordings) ---------- */
+let vPara = 0, vBlob = null, vRec = null, vStream = null, vChunks = [], vTimer = null;
+function build7() {
+  $("paraBtns").innerHTML = PARAS.map((p, i) => `<button class="btn-sky" onclick="vPick(${i})">${i + 1}. ${p.title}</button>`).join("");
+}
+function vPick(i) {
+  if (vRec && vRec.state === "recording") return;
+  vPara = i + 1; vBlob = null;
+  $("paraText").innerHTML = `<h3 style="margin-top:0;color:#1F3A5F">${vPara}. ${PARAS[i].title}</h3><p>${boldKW(PARAS[i].text)}</p>`;
+  $("vPrev").classList.add("hide"); $("vSend").disabled = true; $("vSend").style.opacity = .5;
+  $("vRecBtn").textContent = "🎥 Record"; $("vMsg").textContent = "Press 🎥 Record and read the paragraph aloud.";
+  $("fb7").textContent = "";
+}
+async function vRecord() {
+  if (!vPara) { $("vMsg").textContent = "First choose a paragraph."; return; }
+  if (vRec && vRec.state === "recording") { vRec.stop(); return; }
+  try { vStream = await navigator.mediaDevices.getUserMedia({video: {width: 480, height: 360}, audio: true}); }
+  catch (e) { $("vMsg").textContent = "Please allow the camera and the microphone to record."; return; }
+  const type = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus") ? "video/webm;codecs=vp8,opus" : "video/webm";
+  vRec = new MediaRecorder(vStream, {mimeType: type, videoBitsPerSecond: 400000});
+  vChunks = []; vRec.ondataavailable = e => { if (e.data && e.data.size) vChunks.push(e.data); };
+  vRec.onstop = () => {
+    clearTimeout(vTimer);
+    vBlob = new Blob(vChunks, {type: "video/webm"});
+    vStream.getTracks().forEach(t => t.stop());
+    $("vLive").classList.add("hide"); $("vLive").srcObject = null;
+    $("vPrev").src = URL.createObjectURL(vBlob); $("vPrev").classList.remove("hide");
+    $("vRecBtn").classList.remove("on"); $("vRecBtn").textContent = "🎥 Record again";
+    $("vSend").disabled = false; $("vSend").style.opacity = 1;
+    $("vMsg").textContent = "Watch your video. Send it when you are happy with it.";
+  };
+  vRec.start();
+  $("vPrev").classList.add("hide"); $("vLive").srcObject = vStream; $("vLive").classList.remove("hide"); $("vLive").play().catch(() => {});
+  $("vRecBtn").classList.add("on"); $("vRecBtn").textContent = "⏹ Stop";
+  $("vMsg").textContent = "Recording… read the paragraph. Press ⏹ Stop when you finish (max 60 seconds).";
+  vTimer = setTimeout(() => { if (vRec && vRec.state === "recording") vRec.stop(); }, 60000);
+}
+async function vSend() {
+  const fb = $("fb7");
+  if (!vBlob) return;
+  fb.className = "feedback"; fb.textContent = "Sending…";
+  let r;
+  try { r = await HubHW.voice(KEY + ":7", vPara, PARAS[vPara - 1].title + ": " + PARAS[vPara - 1].text, vBlob, () => ""); } catch (e) { r = {ok: false, error: e.message}; }
+  if (r && r.ok) { fb.className = "feedback ok"; fb.textContent = "✅ Sent to your teacher! Well done."; setScore(7, 1); }
+  else if (!r) { fb.className = "feedback bad"; fb.textContent = "Not sent. Log in with your name and password at the top of the page, and check that your teacher has set this activity."; }
+  else { fb.className = "feedback bad"; fb.textContent = "Not sent: " + (r.error || "try again") + ". Try a shorter video."; }
+}
 
 /* ---------- REPORT ---------- */
 function showResult() {
@@ -587,7 +685,7 @@ setInterval(() => { const t = $("tabs"), f = $("hubHome"); if (f) f.style.displa
   const st = HubHW.student();
   if (st) { S.name = st.name; S.cls = "English 6"; $("who").textContent = `🧒 ${S.name} · ${S.cls}`; $("start").classList.add("hide"); $("sName").value = st.name; $("sClass").value = "English 6"; }
   drawGate(G.seen(), G.total, G.done());
-  build1(); build2(); build3(); build4(); build5();
+  build1(); build2(); build3(); build4(); build5(); build6(); build7();
   renderTabs();
   // open the part named in the link (e.g. discovery2-u1.html#game, #3, #slides, #book)
   const t = decodeURIComponent(location.hash.slice(1));

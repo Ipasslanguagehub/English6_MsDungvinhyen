@@ -411,7 +411,13 @@ document.addEventListener('click', async e => {
   const id = b.dataset.id; b.disabled = true; const label = b.dataset.label || (b.dataset.label = b.textContent); b.textContent = '⏳ Loading…';
   try{
     if(!vcache[id]){ const j = await api({type:'voice_get', id}); vcache[id] = 'data:' + j.mime + ';base64,' + j.data; }
-    if(window._va) window._va.pause(); window._va = new Audio(vcache[id]); await window._va.play(); b.textContent = label;
+    if(vcache[id].startsWith('data:video')){ // a video recording: show it under the row
+      const row = b.closest('.vrow'); let v = row.querySelector('video');
+      if(!v){ v = document.createElement('video'); v.controls = true; v.playsInline = true; v.style.cssText = 'width:100%;max-width:420px;display:block;margin-top:6px;border-radius:10px;background:#000'; row.appendChild(v); }
+      v.src = vcache[id]; v.play().catch(()=>{}); b.textContent = label;
+    } else {
+      if(window._va) window._va.pause(); window._va = new Audio(vcache[id]); await window._va.play(); b.textContent = label;
+    }
   }catch(err){ b.textContent = '⚠ Could not play'; }
   b.disabled = false;
 });
