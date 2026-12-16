@@ -146,11 +146,12 @@ const LESSONS = [
     words: ["Australia", "Australian", "world", "island", "coast", "city", "bridge", "desert", "kangaroo", "koala", "emu"]
   },{
     title: "Discovery 2",
-    file: "discovery2.html",
+    file: "https://cec.com.vn/book/dis2/",
+    external: true,
     emoji: "📖✨",
     colors: ["#2f6fdf", "#7fd1c7"],
     level: "Flipbook",
-    about: "The Discovery 2 book: flip through the pages online.",
+    about: "The whole Discovery 2 book. It opens in a new tab.",
     words: []
   }
 ];
@@ -161,7 +162,7 @@ function visited(f){ try { return localStorage.getItem("visited:" + f) === "1"; 
 function card(L){
   const ready = !!L.file;
   const tagName = ready ? "a" : "div";
-  const href = ready ? ` href="${esc(L.file)}"` : "";
+  const href = ready ? ` href="${esc(L.file)}"${L.external ? ' target="_blank" rel="noopener"' : ""}` : "";
   return `<${tagName} class="lesson${ready ? "" : " soon"}"${href} data-file="${esc(L.file)}">
     <div class="cover" style="background:linear-gradient(135deg,${L.colors[0]},${L.colors[1]})">
       ${L.level ? `<span class="tag">${esc(L.level)}</span>` : ""}
