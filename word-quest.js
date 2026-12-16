@@ -68,7 +68,7 @@
         if(b){ b.style.width = left * 100 + '%'; b.style.background = left > .5 ? '#6FD3A8' : left > .2 ? '#F2A65A' : '#e05a5a'; } if(!left) clearInterval(G.timer); }, 100);
     }
     function pick(b){
-      if(G.lock) return; const d = W[G.q[G.i]], ok = b.dataset.w === d.w; G.tries++; speak(b.dataset.w);
+      if(G.lock) return; const d = W[G.q[G.i]], ok = b.dataset.w === d.w; G.tries++; speak(cfg.speakTarget ? d.w : b.dataset.w);
       const msg = $('.wq-msg');
       if(ok){
         G.lock = true; clearInterval(G.timer); b.classList.add('right'); beep(true);
