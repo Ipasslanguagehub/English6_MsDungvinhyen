@@ -50,6 +50,11 @@ label.f{display:grid;gap:4px;font-weight:700;font-size:14.5px}
 .alist{display:grid;gap:12px}
 .acard{border:2px solid var(--line);border-left:8px solid var(--blue);border-radius:16px;padding:12px 14px}
 .acard.past{border-left-color:var(--soft)}.acard.future{border-left-color:#e3a008}
+.a-older{background:light-dark(#fff8e6,#2a2418);border:2px dashed light-dark(#e0b84a,#7a6630);border-radius:18px;padding:0 14px}
+.a-older>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 0;font:600 18px Fredoka,sans-serif}
+.a-older>summary::-webkit-details-marker{display:none}
+.a-older-hint{margin-left:auto;font:400 14px Nunito,system-ui,sans-serif;color:var(--soft)}
+.a-older[open]>.alist{margin-bottom:14px}
 .acard h3{margin:0;font-size:19px}
 .badge{display:inline-block;border-radius:999px;padding:1px 9px;font:700 12px Nunito,sans-serif;background:var(--tint);color:var(--blue);margin-left:6px;vertical-align:middle}
 .acard .meta{font-size:14px;color:var(--soft);margin:2px 0 8px}
@@ -266,13 +271,21 @@ const HUB = id => Assign.catalogue().some(c => c.id === id);
 function drawList(){
   const order = {now:0, future:1, past:2};
   const L = list.filter(a => a.items.some(HUB)).sort((a,b) => order[status(a)] - order[status(b)] || new Date(a.due) - new Date(b.due));
-  $('alist').innerHTML = L.length ? L.map(a => { const st = status(a);
+  // newest homework on top: for each class the one that started last (plus any not started yet); all the others go in a 📁 folder, newest first
+  const byStart = (a, b) => new Date(b.start) - new Date(a.start), top = new Set(), seen = new Set();
+  L.filter(a => status(a) === 'future').forEach(a => top.add(a));
+  L.filter(a => status(a) !== 'future').sort(byStart).forEach(a => { if(!seen.has(a.cls)){ seen.add(a.cls); top.add(a); } });
+  const card = a => { const st = status(a);
     return `<div class="acard ${st}"><h3>${esc(a.title)} <span class="badge">${st==='now'?'Open':st==='future'?'Not started yet':'Finished'}</span></h3>
       <p class="meta">Class ${esc(a.cls)} · ${fmt(a.start)} → <b>${fmt(a.due)}</b> · ${a.items.length} activit${a.items.length>1?'ies':'y'}</p>
       ${a.note ? `<p style="margin:0 0 8px">${esc(a.note)}</p>` : ''}
-      <div class="row"><button class="btn sm" type="button" data-rep="${esc(a.id)}">📊 Report</button><button class="btn ghost sm" type="button" data-edit="${esc(a.id)}">✏️ Edit</button><button class="btn ghost sm" type="button" data-copy="${esc(a.id)}">⧉ Copy</button><button class="btn ghost sm" type="button" data-del="${esc(a.id)}">🗑 Delete</button></div></div>`; }).join('')
+      <div class="row"><button class="btn sm" type="button" data-rep="${esc(a.id)}">📊 Report</button><button class="btn ghost sm" type="button" data-edit="${esc(a.id)}">✏️ Edit</button><button class="btn ghost sm" type="button" data-copy="${esc(a.id)}">⧉ Copy</button><button class="btn ghost sm" type="button" data-del="${esc(a.id)}">🗑 Delete</button></div></div>`; };
+  const latest = L.filter(a => top.has(a)), older = L.filter(a => !top.has(a)).sort(byStart);
+  $('alist').innerHTML = L.length ? latest.map(card).join('') + (older.length ? `<details class="a-older" id="aOlder"${olderOpen ? ' open' : ''}><summary>📁 Older homework (${older.length})<span class="a-older-hint">${olderOpen ? 'Click to close' : 'Click to see them all'}</span></summary><div class="alist">${older.map(card).join('')}</div></details>` : '')
     : '<p class="note">No homework yet. Press ➕ New homework.</p>';
 }
+var olderOpen = false;
+$('alist').addEventListener('toggle', e => { const d = e.target; if(d.id !== 'aOlder') return; olderOpen = d.open; d.querySelector('.a-older-hint').textContent = d.open ? 'Click to close' : 'Click to see them all'; }, true);
 $('alist').onclick = async e => {
   const b = e.target.closest('button'); if(!b) return;
   if(b.dataset.rep) openReport(b.dataset.rep);
