@@ -261,7 +261,8 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => { if(!leaveEdit
 async function reloadList(){ $('listMsg').textContent = 'Loading…'; try{ list = (await api({type:'asg_all'})).assignments || []; $('listMsg').textContent = ''; drawList(); }catch(e){ $('listMsg').textContent = '❌ ' + e.message; } }
 $('reload').onclick = reloadList;
 function status(a){ const now = Date.now(); return new Date(a.start) > now ? 'future' : a.due && new Date(a.due) < now ? 'past' : 'now'; }
-const HUB = id => /^(jungle|space|museum|routine|australia):/.test(id);
+// every lesson in the hub's list (new lessons are included by themselves)
+const HUB = id => Assign.catalogue().some(c => c.id === id);
 function drawList(){
   const order = {now:0, future:1, past:2};
   const L = list.filter(a => a.items.some(HUB)).sort((a,b) => order[status(a)] - order[status(b)] || new Date(a.due) - new Date(b.due));
