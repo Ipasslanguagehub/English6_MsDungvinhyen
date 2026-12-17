@@ -107,9 +107,11 @@
   // blob = the recording, heard = function that returns what the computer heard (read a moment later)
   async function voice(item, q, text, blob, heard){
     try{
-      const st = student(); if(!st || !blob || !blob.size || blob.size > (/^video/.test(blob.type || '') ? 6000000 : 2500000)) return;
+      const st = student(); if(!st) return {ok:false, why:'login'};
+      if(!blob || !blob.size) return {ok:false, why:'empty'};
+      if(blob.size > (/^video/.test(blob.type || '') ? 6000000 : 2500000)) return {ok:false, why:'big'};
       if(!loaded) load(); try{ await loaded; }catch(e){}
-      if(!assignedIds().has(item)) return;
+      if(!assignedIds().has(item)) return {ok:false, why:'notset'};
       await new Promise(r => setTimeout(r, 1500));
       const data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
       let h = ''; try{ h = heard ? String(heard() || '') : ''; }catch(e){}
