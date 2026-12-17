@@ -689,10 +689,13 @@ setInterval(() => { const t = $("tabs"), f = $("hubHome"); if (f) f.style.displa
   renderTabs();
   // open the part named in the link (e.g. discovery2-u1.html#game, #3, #slides, #book)
   const t = decodeURIComponent(location.hash.slice(1));
-  window.addEventListener("load", () => setTimeout(() => {
-    if (!t || !S.name) return;
-    if (t === "game") openGame(); else if (t === "slides") openSlides(); else if (t === "book") openBook(); else go(+t || 1);
-  }, 300));
+  // a logged-in student goes straight in: the menu shows, then the slides (first time) or the first activity
+  if (S.name) {
+    showTabs();
+    if (t === "game") openGame(); else if (t === "slides") openSlides(); else if (t === "book") openBook();
+    else if (t && +t) go(+t);
+    else if (!G.done()) openSlides(); else if (!WordQuest.played(KEY)) openGame(); else go(1);
+  }
   // each mission's score goes to the teacher's report through HubHW (see setScore)
 })();
 </script>
