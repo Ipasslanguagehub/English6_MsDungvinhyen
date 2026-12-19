@@ -181,8 +181,9 @@ td,th{padding:8px 10px;border-bottom:1px solid var(--card2);text-align:left}
 
 <section class="panel ex hide book" id="exB">
   <h2>📘 The book · Discovery 2</h2>
-  <p class="hint">Unit 1 is on pages 10–16. Use the arrows to turn the pages.</p>
-  <iframe src="https://cec.com.vn/book/dis2/" title="Discovery 2 book"></iframe>
+  <p class="hint">The book opens in a new tab. Unit 1 is on pages 10–16. Use the arrows to turn the pages. Come back to this tab for the missions.</p>
+  <div class="row"><a class="btn-gold" id="bookLink" href="https://cec.com.vn/book/dis2/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;padding:12px 20px;border-radius:999px">📘 Open the book</a></div>
+  <p class="hint" id="bookMsg" style="margin-top:10px"></p>
 </section>
 
 <section class="panel ex hide" id="ex1">
@@ -345,6 +346,9 @@ function openBook() {
   if (!G.done()) { openSlides(); nudgeGate(); return; }
   stopAudio(); cur = "B"; hideAll(); $("exB").classList.remove("hide"); $("navbar").classList.add("hide");
   renderTabs(); window.scrollTo({top: 0, behavior: "smooth"});
+  // open the book on its own site straight away (a click on the tab allows the new tab)
+  const w = window.open("https://cec.com.vn/book/dis2/", "_blank", "noopener");
+  $("bookMsg").textContent = w === null ? "" : "The book is open in a new tab. If you don't see it, press 📘 Open the book.";
 }
 function openSlides() {
   stopAudio(); hideAll(); $("navbar").classList.add("hide");
