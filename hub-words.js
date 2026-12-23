@@ -566,3 +566,144 @@ window.VOCAB_LESSONS.push({
  ],
  "grammar": []
 });
+window.VOCAB_LESSONS.push({
+ "id": "movers1",
+ "unit": "Movers · Unit 1",
+ "title": "At the park",
+ "words": [
+  [
+   "hop",
+   "To jump on one foot.",
+   "nhảy lò cò",
+   "/hɒp/",
+   "Look! One of his feet is up, and he jumps on the other foot. He can hop."
+  ],
+  [
+   "skip",
+   "To jump over a rope again and again.",
+   "nhảy dây",
+   "/skɪp/",
+   "She jumps over the rope again and again. She likes to skip."
+  ],
+  [
+   "walk",
+   "To go somewhere on foot, but not fast.",
+   "đi bộ",
+   "/wɔːk/",
+   "He isn't running. He goes slowly on his feet. He likes to walk."
+  ],
+  [
+   "climb",
+   "To go up something with your hands and feet.",
+   "leo, trèo",
+   "/klaɪm/",
+   "He uses his hands and feet to go up. He can climb the tree."
+  ],
+  [
+   "laugh",
+   "To make a happy sound when something is funny.",
+   "cười (thành tiếng)",
+   "/lɑːf/",
+   "Ha ha ha! It's very funny. The joke makes him laugh."
+  ],
+  [
+   "roller skate",
+   "To move fast in boots with wheels.",
+   "trượt patin",
+   "/ˈrəʊlə skeɪt/",
+   "Her boots have wheels, so she can go very fast. She loves to roller skate."
+  ],
+  [
+   "dance",
+   "To move your body to music.",
+   "nhảy múa",
+   "/dɑːns/",
+   "She hears music and moves her arms and legs. She loves to dance."
+  ],
+  [
+   "cry",
+   "To have water in your eyes because you are sad.",
+   "khóc",
+   "/kraɪ/",
+   "She is very sad. There is water in her eyes. Please don't cry!"
+  ],
+  [
+   "fish",
+   "To try to catch animals that live in water.",
+   "câu cá",
+   "/fɪʃ/",
+   "He holds a long rod and waits by the river. He wants to fish."
+  ],
+  [
+   "hide",
+   "To go to a place where people can't see you.",
+   "trốn, nấp",
+   "/haɪd/",
+   "Where is she? She is behind the tree. She wants to hide."
+  ],
+  [
+   "coat",
+   "Long, warm clothes. You wear it over your other clothes.",
+   "áo khoác dài, áo măng tô",
+   "/kəʊt/",
+   "This is long, green and warm. You wear it outside in winter. It's a coat."
+  ],
+  [
+   "jacket",
+   "A short coat.",
+   "áo khoác ngắn",
+   "/ˈdʒækɪt/",
+   "It's red. It's like a coat, but it's short. It's a jacket."
+  ],
+  [
+   "sweater",
+   "Warm clothes, often wool. You pull it over your head.",
+   "áo len",
+   "/ˈswetə/",
+   "It's purple, warm and soft. You pull it over your head. It's a sweater."
+  ],
+  [
+   "scarf",
+   "A long piece of cloth. You wear it around your neck.",
+   "khăn quàng cổ",
+   "/skɑːf/",
+   "It's long and blue. You wear it around your neck. It's a scarf."
+  ],
+  [
+   "trousers",
+   "Long clothes for your two legs.",
+   "quần dài",
+   "/ˈtraʊzəz/",
+   "They are grey. You put your two legs in them. They are trousers."
+  ],
+  [
+   "swimsuit",
+   "Clothes that girls and women wear in the pool or the sea.",
+   "đồ bơi (nữ)",
+   "/ˈswɪmsuːt/",
+   "It's pink. She wears it in the pool. It's a swimsuit."
+  ]
+ ],
+ "grammar": [
+  {
+   "name": "Present continuous",
+   "note": "He's wearing a red sweater. / They're skipping. / What are you wearing today?"
+  },
+  {
+   "name": "be good at + noun / -ing",
+   "note": "Are you good at tennis? / I'm good at climbing. / He isn't good at hiding."
+  },
+  {
+   "name": "Comparatives",
+   "note": "The girl is taller than the boy. / The man is younger than the woman."
+  },
+  {
+   "name": "Superlatives",
+   "note": "The purple scarf is the longest. / The green tree is the tallest."
+  },
+  {
+   "name": "Relative clauses: who / that",
+   "note": "a boy who is skipping / a tree that has got flowers"
+  }
+ ]
+});

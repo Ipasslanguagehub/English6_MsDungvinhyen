@@ -227,8 +227,8 @@ function secretHelp(e){
   return `<div class="note" style="margin-top:8px;text-align:left"><b>What "wrong secret" means:</b> the Cloudflare Worker <b>ielts082026</b> and the Google Sheet script do not have the same password (this is <b>not</b> the teacher password).<ul style="margin:6px 0 0 18px">${v}<li>Fix: copy the text between the quotes on line 4 (<code>SECRET</code>) of Apps Script → Cloudflare → ielts082026 → Settings → Variables and Secrets → SHEET_SECRET → ✏️ → paste → <b>Deploy</b>.</li></ul></div>`;
 }
 window.ROLL_SPEAK_CONFIG = {aiUrl: "https://ielts082026.dothithanhdung.workers.dev"};</script>
-<script src="hub-homework.js?v=1796700001"></script>
-<script src="hub-words.js?v=4"></script>
+<script src="hub-homework.js?v=1798000001"></script>
+<script src="hub-words.js?v=5"></script>
 <script src="testdesign.js?v=4"></script>
 <script>
 {
@@ -449,7 +449,7 @@ function drawQs(){
     const tries = Object.values(last); if(!tries.length) return;
     const qs = []; tries.forEach(r => r.answers.forEach(x => { let q = qs.find(y => y.q === String(x.q)); if(!q){ q = {q: String(x.q), s: x.s, c: x.c, ok: 0, n: 0, wrong: []}; qs.push(q); } q.n++; if(x.ok) q.ok++; else q.wrong.push(r.name.trim() + (x.a ? ': ' + x.a : ' (no answer)')); }));
     const vs = (report.voices || []).filter(v => v.item === item), hasV = vs.length > 0;
-    const speak = /^(australia:say|museum:6|space:4|routine:4|jungle:s|jungle:f|lesson2:speaking|pron:.*)$/.test(item);
+    const speak = /^(australia:say|movers1:9|museum:6|space:4|routine:4|jungle:s|jungle:f|lesson2:speaking|pron:.*)$/.test(item);
     if(!hasV && qs.every(q => q.ok === q.n && !q.c)) return;   // e.g. speaking without recordings: nothing to mark
     html += `<h3>🔎 ${esc(Assign.info(item).label)} – question by question <span class="note">(${tries.length} student${tries.length>1?'s':''}, last try)</span></h3>
       ${hasV ? '' : (speak ? `<p class="note">🎙 No recordings for this activity yet. Voices are saved from now on – when a student does it as homework while logged in.</p>` : '')}
