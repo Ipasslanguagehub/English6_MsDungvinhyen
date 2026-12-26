@@ -713,119 +713,119 @@ window.VOCAB_LESSONS.push({
  "title": "How do things change?",
  "words": [
   [
-   "flow",
-   "to move along like water in a river",
-   "chảy",
-   "/fləʊ/",
-   "The water moves down the hill to the sea. Rivers flow."
+   "state",
+   "what a thing is: a solid, a liquid or a gas",
+   "trạng thái, thể",
+   "/steɪt/",
+   "Ice, water and steam: water can be in three states."
   ],
   [
    "solid",
-   "something hard that keeps its shape, like a rock",
+   "something you can hold; it keeps its shape",
    "chất rắn",
    "/ˈsɒlɪd/",
-   "A rock is hard and you can hold it. It's a solid."
+   "These blocks are made of wood. You can hold one in your hand. A block is a solid."
   ],
   [
    "liquid",
    "something you can pour, like water or juice",
    "chất lỏng",
    "/ˈlɪkwɪd/",
-   "You can pour juice into a glass. Juice is a liquid."
+   "There is juice in the bottles. You can pour it or drink it. Juice is a liquid."
   ],
   [
    "gas",
    "something like air: it is not a solid and not a liquid",
    "chất khí",
    "/ɡæs/",
-   "There are bubbles in this drink. There is gas in the bubbles."
+   "The balloon gets bigger and bigger. It is full of gas."
+  ],
+  [
+   "flow",
+   "to move along like water in a river",
+   "chảy",
+   "/fləʊ/",
+   "The water moves down the rocks to the river. Water can flow."
+  ],
+  [
+   "thick",
+   "a thick liquid moves slowly, like honey",
+   "đặc, sánh",
+   "/θɪk/",
+   "Honey doesn't move fast. It goes down very slowly. It is thick."
+  ],
+  [
+   "thin",
+   "a thin liquid moves fast and easily, like water",
+   "loãng",
+   "/θɪn/",
+   "Water isn't like honey. It comes out very fast. It is thin."
+  ],
+  [
+   "breathe",
+   "to take air into your body and let it out again",
+   "thở, hít thở",
+   "/briːð/",
+   "Air goes into his nose and comes out of his mouth. We breathe all day and all night."
   ],
   [
    "heat",
-   "what you feel from a fire or the sun; it makes things hot",
-   "nhiệt, sức nóng",
+   "to make something hot",
+   "đun nóng, làm nóng",
    "/hiːt/",
-   "The fire is very hot. We can feel the heat."
+   "The water in the pot is on the fire. We heat water to make tea."
+  ],
+  [
+   "boil",
+   "to get very hot and make a lot of bubbles",
+   "sôi",
+   "/bɔɪl/",
+   "The water is very, very hot. Look at all the bubbles! The water is starting to boil."
   ],
   [
    "steam",
    "the hot gas that comes from very hot water",
    "hơi nước",
    "/stiːm/",
-   "The tea is very hot. Look at the white steam above the cup!"
+   "The red pot is very hot. Something white is coming out of it. It's steam."
+  ],
+  [
+   "snow",
+   "soft, white, cold stuff that falls from the sky in winter",
+   "tuyết",
+   "/snəʊ/",
+   "It's white and cold, and it falls from the sky. You can make a snowman with snow."
   ],
   [
    "ice",
    "water that is very cold and hard",
    "nước đá, băng",
    "/aɪs/",
-   "It's cold, hard water. We put it in drinks. It's ice."
+   "This big block was water. Now it's cold and hard. It's ice."
   ],
   [
    "freeze",
    "to get very cold and change into ice",
    "đóng băng",
    "/friːz/",
-   "It's very cold in winter. The water in the lake can freeze."
+   "It's very, very cold, so the water changes into ice. Water can freeze."
   ],
   [
    "melt",
    "to get warm and change from a solid into a liquid",
    "tan chảy",
    "/melt/",
-   "The sun is hot. Ice creams melt in the sun."
-  ],
-  [
-   "ice pop",
-   "cold, sweet, frozen juice on a stick",
-   "kem que",
-   "/ˈaɪs pɒp/",
-   "It's cold and sweet, and it's on a stick. It's an ice pop."
-  ],
-  [
-   "balloon",
-   "a thin rubber bag; you fill it with air for a party",
-   "bóng bay",
-   "/bəˈluːn/",
-   "It's red and it's full of air. It's a balloon."
-  ],
-  [
-   "kettle",
-   "you use it to make water very hot for tea",
-   "ấm đun nước",
-   "/ˈketl/",
-   "We make hot water for tea in it. It's a kettle."
-  ],
-  [
-   "popcorn",
-   "a snack from corn; it gets big and white when it is hot",
-   "bỏng ngô",
-   "/ˈpɒpkɔːn/",
-   "We eat this snack when we watch a film. It's popcorn."
-  ],
-  [
-   "icicle",
-   "a long, thin piece of ice that hangs from a roof",
-   "cột băng, nhũ băng",
-   "/ˈaɪsɪkl/",
-   "It's long, thin ice, and it hangs from the roof. It's an icicle."
-  ],
-  [
-   "candle",
-   "a stick of wax; it burns and gives light",
-   "cây nến",
-   "/ˈkændl/",
-   "It gives light, and it gets shorter when it burns. It's a candle."
+   "It's hot today, and the ice pop is on the ground. It is starting to melt."
   ]
  ],
  "grammar": [
   {
    "name": "was / were (simple past of be)",
-   "note": "It was a solid. Now it is a liquid. / The balloons were small. Now they are big."
+   "note": "It was a solid. Now it is a liquid. / The snow was a solid and now it's a liquid."
   },
   {
    "name": "Cause and effect: when, because, so",
-   "note": "When water gets very cold, it freezes. / It's big, because there is air in it."
+   "note": "When water gets very cold, it freezes. / It's thick, so it moves slowly."
   }
  ]
 });
