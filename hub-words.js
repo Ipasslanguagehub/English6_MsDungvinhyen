@@ -707,3 +707,125 @@ window.VOCAB_LESSONS.push({
   }
  ]
 });
+window.VOCAB_LESSONS.push({
+ "id": "tlu3",
+ "unit": "Tùng Lâm - Discovery 2 · Unit 3",
+ "title": "How do things change?",
+ "words": [
+  [
+   "flow",
+   "to move along like water in a river",
+   "chảy",
+   "/fləʊ/",
+   "The water moves down the hill to the sea. Rivers flow."
+  ],
+  [
+   "solid",
+   "something hard that keeps its shape, like a rock",
+   "chất rắn",
+   "/ˈsɒlɪd/",
+   "A rock is hard and you can hold it. It's a solid."
+  ],
+  [
+   "liquid",
+   "something you can pour, like water or juice",
+   "chất lỏng",
+   "/ˈlɪkwɪd/",
+   "You can pour juice into a glass. Juice is a liquid."
+  ],
+  [
+   "gas",
+   "something like air: it is not a solid and not a liquid",
+   "chất khí",
+   "/ɡæs/",
+   "There are bubbles in this drink. There is gas in the bubbles."
+  ],
+  [
+   "heat",
+   "what you feel from a fire or the sun; it makes things hot",
+   "nhiệt, sức nóng",
+   "/hiːt/",
+   "The fire is very hot. We can feel the heat."
+  ],
+  [
+   "steam",
+   "the hot gas that comes from very hot water",
+   "hơi nước",
+   "/stiːm/",
+   "The tea is very hot. Look at the white steam above the cup!"
+  ],
+  [
+   "ice",
+   "water that is very cold and hard",
+   "nước đá, băng",
+   "/aɪs/",
+   "It's cold, hard water. We put it in drinks. It's ice."
+  ],
+  [
+   "freeze",
+   "to get very cold and change into ice",
+   "đóng băng",
+   "/friːz/",
+   "It's very cold in winter. The water in the lake can freeze."
+  ],
+  [
+   "melt",
+   "to get warm and change from a solid into a liquid",
+   "tan chảy",
+   "/melt/",
+   "The sun is hot. Ice creams melt in the sun."
+  ],
+  [
+   "ice pop",
+   "cold, sweet, frozen juice on a stick",
+   "kem que",
+   "/ˈaɪs pɒp/",
+   "It's cold and sweet, and it's on a stick. It's an ice pop."
+  ],
+  [
+   "balloon",
+   "a thin rubber bag; you fill it with air for a party",
+   "bóng bay",
+   "/bəˈluːn/",
+   "It's red and it's full of air. It's a balloon."
+  ],
+  [
+   "kettle",
+   "you use it to make water very hot for tea",
+   "ấm đun nước",
+   "/ˈketl/",
+   "We make hot water for tea in it. It's a kettle."
+  ],
+  [
+   "popcorn",
+   "a snack from corn; it gets big and white when it is hot",
+   "bỏng ngô",
+   "/ˈpɒpkɔːn/",
+   "We eat this snack when we watch a film. It's popcorn."
+  ],
+  [
+   "icicle",
+   "a long, thin piece of ice that hangs from a roof",
+   "cột băng, nhũ băng",
+   "/ˈaɪsɪkl/",
+   "It's long, thin ice, and it hangs from the roof. It's an icicle."
+  ],
+  [
+   "candle",
+   "a stick of wax; it burns and gives light",
+   "cây nến",
+   "/ˈkændl/",
+   "It gives light, and it gets shorter when it burns. It's a candle."
+  ]
+ ],
+ "grammar": [
+  {
+   "name": "was / were (simple past of be)",
+   "note": "It was a solid. Now it is a liquid. / The balloons were small. Now they are big."
+  },
+  {
+   "name": "Cause and effect: when, because, so",
+   "note": "When water gets very cold, it freezes. / It's big, because there is air in it."
+  }
+ ]
+});
