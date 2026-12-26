@@ -709,7 +709,7 @@ window.VOCAB_LESSONS.push({
 });
 window.VOCAB_LESSONS.push({
  "id": "tlu3",
- "unit": "Tùng Lâm - Discovery 2 · Unit 3",
+ "unit": "Discovery 2 · Unit 3",
  "title": "How do things change?",
  "words": [
   [
