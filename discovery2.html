@@ -43,7 +43,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85em;text-align:center}
     <div class="logo">📘</div>
     <div>
       <h1>Tùng Lâm - Discovery 2</h1>
-      <p class="sub">Choose a unit. Learn the words, then complete the missions!</p>
+      <p class="sub">Choose a unit. Learn the phrases, then complete the missions!</p>
     </div>
   </header>
   <div class="top"><a class="btn" href="index.html">🏠 Home</a><a class="btn g" href="https://cec.com.vn/book/dis2/" target="_blank" rel="noopener">📘 Open the book</a></div>
@@ -53,10 +53,11 @@ footer{margin-top:40px;color:var(--muted);font-size:.85em;text-align:center}
 /* To add a unit: make its page, then write the file name in "file". file: "" = "Coming soon". */
 const UNITS = [
   { unit: "Unit 1", title: "Animals", file: "discovery2-u1.html", emoji: "🐸🐟", colors: ["#2f6fdf", "#7fd1c7"],
-    about: "Skin, scales, feathers, fur and more. Slides, Word Quest and 7 missions.", words: ["skin", "mammals", "eggs", "amphibians", "scales", "gills", "feathers", "wings", "fur", "mice", "hamster", "live on land", "live in water", "lay eggs"] },
-  { unit: "Unit 2", title: "Unit 2", file: "", emoji: "📗", colors: ["#5b8c5a", "#cfe3a1"], about: "", words: [] },
+    about: "Skin, scales, feathers, fur and more. Slides, Word Quest and 7 missions.", words: ["land mammals", "breathe and move", "wings and feathers", "keep them warm", "cover their bodies", "eggs with hard shells", "lay eggs", "breathe in water", "scales all over their bodies", "fins and tails", "live on land", "live in water", "wet skin", "drink milk from their mothers"] },
+  { unit: "Unit 2", title: "Animal adventures", file: "discovery2-u2.html", emoji: "🐱🐦", colors: ["#5b8c5a", "#cfe3a1"],
+    about: "Hunt, chase, escape! Slides, Word Quest and 9 missions.", words: ["eat worms and berries", "hunt for mice", "try to catch", "always escape", "creep through the garden", "fly from tree to tree", "very nervous", "hear a noise", "try to fight", "peck a pinecone", "climb up the tree", "wait for a long time", "know the way home", "squawk happily", "safe at home"] },
   { unit: "Unit 3", title: "How do things change?", file: "tunglam-discovery2.html", emoji: "🧊💨", colors: ["#2C7DA0", "#F2B33D"],
-    about: "Solids, liquids and gases. Slides, Word Quest and 9 missions.", words: ["state", "solid", "liquid", "gas", "flow", "thick", "thin", "breathe", "heat", "boil", "steam", "snow", "ice", "freeze", "melt"] },
+    about: "Solids, liquids and gases. Slides, Word Quest and 9 missions.", words: ["three different states", "see and feel solids", "juice and milkshakes", "can flow", "a thick liquid", "a thin liquid", "the air that you breathe", "can't see a gas", "on a windy day", "heat water", "boil and change to steam", "make water very cold", "freeze and change to ice", "heat up and melt", "change back to water"] },
   { unit: "Unit 4", title: "Unit 4", file: "", emoji: "📙", colors: ["#a8577e", "#f3b9a0"], about: "", words: [] }
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -65,7 +66,7 @@ document.getElementById("list").innerHTML = UNITS.map(u => { const t = u.file ? 
   return `<${t} class="lesson${u.file ? "" : " soon"}"${u.file ? ` href="${u.file}" data-file="${u.file}"` : ""}>
     <div class="cover" style="background:linear-gradient(135deg,${u.colors[0]},${u.colors[1]})"><span class="tag">${u.unit}</span>${u.file && opened(u.file) ? '<span class="done">✓ Opened</span>' : ""}<span>${u.emoji}</span></div>
     <div class="body"><h2>${esc(u.title)}</h2>${u.about ? `<p>${esc(u.about)}</p>` : ""}
-      ${u.words.length ? `<div class="words">${u.words.slice(0, 9).map(w => `<span>${esc(w)}</span>`).join("")}</div>` : ""}
+      ${u.words.length ? `<div class="words">${u.words.slice(0, 5).map(w => `<span>${esc(w)}</span>`).join("")}</div>` : ""}
       <span class="go">${u.file ? "Start unit ›" : "Coming soon"}</span></div></${t}>`; }).join("");
 document.getElementById("list").addEventListener("click", e => { const a = e.target.closest("a.lesson"); if (a) try { localStorage.setItem("visited:" + a.dataset.file, "1"); } catch (_) {} });
 </script>

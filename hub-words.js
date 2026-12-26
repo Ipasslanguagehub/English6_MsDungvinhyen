@@ -466,102 +466,102 @@ window.VOCAB_LESSONS.push({
  "title": "Animals",
  "words": [
   [
-   "skin",
-   "the outside layer of an animal's or a person's body",
-   "da",
-   "/skɪn/",
-   "An elephant has thick, grey skin."
+   "land mammals",
+   "animals with hair or fur that live on the ground, not in water",
+   "động vật có vú trên cạn",
+   "/ˈlænd ˌmæməlz/",
+   "Giraffes and zebras have hair, and they walk on the ground. They are land mammals."
   ],
   [
-   "mammals",
-   "animals with hair or fur that feed their babies milk",
-   "động vật có vú",
-   "/ˈmæməlz/",
-   "Zebras and giraffes are mammals."
+   "breathe and move",
+   "to take in air and go from one place to another",
+   "thở và di chuyển",
+   "/ˌbriːð ən ˈmuːv/",
+   "My hamster runs fast, and air goes in and out of its little nose. All animals breathe and move."
   ],
   [
-   "eggs",
-   "round shells that a baby animal grows in before it is born",
-   "trứng",
-   "/egz/",
-   "The hen has four brown eggs in its nest."
+   "wings and feathers",
+   "two things that help birds fly",
+   "cánh và lông vũ",
+   "/ˌwɪŋz ən ˈfeðəz/",
+   "This big, white bird is flying over the water. Birds fly with their wings and feathers."
   ],
   [
-   "amphibians",
-   "animals that can live on land and in water, like frogs",
-   "động vật lưỡng cư",
-   "/æmˈfɪbiənz/",
-   "A frog is one of the amphibians."
+   "keep them warm",
+   "to stop animals or people from getting cold",
+   "giữ ấm cho chúng",
+   "/ˌkiːp ðəm ˈwɔːm/",
+   "It's cold, but cats have thick, soft fur. Their fur can keep them warm."
   ],
   [
-   "scales",
-   "small, hard, flat pieces that cover the body of a fish",
-   "vảy",
-   "/skeɪlz/",
-   "This fish has shiny scales."
+   "cover their bodies",
+   "to be all over the outside of animals",
+   "bao phủ cơ thể chúng",
+   "/ˌkʌvə ðeə ˈbɒdiz/",
+   "Look at these beautiful colours! Birds have feathers from head to tail. The feathers cover their bodies."
   ],
   [
-   "gills",
-   "body parts that fish use to breathe under water",
-   "mang cá",
-   "/ɡɪlz/",
-   "Fish breathe in water with their gills."
-  ],
-  [
-   "feathers",
-   "the light, soft parts that cover a bird's body",
-   "lông vũ",
-   "/ˈfeðəz/",
-   "The parrot has bright green feathers."
-  ],
-  [
-   "wings",
-   "the parts that a bird uses to fly",
-   "cánh",
-   "/wɪŋz/",
-   "The pelican opens its big white wings."
-  ],
-  [
-   "fur",
-   "the thick, soft hair that covers some animals",
-   "lông (thú)",
-   "/fɜː/",
-   "My cat has soft, warm fur."
-  ],
-  [
-   "mice",
-   "small animals with long tails; more than one mouse",
-   "những con chuột nhắt",
-   "/maɪs/",
-   "The cat is hunting the mice in the kitchen."
-  ],
-  [
-   "hamster",
-   "a small pet animal with big cheeks for holding food",
-   "chuột hamster",
-   "/ˈhæmstə/",
-   "My hamster likes to eat seeds."
-  ],
-  [
-   "live on land",
-   "to live on the ground, not in water",
-   "sống trên cạn",
-   "/lɪv ɒn lænd/",
-   "Elephants live on land in Africa."
-  ],
-  [
-   "live in water",
-   "to live in the sea, a river or a lake",
-   "sống dưới nước",
-   "/lɪv ɪn ˈwɔːtə/",
-   "Fish live in water."
+   "eggs with hard shells",
+   "baby birds grow in these; the outside is not soft",
+   "trứng có vỏ cứng",
+   "/ˌeɡz wɪð ˌhɑːd ˈʃelz/",
+   "They are brown, and they are in the nest. Be careful, they can break! Birds lay eggs with hard shells."
   ],
   [
    "lay eggs",
-   "to make eggs come out of the body",
+   "(an animal) to make eggs and put them in a nest or in water",
    "đẻ trứng",
-   "/leɪ egz/",
-   "Birds lay eggs in a nest."
+   "/ˌleɪ ˈeɡz/",
+   "The brown hen sits in her nest. There are three eggs under her. Hens lay eggs."
+  ],
+  [
+   "breathe in water",
+   "to take in air when you are under the water",
+   "thở dưới nước",
+   "/ˌbriːð ɪn ˈwɔːtə/",
+   "Look at the arrow! This is a gill. Fish have gills, so they can breathe in water."
+  ],
+  [
+   "scales all over their bodies",
+   "small, hard, flat pieces on every part of a fish",
+   "vảy khắp cơ thể",
+   "/ˌskeɪlz ɔːl ˌəʊvə ðeə ˈbɒdiz/",
+   "They are small, grey and hard, and they keep fish safe. Fish have scales all over their bodies."
+  ],
+  [
+   "fins and tails",
+   "two parts of a fish that help it swim",
+   "vây và đuôi",
+   "/ˌfɪnz ən ˈteɪlz/",
+   "Look at the red arrows! Fish don't have legs. They swim with their fins and tails."
+  ],
+  [
+   "live on land",
+   "to have a home on the ground, not in water",
+   "sống trên cạn",
+   "/ˌlɪv ɒn ˈlænd/",
+   "An elephant is walking to the tree. Elephants live on land."
+  ],
+  [
+   "live in water",
+   "to have a home in a river, a lake or the sea",
+   "sống dưới nước",
+   "/ˌlɪv ɪn ˈwɔːtə/",
+   "There are fish, whales and dolphins in the blue sea. They live in water."
+  ],
+  [
+   "wet skin",
+   "the outside of a frog's body: it is not dry",
+   "da ẩm ướt",
+   "/ˌwet ˈskɪn/",
+   "Frogs live near water, so they are not dry. Frogs have wet skin."
+  ],
+  [
+   "drink milk from their mothers",
+   "what baby mammals do when they are hungry",
+   "uống sữa từ mẹ",
+   "/ˌdrɪŋk ˈmɪlk frəm ðeə ˈmʌðəz/",
+   "The kittens are very small and hungry. Baby cats drink milk from their mothers."
   ]
  ],
  "grammar": []
@@ -708,114 +708,240 @@ window.VOCAB_LESSONS.push({
  ]
 });
 window.VOCAB_LESSONS.push({
+ "id": "disc2u2",
+ "unit": "Discovery 2 · Unit 2",
+ "title": "Animal adventures",
+ "words": [
+  [
+   "eat worms and berries",
+   "to have small animals from the ground and little round fruits for food",
+   "ăn giun và quả mọng",
+   "/iːt ˈwɜːmz ən ˈberiz/",
+   "Worms live in the ground, and berries grow on small trees. Many birds eat worms and berries."
+  ],
+  [
+   "hunt for mice",
+   "to look for small animals with long tails and catch them",
+   "săn chuột",
+   "/hʌnt fə ˈmaɪs/",
+   "The cat is hungry. It looks for little animals with long tails. Cats hunt for mice."
+  ],
+  [
+   "try to catch",
+   "to run after someone or something because you want to get it",
+   "cố gắng bắt",
+   "/ˌtraɪ tə ˈkætʃ/",
+   "The dog runs after the cat, but the cat is fast. Dogs often try to catch cats."
+  ],
+  [
+   "always escape",
+   "to get away every time",
+   "luôn trốn thoát",
+   "/ˈɔːlweɪz ɪˈskeɪp/",
+   "The gate is open again, and the horses are running out. These horses always escape!"
+  ],
+  [
+   "creep through the garden",
+   "to move slowly and quietly across the grass and flowers",
+   "đi rón rén qua khu vườn",
+   "/kriːp θruː ðə ˈɡɑːdn/",
+   "Shh! The kitten moves slowly and quietly in the grass. It likes to creep through the garden."
+  ],
+  [
+   "fly from tree to tree",
+   "to use wings to go to one tree, and then to another one",
+   "bay từ cây này sang cây khác",
+   "/flaɪ frəm ˌtriː tə ˈtriː/",
+   "This bird doesn't stay in one place. It opens its wings and goes to the next tree. Birds fly from tree to tree."
+  ],
+  [
+   "very nervous",
+   "really worried, for example before a test",
+   "rất lo lắng, hồi hộp",
+   "/ˌveri ˈnɜːvəs/",
+   "He has a test today, and he can't smile. He is very nervous."
+  ],
+  [
+   "hear a noise",
+   "to know with your ears that there is a sound",
+   "nghe thấy tiếng động",
+   "/hɪər ə ˈnɔɪz/",
+   "She stops and puts her hand to her ear. What's that? She can hear a noise."
+  ],
+  [
+   "try to fight",
+   "to want to hit or push someone because you are angry",
+   "cố đánh nhau, cố chống lại",
+   "/ˌtraɪ tə ˈfaɪt/",
+   "The two deer are angry. They push each other with their heads. They try to fight."
+  ],
+  [
+   "peck a pinecone",
+   "(a bird) to hit a hard, brown thing from a tree with its mouth",
+   "mổ quả thông",
+   "/pek ə ˈpaɪnkəʊn/",
+   "This bird has a long, hard mouth. The brown thing comes from a tall tree. The bird can peck a pinecone."
+  ],
+  [
+   "climb up the tree",
+   "to go up to the top of a tall plant with hands and feet",
+   "trèo lên cây",
+   "/ˌklaɪm ʌp ðə ˈtriː/",
+   "The cat uses its four feet and goes up, up, up! It can climb up the tree."
+  ],
+  [
+   "wait for a long time",
+   "to stay in one place for many minutes or hours",
+   "đợi rất lâu",
+   "/weɪt fər ə ˌlɒŋ ˈtaɪm/",
+   "It's four o'clock, and there is still no bus. Sometimes we wait for a long time."
+  ],
+  [
+   "know the way home",
+   "to know how to go back to your house",
+   "biết đường về nhà",
+   "/nəʊ ðə ˌweɪ ˈhəʊm/",
+   "Left or right? She can't find her house. She doesn't know the way home."
+  ],
+  [
+   "squawk happily",
+   "(a bird) to make a loud noise because it feels good",
+   "kêu quang quác vui vẻ",
+   "/ˌskwɔːk ˈhæpɪli/",
+   "The parrot feels good today. It opens its mouth and makes a loud noise. Parrots can squawk happily."
+  ],
+  [
+   "safe at home",
+   "in your house, with no danger",
+   "an toàn ở nhà",
+   "/ˌseɪf ət ˈhəʊm/",
+   "It's raining, but the cat is in its warm house. It is safe at home."
+  ]
+ ],
+ "grammar": [
+  {
+   "name": "Present simple: he / she / it + -s",
+   "note": "Coco hunts for mice. / Pip pecks a pinecone. / Rio squawks happily."
+  },
+  {
+   "name": "try to + verb",
+   "note": "Coco tries to catch the horses. / They try to fight."
+  },
+  {
+   "name": "Adverbs: always, often, slowly, happily",
+   "note": "The horses always escape. / She creeps very slowly. / He squawks happily."
+  }
+ ]
+});
+window.VOCAB_LESSONS.push({
  "id": "tlu3",
  "unit": "Discovery 2 · Unit 3",
  "title": "How do things change?",
  "words": [
   [
-   "state",
-   "what a thing is: a solid, a liquid or a gas",
-   "trạng thái, thể",
-   "/steɪt/",
-   "Ice, water and steam: water can be in three states."
+   "three different states",
+   "solid, liquid and gas",
+   "ba trạng thái (thể) khác nhau",
+   "/θriː ˌdɪfrənt ˈsteɪts/",
+   "Ice is hard, water is wet, and steam is hot. Water can be in three different states."
   ],
   [
-   "solid",
-   "something you can hold; it keeps its shape",
-   "chất rắn",
-   "/ˈsɒlɪd/",
-   "These blocks are made of wood. You can hold one in your hand. A block is a solid."
+   "see and feel solids",
+   "to look at hard or soft things and touch them",
+   "nhìn và chạm thấy chất rắn",
+   "/ˌsiː ən ˌfiːl ˈsɒlɪdz/",
+   "Look at these wooden blocks! You can touch them with your hands. We can see and feel solids."
   ],
   [
-   "liquid",
-   "something you can pour, like water or juice",
-   "chất lỏng",
-   "/ˈlɪkwɪd/",
-   "There is juice in the bottles. You can pour it or drink it. Juice is a liquid."
+   "juice and milkshakes",
+   "cold, sweet liquids that you can drink",
+   "nước ép và sữa lắc",
+   "/ˌdʒuːs ən ˈmɪlkʃeɪks/",
+   "They are cold and sweet, and they have many colours. We drink them from bottles. We love juice and milkshakes!"
   ],
   [
-   "gas",
-   "something like air: it is not a solid and not a liquid",
-   "chất khí",
-   "/ɡæs/",
-   "The balloon gets bigger and bigger. It is full of gas."
+   "can flow",
+   "can move along like water in a river",
+   "có thể chảy",
+   "/kən ˈfləʊ/",
+   "The water moves down the rocks to the river. All liquids can flow."
   ],
   [
-   "flow",
-   "to move along like water in a river",
-   "chảy",
-   "/fləʊ/",
-   "The water moves down the rocks to the river. Water can flow."
+   "a thick liquid",
+   "something like honey: you can pour it, but it moves slowly",
+   "chất lỏng đặc, sánh",
+   "/ə ˌθɪk ˈlɪkwɪd/",
+   "Honey doesn't move fast. It goes down very slowly. It is a thick liquid."
   ],
   [
-   "thick",
-   "a thick liquid moves slowly, like honey",
-   "đặc, sánh",
-   "/θɪk/",
-   "Honey doesn't move fast. It goes down very slowly. It is thick."
+   "a thin liquid",
+   "something like water: you can pour it, and it moves fast",
+   "chất lỏng loãng",
+   "/ə ˌθɪn ˈlɪkwɪd/",
+   "Water isn't like honey. It comes out very fast. It is a thin liquid."
   ],
   [
-   "thin",
-   "a thin liquid moves fast and easily, like water",
-   "loãng",
-   "/θɪn/",
-   "Water isn't like honey. It comes out very fast. It is thin."
+   "the air that you breathe",
+   "the gas that goes into your nose and comes out again",
+   "không khí mà bạn hít thở",
+   "/ði ˈeə ðət juː ˌbriːð/",
+   "It goes into your nose and comes out of your mouth, all day and all night. It is the air that you breathe."
   ],
   [
-   "breathe",
-   "to take air into your body and let it out again",
-   "thở, hít thở",
-   "/briːð/",
-   "Air goes into his nose and comes out of his mouth. We breathe all day and all night."
+   "can't see a gas",
+   "to look at something like air, but nothing is there for your eyes",
+   "không thể nhìn thấy chất khí",
+   "/kɑːnt ˌsiː ə ˈɡæs/",
+   "The balloon is full, but it looks empty. We usually can't see a gas."
   ],
   [
-   "heat",
-   "to make something hot",
-   "đun nóng, làm nóng",
-   "/hiːt/",
-   "The water in the pot is on the fire. We heat water to make tea."
+   "on a windy day",
+   "when the air outside moves fast",
+   "vào một ngày nhiều gió",
+   "/ɒn ə ˌwɪndi ˈdeɪ/",
+   "The air moves fast, and the leaves fly away. Hold your hat on a windy day!"
   ],
   [
-   "boil",
-   "to get very hot and make a lot of bubbles",
-   "sôi",
-   "/bɔɪl/",
-   "The water is very, very hot. Look at all the bubbles! The water is starting to boil."
+   "heat water",
+   "to put water on the fire and make it hot",
+   "đun nóng nước",
+   "/ˌhiːt ˈwɔːtə/",
+   "The pot is on the fire. We heat water to make tea."
   ],
   [
-   "steam",
-   "the hot gas that comes from very hot water",
-   "hơi nước",
-   "/stiːm/",
-   "The red pot is very hot. Something white is coming out of it. It's steam."
+   "boil and change to steam",
+   "(water) to get very hot, make bubbles and become a gas",
+   "sôi và biến thành hơi nước",
+   "/ˌbɔɪl ən ˌtʃeɪndʒ tə ˈstiːm/",
+   "The red pot is very, very hot. Something white is coming out of it. The water can boil and change to steam."
   ],
   [
-   "snow",
-   "soft, white, cold stuff that falls from the sky in winter",
-   "tuyết",
-   "/snəʊ/",
-   "It's white and cold, and it falls from the sky. You can make a snowman with snow."
+   "make water very cold",
+   "to take the heat away from water, for example in the freezer",
+   "làm cho nước rất lạnh",
+   "/ˌmeɪk ˌwɔːtə ˌveri ˈkəʊld/",
+   "It is winter, and the snow is falling. Cold weather can make water very cold."
   ],
   [
-   "ice",
-   "water that is very cold and hard",
-   "nước đá, băng",
-   "/aɪs/",
-   "This big block was water. Now it's cold and hard. It's ice."
+   "freeze and change to ice",
+   "(water) to get very cold and become hard",
+   "đóng băng và biến thành đá",
+   "/ˌfriːz ən ˌtʃeɪndʒ tu ˈaɪs/",
+   "This big block was water. Now it's cold and hard. Water can freeze and change to ice."
   ],
   [
-   "freeze",
-   "to get very cold and change into ice",
-   "đóng băng",
-   "/friːz/",
-   "It's very, very cold, so the water changes into ice. Water can freeze."
+   "heat up and melt",
+   "to get warm and become a liquid",
+   "nóng lên và tan chảy",
+   "/ˌhiːt ˌʌp ən ˈmelt/",
+   "The ice pop is on the ground, and the sun is hot. Ice pops heat up and melt."
   ],
   [
-   "melt",
-   "to get warm and change from a solid into a liquid",
-   "tan chảy",
-   "/melt/",
-   "It's hot today, and the ice pop is on the ground. It is starting to melt."
+   "change back to water",
+   "to become water again",
+   "biến trở lại thành nước",
+   "/tʃeɪndʒ ˌbæk tə ˈwɔːtə/",
+   "The snowman is getting smaller, and the ground is wet. Snow can change back to water."
   ]
  ],
  "grammar": [
