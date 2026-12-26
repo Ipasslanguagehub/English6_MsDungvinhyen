@@ -46,6 +46,13 @@ label.f{display:grid;gap:4px;font-weight:700;font-size:14.5px}
 .opt:has(input:checked){border-color:var(--blue);background:var(--tint)}
 .opt input{margin:0}
 .topicname{width:100%;font-weight:700;font-size:14px;color:var(--soft);margin:6px 0 2px}
+/* who gets the homework */
+.who{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:14px 0 0}
+.who legend{font-weight:700;font-size:14.5px;padding:0 6px}
+.who .opts{display:flex;flex-wrap:wrap;gap:8px}
+.who .opt{font-size:16px;padding:7px 12px}
+#whoList{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.badge.one{background:light-dark(#ffe9d6,#40291a);color:light-dark(#a84300,#ffb27a)}
 /* list */
 .alist{display:grid;gap:12px}
 .acard{border:2px solid var(--line);border-left:8px solid var(--blue);border-radius:16px;padding:12px 14px}
@@ -194,6 +201,13 @@ table.stu{width:100%;border-collapse:collapse;font-size:15px}
           <label class="f">Start (students see it from)<input id="fStart" type="datetime-local" required></label>
           <label class="f">Deadline<input id="fDue" type="datetime-local" required></label>
         </div>
+        <fieldset class="who"><legend>👥 Who is it for?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="who" value="all" checked>All students</label>
+            <label class="opt"><input type="radio" name="who" value="some">Only the students I choose</label>
+          </div>
+          <div id="whoList" hidden><div class="opts" id="whoOpts"></div><p class="note" id="whoMsg" style="margin:8px 0 0"></p></div>
+        </fieldset>
         <label class="f" style="margin-top:12px">Note for students (optional)<textarea id="fNote" rows="2" placeholder="e.g. Learn the new words, then do the video activity before Friday."></textarea></label>
         <h3 style="margin:16px 0 0">Activities <span class="badge" id="pickCount">0 selected</span></h3>
         <div id="picker"></div>
@@ -210,7 +224,7 @@ table.stu{width:100%;border-collapse:collapse;font-size:15px}
       <div class="sumrow" id="repSum"></div>
       <div class="tbl-wrap"><table class="rep" id="repTable"></table></div>
       <p class="note" id="repOld" hidden>ℹ Only the score was saved for these results.</p>
-      <p class="note">👆 <b>Click a score</b> to see the student's answers (✓ right / ✗ wrong) for every try. Each cell = the student's best score · number of tries · <span class="late">⏰</span> = first done after the deadline. All students on the 👥 Students list appear here.</p>
+      <p class="note">👆 <b>Click a score</b> to see the student's answers (✓ right / ✗ wrong) for every try. Each cell = the student's best score · number of tries · <span class="late">⏰</span> = first done after the deadline. Everyone who was given this homework appears here.</p>
       <div class="qa" id="repQs"></div>
     </div>
     <dialog class="det" id="detDlg"><div class="row" style="justify-content:space-between"><h2 style="margin:0" id="detTitle"></h2><button class="btn ghost sm" type="button" id="detClose">✕ Close</button></div><div id="detBody"></div></dialog>
@@ -227,7 +241,7 @@ function secretHelp(e){
   return `<div class="note" style="margin-top:8px;text-align:left"><b>What "wrong secret" means:</b> the Cloudflare Worker <b>ielts082026</b> and the Google Sheet script do not have the same password (this is <b>not</b> the teacher password).<ul style="margin:6px 0 0 18px">${v}<li>Fix: copy the text between the quotes on line 4 (<code>SECRET</code>) of Apps Script → Cloudflare → ielts082026 → Settings → Variables and Secrets → SHEET_SECRET → ✏️ → paste → <b>Deploy</b>.</li></ul></div>`;
 }
 window.ROLL_SPEAK_CONFIG = {aiUrl: "https://ielts082026.dothithanhdung.workers.dev"};</script>
-<script src="hub-homework.js?v=1798000003"></script>
+<script src="hub-homework.js?v=1798000004"></script>
 <script src="hub-words.js?v=5"></script>
 <script src="testdesign.js?v=4"></script>
 <script>
@@ -269,16 +283,17 @@ $('reload').onclick = reloadList;
 function status(a){ const now = Date.now(); return new Date(a.start) > now ? 'future' : a.due && new Date(a.due) < now ? 'past' : 'now'; }
 // every lesson in the hub's list (new lessons are included by themselves)
 const HUB = id => Assign.catalogue().some(c => c.id === id);
+const whoText = a => a.to.length ? a.to.join(', ') : 'All students';
 function drawList(){
   const order = {now:0, future:1, past:2};
   const L = list.filter(a => a.items.some(HUB)).sort((a,b) => order[status(a)] - order[status(b)] || new Date(a.due) - new Date(b.due));
-  // newest homework on top: for each class the one that started last (plus any not started yet); all the others go in a 📁 folder, newest first
+  // newest homework on top: for the whole class and for each chosen student / group the one that started last (plus any not started yet); all the others go in a 📁 folder, newest first
   const byStart = (a, b) => new Date(b.start) - new Date(a.start), top = new Set(), seen = new Set();
   L.filter(a => status(a) === 'future').forEach(a => top.add(a));
-  L.filter(a => status(a) !== 'future').sort(byStart).forEach(a => { if(!seen.has(a.cls)){ seen.add(a.cls); top.add(a); } });
+  L.filter(a => status(a) !== 'future').sort(byStart).forEach(a => { const k = a.cls + '|' + a.to.map(Assign.nameKey).sort().join(); if(!seen.has(k)){ seen.add(k); top.add(a); } });
   const card = a => { const st = status(a);
-    return `<div class="acard ${st}"><h3>${esc(a.title)} <span class="badge">${st==='now'?'Open':st==='future'?'Not started yet':'Finished'}</span></h3>
-      <p class="meta">Class ${esc(a.cls)} · ${fmt(a.start)} → <b>${fmt(a.due)}</b> · ${a.items.length} activit${a.items.length>1?'ies':'y'}</p>
+    return `<div class="acard ${st}"><h3>${esc(a.title)} <span class="badge">${st==='now'?'Open':st==='future'?'Not started yet':'Finished'}</span>${a.to.length ? `<span class="badge one">👤 ${esc(whoText(a))}</span>` : ''}</h3>
+      <p class="meta">${a.to.length ? '' : 'All students · '}${fmt(a.start)} → <b>${fmt(a.due)}</b> · ${a.items.length} activit${a.items.length>1?'ies':'y'}</p>
       ${a.note ? `<p style="margin:0 0 8px">${esc(a.note)}</p>` : ''}
       <div class="row"><button class="btn sm" type="button" data-rep="${esc(a.id)}">📊 Report</button><button class="btn ghost sm" type="button" data-edit="${esc(a.id)}">✏️ Edit</button><button class="btn ghost sm" type="button" data-copy="${esc(a.id)}">⧉ Copy</button><button class="btn ghost sm" type="button" data-del="${esc(a.id)}">🗑 Delete</button></div></div>`; };
   const latest = L.filter(a => top.has(a)), older = L.filter(a => !top.has(a)).sort(byStart);
@@ -322,7 +337,7 @@ function givenMap(){
   return m;
 }
 const dshort = d => d ? new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short'}) : '?';
-const gTitle = g => 'Already given:\n' + g.map(a => `• ${a.title} – class ${a.cls}, ${dshort(a.start)}`).join('\n');
+const gTitle = g => 'Already given:\n' + g.map(a => `• ${a.title} – ${whoText(a)}, ${dshort(a.start)}`).join('\n');
 const gTag = g => g && g.length ? ` <span class="gtag">✓ ${dshort(g[0].start)}${g.length > 1 ? ' ×' + g.length : ''}</span>` : '';
 // the box next to a lesson name ticks / unticks all its activities; it shows ✓ when all are ticked, – when some are
 function syncAll(){ $('picker').querySelectorAll('.pick').forEach(p => { const its = [...p.querySelectorAll('input.it')], n = its.filter(i => i.checked).length, a = p.querySelector('input.all'); if(!a) return; a.checked = n === its.length && n > 0; a.indeterminate = n > 0 && n < its.length; }); }
@@ -336,12 +351,32 @@ function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false;
 function leaveEdit(){ return !dirty || $('vEdit').hidden || confirm("You haven't saved this homework. Leave without saving?"); }
 window.addEventListener('beforeunload', e => { if(dirty && !$('vEdit').hidden){ e.preventDefault(); e.returnValue = ''; } });
 $('picker').addEventListener('click', e => { const b = e.target.closest('[data-none]'); if(b){ b.closest('.pick').querySelectorAll('input').forEach(i => i.checked = false); dirty = true; syncAll(); count(); } });
+// ---------- who gets it: all students, or only the chosen ones ----------
+const whoAll = () => $('aform').elements.who.value !== 'some';
+const whoPicked = () => [...$('whoOpts').querySelectorAll('input:checked')].map(i => i.value);
+function drawWho(sel){   // sel = names already chosen (a name that is no longer on the Students list stays visible)
+  const on = new Set(sel.map(Assign.nameKey)), known = new Set(students.map(s => Assign.nameKey(s.name)));
+  const names = students.map(s => s.name).sort((a,b) => a.localeCompare(b)).map(n => [n, n]).concat(sel.filter(n => !known.has(Assign.nameKey(n))).map(n => [n, students.length ? n + ' (not on the Students list)' : n]));
+  $('whoOpts').innerHTML = names.map(([n, text]) => `<label class="opt"><input type="checkbox" value="${esc(n)}" ${on.has(Assign.nameKey(n)) ? 'checked' : ''}>${esc(text)}</label>`).join('');
+  whoNote();
+}
+function whoNote(){
+  $('whoList').hidden = whoAll(); const p = whoPicked();
+  $('whoMsg').textContent = p.length ? `Only ${p.join(', ')} will see this homework.` : students.length ? 'Tick one or more students.' : 'No students yet. Add them in the 👥 Students tab.';
+}
+async function loadWho(){
+  if(!students.length){ $('whoMsg').textContent = 'Loading students…';
+    try{ students = (await api({type:'stu_list'})).students || []; }catch(e){ $('whoMsg').textContent = '❌ Could not load the students: ' + e.message; return; } }
+  drawWho(whoPicked());
+}
+$('aform').addEventListener('change', e => { if(e.target.name === 'who'){ whoNote(); if(!whoAll()) loadWho(); } else if(e.target.closest('#whoOpts')) whoNote(); });
 function openEdit(a){
   editing = a && a.id ? a.id : null;
   $('editTitle').textContent = editing ? '✏️ Edit homework' : '➕ New homework';
   const now = new Date(), due = new Date(now.getTime() + 7*86400000); due.setHours(21, 0, 0, 0);
   $('fTitle').value = a ? a.title : ''; $('fCls').value = 'English 6';
   $('fStart').value = local(a && a.start ? a.start : now); $('fDue').value = local(a && a.due ? a.due : due);
+  const to = a && a.to || []; $('aform').elements.who.value = to.length ? 'some' : 'all'; drawWho(to); if(to.length) loadWho();
   $('fNote').value = a ? a.note : ''; msg(''); dirty = false;
   drawPicker(new Set(a ? a.items : [])); view('edit');
   document.querySelectorAll('.tab')[1].setAttribute('aria-selected', 'true'); document.querySelectorAll('.tab')[0].setAttribute('aria-selected', 'false');
@@ -352,17 +387,22 @@ $('aform').onsubmit = async e => {
   e.preventDefault();
   const items = [...$('picker').querySelectorAll('input.it:checked')].map(i => i.value);
   if(!items.length){ msg('❌ Tick at least one activity first.', 'bad'); return; }
+  const to = whoAll() ? [] : whoPicked();
+  if(!whoAll() && !to.length){ msg('❌ Tick at least one student, or choose “All students”.', 'bad'); $('whoList').scrollIntoView({block:'center'}); return; }
   const start = new Date($('fStart').value), due = new Date($('fDue').value);
   if(isNaN(start) || isNaN(due)){ msg('❌ Choose a start and a deadline.', 'bad'); return; }
   if(due <= start){ msg('❌ The deadline must be after the start.', 'bad'); return; }
   $('saveBtn').disabled = true; msg('Saving…');
   try{
-    const r = await api({type:'asg_save', assignment:{id: editing, title: $('fTitle').value.trim(), cls: $('fCls').value.trim(), start: start.toISOString(), due: due.toISOString(), note: $('fNote').value.trim(), items}});
+    const r = await api({type:'asg_save', assignment:{id: editing, title: $('fTitle').value.trim(), cls: $('fCls').value.trim(), start: start.toISOString(), due: due.toISOString(), note: $('fNote').value.trim(), items, to}});
     dirty = false; msg('✅ Saved', 'good');
     await reloadList();
     if(!list.some(a => a.id === r.id)){ msg('⚠ Saved, but it does not come back in the list – check the Assignments tab in the Google Sheet.', 'bad'); $('saveBtn').disabled = false; return; }
+    const back = list.find(a => a.id === r.id), ks = L => L.map(Assign.nameKey).sort().join();
+    if(ks(back.to) !== ks(to)){ editing = r.id; msg('⚠ Saved, but the Google Sheet did not keep the chosen students, so EVERYONE can see this homework. Delete it and tell Claude.', 'bad'); $('saveBtn').disabled = false; return; }
     view('list');
-    toast(start <= new Date() ? '✅ Saved – students can see it now' : '✅ Saved – students will see it from ' + fmt(start));
+    const who = to.length ? to.join(', ') : 'all students';
+    toast(start <= new Date() ? `✅ Saved – ${who} can see it now` : `✅ Saved – ${who} will see it from ${fmt(start)}`);
   }catch(err){ msg('❌ Not saved: ' + err.message, 'bad'); $('saveHelp').innerHTML = secretHelp(err); }
   $('saveBtn').disabled = false;
 };
@@ -370,8 +410,15 @@ $('aform').onsubmit = async e => {
 // ---------- report ----------
 async function openReport(id){
   view('report'); $('repTitle').textContent = '📊 Report'; $('repMeta').textContent = 'Loading…'; $('repSum').innerHTML = ''; $('repTable').innerHTML = '';
-  try{ report = await api({type:'asg_report', id}); drawReport(); }catch(e){ $('repMeta').textContent = '❌ ' + e.message; }
+  try{ report = await api({type:'asg_report', id}); onlyChosen(report); drawReport(); }catch(e){ $('repMeta').textContent = '❌ ' + e.message; }
   $('repReload').onclick = () => openReport(id);
+}
+// homework for chosen students: the report shows only them (also the ones who haven't started)
+function onlyChosen(rep){
+  const a = rep.assignment; if(!a.to.length) return;
+  rep.results = rep.results.filter(r => Assign.isFor(a, r.name));
+  const have = new Map(rep.students.concat(rep.results.map(r => r.name)).map(n => [Assign.nameKey(n), n]));
+  rep.students = a.to.map(n => have.get(Assign.nameKey(n)) || n);
 }
 $('repBack').onclick = () => view('list');
 function table(){
@@ -392,7 +439,7 @@ function table(){
 function drawReport(){
   const a = report.assignment, rows = table(), n = a.items.length;
   $('repTitle').textContent = '📊 ' + a.title;
-  $('repMeta').textContent = `Class ${a.cls} · ${fmt(a.start)} → deadline ${fmt(a.due)} · ${n} activit${n>1?'ies':'y'}`;
+  $('repMeta').textContent = `${a.to.length ? '👤 Only ' + whoText(a) : 'All students'} · ${fmt(a.start)} → deadline ${fmt(a.due)} · ${n} activit${n>1?'ies':'y'}`;
   const all = rows.filter(r => r.done === n).length, some = rows.filter(r => r.done && r.done < n).length, none = rows.filter(r => !r.done).length;
   const pcts = rows.flatMap(r => r.cells.filter(Boolean).map(c => c.best.score / c.best.total));
   $('repSum').innerHTML = `<span class="sum"><b>${rows.length}</b>students</span><span class="sum"><b>${all}</b>finished everything</span><span class="sum"><b>${some}</b>started</span><span class="sum"><b>${none}</b>not started</span><span class="sum"><b>${pcts.length ? Math.round(pcts.reduce((x,y)=>x+y,0)/pcts.length*100) : 0}%</b>average score</span>`;
@@ -505,7 +552,11 @@ $('stuList').onclick = async e => {
     if(b.dataset.copyall) return copyText(students.slice().sort((a,b) => a.name.localeCompare(b.name)).map(loginText).join('\n\n'));
     if(b.dataset.copy1) return copyText(loginText(s));
     if(b.dataset.pw){ const p = prompt(`New password for ${s.name}:`, randPass()); if(p == null) return; await api({type:'stu_update', name: s.name, pass: p.trim()}); toast('🔑 Password changed – tell ' + s.name); }
-    if(b.dataset.ren){ const n = prompt(`New name for ${s.name} (their results move with them):`, s.name); if(n == null || !n.trim() || n.trim() === s.name) return; await api({type:'stu_update', name: s.name, newName: n.trim()}); toast('✏️ Renamed'); }
+    if(b.dataset.ren){ const n = prompt(`New name for ${s.name} (their results move with them):`, s.name); if(n == null || !n.trim() || n.trim() === s.name) return; await api({type:'stu_update', name: s.name, newName: n.trim()});
+      // homework given to this student by name moves with them too
+      const k = Assign.nameKey(s.name); list = (await api({type:'asg_all'})).assignments || [];
+      for(const a of list.filter(x => x.to.some(y => Assign.nameKey(y) === k))) await api({type:'asg_save', assignment: {...a, to: a.to.map(y => Assign.nameKey(y) === k ? n.trim() : y)}});
+      await reloadList(); toast('✏️ Renamed'); }
     if(b.dataset.rm){
       if(!confirm(`Remove ${s.name}? They can't log in any more.`)) return;
       const purge = s.results && confirm(`Also DELETE all of ${s.name}'s homework results and voice recordings?\n\nOK = delete everything · Cancel = keep their results in the sheet`);

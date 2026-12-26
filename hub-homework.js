@@ -48,8 +48,18 @@
   }
   function info(id){ return catalogue().find(x => x.id === id) || {label: id, link: 'index.html'}; }
 
+  // ---------- homework for chosen students ----------
+  // assignment.to = ['Nhat Minh', …] (empty = all students). In the sheet it is kept inside the activities
+  // list as "to:Nhat Minh", so the Google Sheet script needs no change. Names match like the log-in does
+  // (capital letters, spaces and Vietnamese accents don't matter).
+  const nameKey = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/\s+/g, '');
+  const unpack = a => { const all = a.items || []; return {...a, items: all.filter(i => !/^to:/.test(i)), to: (a.to || []).concat(all.filter(i => /^to:/.test(i)).map(i => i.slice(3)))}; };
+  const pack = a => { const {to, ...rest} = a; return {...rest, items: (a.items || []).concat((to || []).map(n => 'to:' + n))}; };
+  const isFor = (a, name) => !(a.to || []).length || a.to.some(n => nameKey(n) === nameKey(name));
+
   async function call(body){
     if(!URL_) throw new Error('NOT_SET');
+    if(body.type === 'asg_save') body = {...body, assignment: pack(body.assignment)};
     // text/plain keeps it a "simple" request, which Google Apps Script accepts from a web page
     const r = await fetch(URL_, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body), redirect:'follow'});
     const j = await r.json().catch(() => ({}));
@@ -60,17 +70,20 @@
     }
     const need = {asg_list: 'assignments', asg_all: 'assignments', asg_save: 'id', asg_report: 'assignment'}[body.type];
     if(need && !(need in j)) throw new Error('OLD_SCRIPT');
+    if(j.assignments) j.assignments = j.assignments.map(unpack);
+    if(j.assignment) j.assignment = unpack(j.assignment);
     return j;
   }
 
   // ---------- load this student's homework ----------
   let state = (() => { try{ return JSON.parse(get(CACHE) || 'null'); }catch(e){ return null; } })() || {assignments: [], results: []};
+  state.assignments = (state.assignments || []).map(unpack).filter(a => isFor(a, state.who));
   let loaded = null, lastError = '', everLoaded = false;
   function load(){
     const st = student(); if(!st) return Promise.resolve(state);
     if(state.who && state.who !== st.name){ state = {assignments: [], results: []}; render(); }
     loaded = call({type:'asg_list', name: st.name, pass: st.pass}).then(j => {
-      state = {assignments: j.assignments || [], results: j.results || [], who: st.name}; everLoaded = true; lastError = '';
+      state = {assignments: (j.assignments || []).filter(a => isFor(a, st.name)), results: j.results || [], who: st.name}; everLoaded = true; lastError = '';
       set(CACHE, JSON.stringify(state)); render(); setTimeout(backfillSlides, 0); return state;
     }).catch(e => { lastError = e.message; if(/wrong name or password/.test(e.message)) logout(); else render(true); return state; });
     return loaded;
@@ -243,7 +256,7 @@
     return g;
   }
 
-  window.HubHW = {voice, slidesGate, lessonBar, load, report, fromMarks, catalogue, info, call, student, login, logout, loginForm, bindLogin, get state(){ return state; }};
+  window.HubHW = {nameKey, isFor, voice, slidesGate, lessonBar, load, report, fromMarks, catalogue, info, call, student, login, logout, loginForm, bindLogin, get state(){ return state; }};
   window.Assign = window.HubHW;   // the teacher page uses this name
   document.addEventListener('DOMContentLoaded', () => { render(); load(); });
   let lastLoad = Date.now();
